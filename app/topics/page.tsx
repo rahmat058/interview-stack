@@ -1,18 +1,39 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/page-header";
+import { LessonHub } from "@/components/topics/lesson-hub";
 import { TopicDirectory } from "@/components/topics/topic-directory";
 import { getStats, getTopicSummaries, getTracks } from "@/lib/content";
+import { getLessonByTopicSlug, getLessonTracks } from "@/lib/content/lessons";
+import { getAuthoredQuestionCount } from "@/lib/content/questions";
 import { formatNumber } from "@/lib/utils/format";
 
 export const metadata: Metadata = {
-  title: "Topic library",
+  title: "Topics & lessons",
   description:
-    "Browse every canonical engineering interview topic, filter by track or kind, and open a structured study sheet with prompts and local notes.",
+    "Guided Node.js, Express, and NestJS lessons with code and diagrams, plus the full canonical engineering interview topic library.",
   alternates: { canonical: "/topics" },
 };
 
 export default function TopicsPage() {
-  const topics = getTopicSummaries();
+  const lessonTracks = getLessonTracks();
+  const questionCounts = Object.fromEntries(
+    lessonTracks.flatMap((track) =>
+      track.subjects.flatMap((subject) =>
+        subject.lessons.map((lesson) => [
+          lesson.key,
+          getAuthoredQuestionCount(lesson.key),
+        ])
+      )
+    )
+  );
+
+  const topics = getTopicSummaries().map((topic) => {
+    const lesson = getLessonByTopicSlug(topic.slug);
+    return lesson
+      ? { ...topic, hasLesson: true, lessonSlug: lesson.slug }
+      : topic;
+  });
+
   const tracks = getTracks().map((track) => ({
     slug: track.slug,
     title: track.title,
@@ -21,22 +42,37 @@ export default function TopicsPage() {
   const stats = getStats();
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <PageHeader
-        eyebrow="Library"
-        title="Topic library"
-        description={`${formatNumber(stats.topics)} canonical topics from ${formatNumber(
+        eyebrow="Learn"
+        title="Topics & lessons"
+        description={`${formatNumber(stats.topics)} canonical topics and ${formatNumber(
           stats.items
-        )} outline items. Search, filter by track or kind, and open a study sheet.`}
+        )} outline items, with authored lessons that turn the highest-value topics into working code and diagrams.`}
       />
 
       <div className="rounded-xl border border-border bg-surface-2/40 px-4 py-3 text-xs leading-5 text-muted">
-        <span className="font-medium text-muted-strong">Reference answers are pending.</span>{" "}
-        Each topic page gives you a structured set of prompts, related source contexts, and a
-        local notes editor. Nothing is fabricated.
+        <span className="font-medium text-muted-strong">
+          Lessons are authored; outlines are prompts.
+        </span>{" "}
+        Guided lessons include explanations, runnable examples, diagrams, and a worked question
+        set. Canonical outline topics keep the structured study sheet and local notes.
       </div>
 
-      <TopicDirectory topics={topics} tracks={tracks} />
+      <LessonHub tracks={lessonTracks} questionCounts={questionCounts} />
+
+      <section className="space-y-4">
+        <div>
+          <h2 className="text-lg font-semibold tracking-tight text-foreground">
+            Topic library
+          </h2>
+          <p className="mt-1 max-w-2xl text-sm leading-6 text-muted">
+            Every canonical topic extracted from the source outlines. Filter by track or kind,
+            bookmark what matters, and open a study sheet.
+          </p>
+        </div>
+        <TopicDirectory topics={topics} tracks={tracks} />
+      </section>
     </div>
   );
 }

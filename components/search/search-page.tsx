@@ -15,6 +15,7 @@ const TYPE_ICONS: Record<SearchEntry["type"], string> = {
   page: "Compass",
   track: "Layers",
   section: "List",
+  lesson: "BookOpen",
   topic: "BookOpen",
   question: "MessageSquare",
   design: "Network",
@@ -28,6 +29,7 @@ const TYPE_TONES: Record<
   page: "neutral",
   track: "accent",
   section: "neutral",
+  lesson: "accent",
   topic: "info",
   question: "warning",
   design: "accent",
@@ -56,7 +58,7 @@ export function SearchPage() {
 
     async function load() {
       try {
-        const response = await fetch("/search-index.json", { cache: "force-cache" });
+        const response = await fetch("/search-index.json", { cache: "no-cache" });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = (await response.json()) as SearchEntry[];
         if (!cancelled) {
@@ -109,6 +111,7 @@ export function SearchPage() {
               { value: "all", label: "All types" },
               { value: "track", label: "Tracks" },
               { value: "section", label: "Sections" },
+              { value: "lesson", label: "Lessons" },
               { value: "topic", label: "Topics" },
               { value: "question", label: "Questions" },
               { value: "design", label: "Designs" },

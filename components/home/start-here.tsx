@@ -43,7 +43,7 @@ export function StartHere() {
         <div>
           <h2 className="text-xl font-semibold tracking-tight text-foreground">Start here</h2>
           <p className="mt-1 text-sm text-muted">
-            A four-step loop that works even before the reference answers are authored.
+            A four-step loop that works with a guided lesson or a canonical study sheet.
           </p>
         </div>
       </div>

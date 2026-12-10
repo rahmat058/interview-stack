@@ -1,19 +1,21 @@
 # Interview Stack
 
-A content-first engineering interview workspace built from the outlines in `topics/`.
+A content-first engineering interview workspace built from the outlines in `content/catalog/` and the authored lessons in `content/topics/`.
 
 **Learn the stack. Explain the trade-offs.**
 
 ## What is in this build
 
-- **7 tracks** generated from 7 source markdown files: software engineering core, frontend, backend/system design, Node.js/JavaScript, full-stack toolkit, must-know checklist, and senior frontend/databases.
+- **7 outline tracks** from 7 source markdown files: software engineering core, frontend, backend/system design, Node.js/JavaScript, full-stack toolkit, must-know checklist, and senior frontend/databases.
 - **39 sections · 669 outline items · 605 canonical topics.**
-- **90 questions/challenges** with self-answer space and self-ratings.
+- **12 authored lessons** across Node.js, Express, and NestJS, with syntax-highlighted code, Mermaid diagrams, TOC/scroll-spy, and an animated lesson tree.
+- **43 authored questions** with model answers, senior follow-ups, and common mistakes, grouped by lesson and topic.
+- **82 outline questions + 8 challenges** with self-answer space and self-ratings.
 - **20 LLD/HLD design canvases + 20 production-scenario canvases.**
 - **59 Git/Linux commands** with hints, copy buttons, and risk flags.
 - **Local-first progress:** bookmarks, status, confidence, prompt checks, notes, question attempts, design canvases, streaks, and JSON export/import. No account, server, or database.
 
-The source files are outlines, not lessons. The UI is explicit about that: every topic page gives you a structured study sheet and marks reference answers as pending.
+Outline topics without a lesson keep the study-sheet experience. Topics covered by a lesson render the lesson at the same `/topics/[slug]` URL, so links and progress keys stay stable.
 
 ## Stack
 
@@ -21,6 +23,9 @@ The source files are outlines, not lessons. The UI is explicit about that: every
 - React 19 + TypeScript
 - Tailwind CSS v4 (`@tailwindcss/turbopack`)
 - `lucide-react` icons
+- Build-time Markdown: `unified`, `remark`, `rehype`, `gray-matter`
+- Build-time syntax highlighting: `shiki`
+- Client-rendered diagrams: `mermaid` (lazy-loaded only on pages with diagrams)
 
 ## Quick start
 
@@ -31,47 +36,43 @@ pnpm install
 pnpm dev
 ```
 
-Open <http://localhost:3000>. `pnpm dev` regenerates the curriculum before starting Next.js.
+Open <http://localhost:3000>. `pnpm dev` regenerates all content before starting Next.js.
 
 ## Scripts
 
 | Script | What it does |
 | --- | --- |
-| `pnpm dev` | Build content, then start the dev server |
+| `pnpm dev` | Build all content, then start the dev server |
 | `pnpm build` | Build content, validate it, then create the production build |
 | `pnpm start` | Serve the production build |
 | `pnpm lint` | Run ESLint |
 | `pnpm typecheck` | Run `tsc --noEmit` |
-| `pnpm content:build` | Parse `topics/*.md` into `content/curriculum.json` and `public/search-index.json` |
-| `pnpm content:check` | Validate counts, topic references, slugs, and search index invariants |
+| `pnpm content:catalog` | Parse `content/catalog/*.md` into `content/curriculum.json` |
+| `pnpm content:lessons` | Render lessons and questions into `content/generated/` |
+| `pnpm content:search` | Merge catalog, lessons, and questions into `public/search-index.json` |
+| `pnpm content:build` | Run all three content stages |
+| `pnpm content:check` | Validate the catalog, lessons, questions, and search index |
 
 ## Content pipeline
 
 ```text
-topics/*.md
-   │  scripts/build-content.mjs
-   ▼
-content/curriculum.json   ← typed server data
-public/search-index.json  ← client search index (lazy fetch)
+content/catalog/*.md            →  content/curriculum.json
+content/topics/**/*.md          →  content/generated/lessons/**
+content/questions/**/*.md       →  content/generated/questions/**
+                                      │
+                                      ▼
+                               public/search-index.json
 ```
 
-The parser intentionally handles the quirks in the source files:
+- `scripts/build-content.mjs` keeps the original outline parser (BOM/CRLF handling, escaped headings, nested lists, title fixes) and emits the canonical curriculum.
+- `scripts/build-lessons.mjs` renders authored Markdown at build time: Shiki code, heading IDs/TOC, and Mermaid figure placeholders. Each lesson becomes its own JSON document plus a generated loader map.
+- `scripts/build-questions.mjs` parses the question blocks under `content/questions/`, renders model answers, and writes one JSON document per question.
+- `scripts/build-search.mjs` merges catalog, lesson, and authored-question entries.
+- `scripts/validate-lessons.mjs` fails the build on unknown topic mappings, slug collisions, missing answers, broken TOC ids, or missing search entries.
 
-- BOM and CRLF/LF normalization
-- escaped `\.` headings
-- two-H1 files
-- H2/H3 sub-sections
-- ordered, unordered, and nested lists
-- trailing two-space hard breaks
-- `(0 of N)` source counters
-- bold challenge prompts
-- `Symptom - Fix` pairs
-- inline-code-only command rows
-- explicit title fixes (for example, `Write Ahed Logging` → `Write-Ahead Logging`)
+Generated files are committed so cold clones and IDE type-checking work. A content hash cache under `content/generated/.cache.json` (gitignored) keeps rebuilds fast.
 
-Generated files are committed so cold clones and IDE type-checking work. Re-run `pnpm content:build` after editing a source file.
-
-The parser is conservative: unrecognized lines become warnings instead of disappearing. `pnpm content:check` fails on missing source files, empty sections, invalid slugs, dangling references, or unexpectedly small counts.
+See [`content/README.md`](content/README.md) for the lesson and question authoring format.
 
 ## Routes
 
@@ -79,8 +80,10 @@ The parser is conservative: unrecognized lines become warnings instead of disapp
 | --- | --- |
 | `/` | Overview, real counts, tracks, practice surfaces, content status |
 | `/tracks` · `/tracks/[track]` | Track catalogue and section/item browser |
-| `/topics` · `/topics/[slug]` | Searchable topic library and canonical study sheet |
-| `/questions` | Question bank with self-answers and self-ratings |
+| `/topics` | Guided lesson hub plus the searchable canonical topic library |
+| `/topics/[slug]` | Authored lesson (when available) or the canonical study sheet |
+| `/questions` | Guided questions with model answers, plus the outline self-practice bank |
+| `/questions/[slug]` | Authored question detail with revealable model answer and follow-ups |
 | `/system-design` · `/system-design/[slug]` | LLD/HLD/scenario catalogue and structured canvas |
 | `/commands` | Git/Linux cheatsheets |
 | `/progress` | Local dashboard, export/import/reset |
@@ -95,13 +98,13 @@ Everything is stored under the localStorage key `interview-stack.progress.v1`.
 
 - Topic status: `new`, `learning`, `review`, `mastered`
 - Confidence: 0–5
-- Prompt checks, topic notes
+- Prompt checks, topic/lesson notes
 - Question attempts and self-ratings (`nailed`, `partial`, `missed`)
 - Design canvas sections and per-section checks
 - Bookmarks and a daily study streak
 - Export/import as JSON from `/progress`
 
-Cross-tab updates are picked up through the `storage` event. If localStorage is unavailable, the UI degrades to in-memory state and shows a warning on `/progress`.
+Lesson progress reuses the topic slice keyed by the lesson URL slug. Authored questions use namespaced ids (`q:<track>/<subject>/<lesson>/<question>`), so adding or reordering outline items never orphans them. Cross-tab updates are picked up through the `storage` event.
 
 ## Static by design
 
@@ -111,7 +114,9 @@ Cross-tab updates are picked up through the `storage` event. If localStorage is 
 export const ensureStatic = "navigation";
 ```
 
-With Next.js Cache Components, this makes the build fail if a route starts using request-time data. All filtering and search happen on the client, and every dynamic route exports `generateStaticParams`. The build output should show static routes (`○`).
+With Next.js Cache Components, this makes the build fail if a route starts using request-time data. Markdown and syntax highlighting run only in the build scripts; every dynamic route exports `generateStaticParams`. The build output should show static routes (`○`).
+
+Mermaid diagrams are plain build-time placeholders in the HTML. A single small client island hydrates them, re-renders on theme change, and falls back to the diagram source if rendering fails. The Mermaid library is dynamically imported only on pages that contain diagrams.
 
 ## Deploying
 
@@ -129,8 +134,7 @@ The default is `http://localhost:3000`.
 - A database or admin CMS
 - Mock interview sessions and AI evaluation
 - Spaced repetition
-- Authored/reviewed reference answers
 
-The data model already has an `authored` flag, and the generator detects `content/answers/<topic-slug>.md` when a reviewed answer file exists. Rendering authored answers is a Phase 2 task; the routes and progress model will not need to change.
+The 12 lessons are a seed for the backend path. Additional tracks, subjects, lessons, and questions are additive: add Markdown, run `pnpm content:build`, and the validation pipeline checks the result.
 
 See `/roadmap` for the current status and the phase plan.

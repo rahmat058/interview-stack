@@ -1,0 +1,165 @@
+# Content authoring
+
+There are three content surfaces:
+
+| Directory | Purpose | Output |
+| --- | --- | --- |
+| `content/catalog/` | Seven outline source files parsed by the legacy outline parser | `content/curriculum.json` |
+| `content/topics/` | Authored, topic-wise lessons | `content/generated/lessons/**` |
+| `content/questions/` | Authored question sets grouped by lesson | `content/generated/questions/**` |
+
+The search index is produced from all three by `scripts/build-search.mjs`.
+
+## Lesson tracks and subjects
+
+`content/topics/_tracks.json` defines the lesson navigation:
+
+```json
+[
+  {
+    "id": "backend-engineering",
+    "title": "Backend Engineering",
+    "description": "Runtime internals, HTTP APIs, and the frameworks you build them with.",
+    "icon": "Server",
+    "accent": "violet",
+    "order": 1,
+    "subjects": [
+      {
+        "id": "nodejs",
+        "title": "Node.js",
+        "description": "The runtime, the event loop, async I/O, streams, and scaling.",
+        "order": 1
+      }
+    ]
+  }
+]
+```
+
+Add a subject here before creating its directory.
+
+## Lesson files
+
+```text
+content/topics/<track>/<subject>/NN-<lesson-slug>.md
+```
+
+The numeric prefix controls order and is stripped from the lesson slug. Each file needs frontmatter:
+
+```yaml
+---
+title: The event loop, microtasks, and timer ordering
+summary: How Node.js turns one JavaScript thread into ordered phases.
+difficulty: intermediate          # beginner | intermediate | advanced
+topic: what-is-the-event-loop     # optional canonical topic slug
+catalogTracks: [nodejs-javascript] # optional cross-links
+tags: [node, event-loop, async]
+prerequisites: []                 # optional lesson file slugs
+objectives:
+  - Name the phases of a Node.js event-loop tick
+---
+```
+
+URL rules:
+
+- With `topic`, the lesson is served at `/topics/<topic>` and takes over that canonical topic page.
+- Without `topic`, the lesson is served at `/topics/<lesson-slug>`, and that slug must not collide with a canonical topic.
+- At most one lesson may map to a canonical topic.
+- `topic` must exist in `content/curriculum.json`.
+
+Body conventions:
+
+- Start sections at `##`; they become the table of contents. `###` entries are nested in the TOC.
+- The page title comes from frontmatter, not an H1.
+- Use GitHub-flavored Markdown: lists, tables, blockquotes, task lists.
+- Raw HTML is dropped. Use Markdown and fenced code instead.
+
+### Code fences
+
+Shiki highlights these languages: `javascript`, `typescript`, `jsx`, `tsx`, `json`, `bash`, `http`, `sql`, `yaml`, `diff`, `css`, `html`, `markdown`. Aliases such as `js`, `ts`, `sh`, and `yml` work. Unknown languages render as plain code.
+
+Add a title when it helps:
+
+````md
+```ts title="server.ts"
+const app = express();
+```
+````
+
+Every code block gets a copy button automatically.
+
+### Mermaid diagrams
+
+Use a `mermaid` fence. The caption comes from the `title` meta:
+
+````md
+```mermaid title="Request lifecycle"
+sequenceDiagram
+  Client->>Server: GET /users
+  Server-->>Client: 200 OK
+```
+````
+
+- Prefer single-line node labels. Multi-line labels can clip because Mermaid sizes nodes from its own text metrics.
+- Diagrams render only in the browser and re-render when the theme changes. If rendering fails, the source remains visible.
+- Avoid D3/HTML interactions; `securityLevel` is `strict`.
+
+Recommended body shape: Overview, Why it matters, How it works, Diagram, Code example, Production notes, Trade-offs, Common mistakes, Key takeaways, Next.
+
+## Question files
+
+Mirror the lesson path:
+
+```text
+content/questions/<track>/<subject>/NN-<lesson-slug>.md
+```
+
+```md
+---
+lesson: event-loop
+---
+
+## Why does process.nextTick() run before a resolved promise?
+
+**Difficulty:** advanced
+**Tags:** node, event-loop, microtasks
+
+**Short answer**
+Node.js drains the nextTick queue before the promise microtask queue.
+
+**Detailed answer**
+...
+
+**Follow-up questions**
+1. Where does queueMicrotask run?
+
+**Common mistakes**
+- Treating nextTick as a timer.
+```
+
+Rules:
+
+- The frontmatter `lesson` must match the lesson slug (filename without the numeric prefix).
+- Each `##` heading is one question.
+- `Short answer` and `Detailed answer` are required.
+- `Follow-up questions` and `Common mistakes` are optional but recommended.
+- Question ids are namespaced as `q:<track>/<subject>/<lesson>/<question-slug>` for progress storage.
+- Question detail URLs are `/questions/<lesson-slug>-<question-slug>` and must be globally unique.
+
+## Build and validation
+
+```bash
+pnpm content:build
+pnpm content:check
+```
+
+`content:check` verifies:
+
+- unique lesson keys and URL slugs
+- canonical topic mappings exist and are one-to-one
+- lesson-only slugs do not collide with canonical topics
+- document/loader/manifest consistency
+- required headings, TOC ids, diagrams, and reading time
+- authored question ids, slugs, answers, and lesson references
+- search index entries for every lesson and authored question
+
+Run `pnpm build` before shipping; it runs both content stages and the static Next.js build.

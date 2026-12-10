@@ -60,7 +60,7 @@ export function TopicHeader({
           {topic.authored ? (
             <Badge tone="success">Reference answer</Badge>
           ) : (
-            <Badge tone="muted">Reference answer pending</Badge>
+            <Badge tone="muted">Study sheet</Badge>
           )}
         </div>
 
@@ -87,7 +87,7 @@ export function TopicHeader({
         ) : null}
 
         <div className="mt-5 flex flex-wrap items-center gap-2">
-          <TopicControls topic={topic} />
+          <TopicControls slug={topic.slug} />
           {designHref ? (
             <ButtonLink href={designHref} size="sm">
               Open design canvas

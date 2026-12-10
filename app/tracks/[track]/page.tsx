@@ -65,9 +65,10 @@ async function TrackContent({
 
       <div className="rounded-xl border border-border bg-surface-2/40 px-4 py-3 text-xs leading-5 text-muted">
         <span className="font-medium text-muted-strong">Content status:</span> the outline is
-        imported from <span className="font-mono text-[11px]">{track.sourceFile}</span>. Reference
-        answers are pending, so each item opens a study sheet with generated prompts and local
-        notes.
+        imported from{" "}
+        <span className="font-mono text-[11px]">content/catalog/{track.sourceFile}</span>. Topics
+        with an authored lesson open the guided lesson; the rest keep a study sheet with prompts
+        and local notes.
       </div>
 
       {sections.length ? (

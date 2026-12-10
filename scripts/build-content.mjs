@@ -8,9 +8,8 @@ import {
 } from "./content-config.mjs";
 
 const ROOT = process.cwd();
-const TOPICS_DIR = path.join(ROOT, "topics");
+const TOPICS_DIR = path.join(ROOT, "content", "catalog");
 const CONTENT_DIR = path.join(ROOT, "content");
-const PUBLIC_DIR = path.join(ROOT, "public");
 const ANSWERS_DIR = path.join(CONTENT_DIR, "answers");
 
 const KIND_PRIORITY = [
@@ -747,84 +746,6 @@ function buildTopics(topicRegistry, tracks) {
   return topics;
 }
 
-function buildSearchIndex(curriculum) {
-  const entries = [];
-  const seen = new Set();
-  const push = (entry) => {
-    if (seen.has(entry.id)) return;
-    seen.add(entry.id);
-    entries.push(entry);
-  };
-
-  for (const track of curriculum.tracks) {
-    push({
-      id: `track:${track.slug}`,
-      type: "track",
-      title: track.title,
-      subtitle: track.description,
-      href: `/tracks/${track.slug}`,
-      keywords: `${track.title} ${track.description}`.toLowerCase(),
-    });
-
-    for (const section of allSections(track)) {
-      push({
-        id: `section:${section.id}`,
-        type: "section",
-        title: section.title,
-        subtitle: track.title,
-        href: `/tracks/${track.slug}#${section.anchor}`,
-        keywords: `${section.title} ${track.title} ${section.kind}`.toLowerCase(),
-      });
-
-      for (const item of flattenItems(section)) {
-        if (item.kind === "question" || item.kind === "challenge") {
-          push({
-            id: `question:${item.id}`,
-            type: "question",
-            title: item.label,
-            subtitle: `${track.title} · ${section.title}`,
-            href: `/questions#${item.anchor}`,
-            keywords: `${item.label} ${item.prompt ?? ""} ${track.title} ${section.title}`.toLowerCase(),
-          });
-        }
-        if (item.kind === "design" || item.kind === "scenario") {
-          push({
-            id: `design:${item.designSlug}`,
-            type: "design",
-            title: item.label,
-            subtitle: `${item.kind === "design" ? item.designType?.toUpperCase() : "Scenario"} · ${track.title}`,
-            href: `/system-design/${item.designSlug}`,
-            keywords: `${item.label} ${item.fix ?? ""} ${track.title} ${section.title}`.toLowerCase(),
-          });
-        }
-        if (item.kind === "command") {
-          push({
-            id: `command:${item.id}`,
-            type: "command",
-            title: item.command,
-            subtitle: `${section.title} · ${track.title}`,
-            href: `/commands#${item.anchor}`,
-            keywords: `${item.command} ${section.title} ${track.title}`.toLowerCase(),
-          });
-        }
-      }
-    }
-  }
-
-  for (const topic of curriculum.topics) {
-    push({
-      id: `topic:${topic.slug}`,
-      type: "topic",
-      title: topic.title,
-      subtitle: topic.appearsIn[0]?.context ?? "",
-      href: `/topics/${topic.slug}`,
-      keywords: topic.keywords,
-    });
-  }
-
-  return entries;
-}
-
 function writeIfChanged(filePath, content) {
   if (fs.existsSync(filePath) && fs.readFileSync(filePath, "utf8") === content) {
     return false;
@@ -926,11 +847,7 @@ function main() {
   };
 
   const curriculumPath = path.join(CONTENT_DIR, "curriculum.json");
-  const searchPath = path.join(PUBLIC_DIR, "search-index.json");
-  const searchIndex = buildSearchIndex(curriculum);
-
   const wroteCurriculum = writeIfChanged(curriculumPath, JSON.stringify(curriculum));
-  const wroteSearch = writeIfChanged(searchPath, JSON.stringify(searchIndex));
 
   console.log("Interview Stack content build");
   console.log("-----------------------------");
@@ -947,9 +864,6 @@ function main() {
   );
   console.log(
     `\n${wroteCurriculum ? "Wrote" : "Unchanged"} ${path.relative(ROOT, curriculumPath)}`
-  );
-  console.log(
-    `${wroteSearch ? "Wrote" : "Unchanged"} ${path.relative(ROOT, searchPath)} (${searchIndex.length} entries)`
   );
   if (warnings.length) {
     console.log(`\nWarnings (${warnings.length}):`);

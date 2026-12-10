@@ -7,6 +7,7 @@ import { RelatedTopics } from "@/components/topics/related-topics";
 import { StudyPrompts } from "@/components/topics/study-prompts";
 import { TopicHeader } from "@/components/topics/topic-header";
 import { TopicMeta } from "@/components/topics/topic-meta";
+import { LessonView } from "@/components/topics/lesson-view";
 import { ContentSkeleton } from "@/components/ui/content-skeleton";
 import {
   getRelatedTopics,
@@ -15,10 +16,21 @@ import {
   getTopicOccurrences,
   getTopics,
 } from "@/lib/content";
+import {
+  getLessonBySlug,
+  getLessonOnlySlugs,
+  getLessonTrack,
+  loadLessonDoc,
+} from "@/lib/content/lessons";
+import { getAuthoredQuestionsForLesson } from "@/lib/content/questions";
 import { truncate } from "@/lib/utils/format";
 
 export function generateStaticParams() {
-  return getTopics().map((topic) => ({ slug: topic.slug }));
+  const slugs = new Set([
+    ...getTopics().map((topic) => topic.slug),
+    ...getLessonOnlySlugs(),
+  ]);
+  return [...slugs].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -27,8 +39,23 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const topic = getTopic(slug);
+  const lesson = getLessonBySlug(slug);
 
+  if (lesson) {
+    const description = truncate(lesson.summary, 155);
+    return {
+      title: truncate(lesson.title, 70),
+      description,
+      alternates: { canonical: `/topics/${lesson.slug}` },
+      openGraph: {
+        title: truncate(lesson.title, 70),
+        description,
+        url: `/topics/${lesson.slug}`,
+      },
+    };
+  }
+
+  const topic = getTopic(slug);
   if (!topic) return { title: "Topic not found" };
 
   const description = topic.summary
@@ -65,10 +92,29 @@ async function TopicContent({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const topic = getTopic(slug);
+  const lessonRef = getLessonBySlug(slug);
 
+  if (lessonRef) {
+    const lesson = await loadLessonDoc(lessonRef.key);
+    const track = lesson ? getLessonTrack(lesson.track) : undefined;
+    if (!lesson || !track) notFound();
+
+    return (
+      <LessonView
+        lesson={lesson}
+        track={track}
+        questions={getAuthoredQuestionsForLesson(lesson.key)}
+      />
+    );
+  }
+
+  const topic = getTopic(slug);
   if (!topic) notFound();
 
+  return <StudySheetView topic={topic} />;
+}
+
+function StudySheetView({ topic }: { topic: NonNullable<ReturnType<typeof getTopic>> }) {
   const occurrences = getTopicOccurrences(topic);
   const related = getRelatedTopics(topic);
   const neighbors = getTopicNeighbors(topic);

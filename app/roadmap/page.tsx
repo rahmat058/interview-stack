@@ -6,6 +6,8 @@ import { Icon } from "@/components/ui/icon";
 import { PageHeader } from "@/components/ui/page-header";
 import { Stat } from "@/components/ui/stat";
 import { getSources, getStats, getTrack, getWarnings } from "@/lib/content";
+import { getLessonSummaryList } from "@/lib/content/lessons";
+import { getAuthoredQuestions } from "@/lib/content/questions";
 import { formatNumber } from "@/lib/utils/format";
 
 export const metadata: Metadata = {
@@ -33,8 +35,8 @@ const PHASES: {
   },
   {
     title: "Phase 1 · Content-first workspace",
-    status: "This build",
-    tone: "accent",
+    status: "Done",
+    tone: "success",
     items: [
       "Tracks, topic library, and canonical topic study sheets.",
       "Question bank with self-answers and self-ratings.",
@@ -44,18 +46,29 @@ const PHASES: {
     ],
   },
   {
-    title: "Phase 2 · Authored lessons and practice",
-    status: "Next",
-    tone: "info",
+    title: "Phase 2 · Authored lessons and guided practice",
+    status: "This build",
+    tone: "accent",
     items: [
-      "Reviewed reference answers for high-value P0 topics.",
-      "Curated learning paths and prerequisites.",
-      "Practice mode with timed question sets.",
-      "Spaced repetition and full-text search.",
+      "12 Node.js, Express, and NestJS lessons with code and diagrams.",
+      "Shiki-highlighted Markdown, TOC/scroll-spy, and an animated lesson tree.",
+      "43 authored questions with model answers and senior follow-ups.",
+      "Topic-wise question grouping and lesson-linked practice.",
+      "Search, sitemap, and progress integration for lessons and authored questions.",
     ],
   },
   {
-    title: "Phase 3 · Accounts and platform",
+    title: "Phase 3 · Remaining curriculum tracks",
+    status: "Next",
+    tone: "info",
+    items: [
+      "Author lessons for frontend, system design, databases, and CS fundamentals.",
+      "Add prerequisites and curated learning paths across subjects.",
+      "Practice mode with timed question sets and spaced repetition.",
+    ],
+  },
+  {
+    title: "Phase 4 · Accounts and platform",
     status: "Later",
     tone: "neutral",
     items: [
@@ -66,7 +79,7 @@ const PHASES: {
     ],
   },
   {
-    title: "Phase 4 · Advanced capabilities",
+    title: "Phase 5 · Advanced capabilities",
     status: "Later",
     tone: "neutral",
     items: [
@@ -82,6 +95,8 @@ export default function RoadmapPage() {
   const stats = getStats();
   const sources = getSources();
   const warnings = getWarnings();
+  const lessonCount = getLessonSummaryList().length;
+  const authoredQuestionCount = getAuthoredQuestions().length;
 
   return (
     <div className="space-y-8">
@@ -102,7 +117,11 @@ export default function RoadmapPage() {
         <Stat label="Sections" value={formatNumber(stats.sections)} />
         <Stat label="Outline items" value={formatNumber(stats.items)} />
         <Stat label="Canonical topics" value={formatNumber(stats.topics)} />
-        <Stat label="Authored answers" value="0" hint="reference answers pending" />
+        <Stat
+          label="Guided lessons"
+          value={formatNumber(lessonCount)}
+          hint={`${formatNumber(authoredQuestionCount)} authored questions`}
+        />
       </div>
 
       <section>
@@ -112,8 +131,10 @@ export default function RoadmapPage() {
               Source inventory
             </h2>
             <p className="mt-1 text-sm text-muted">
-              Every track is generated from a markdown file in <code>topics/</code>. The master
-              plan is excluded.
+              Every outline track is generated from a markdown file in{" "}
+              <code>content/catalog/</code>. The master plan is excluded from parsing; authored
+              lessons and questions live in <code>content/topics/</code> and{" "}
+              <code>content/questions/</code>.
             </p>
           </div>
           <Link
@@ -133,7 +154,6 @@ export default function RoadmapPage() {
                 <th className="px-4 py-2.5 font-medium">Source file</th>
                 <th className="px-4 py-2.5 text-right font-medium">Sections</th>
                 <th className="px-4 py-2.5 text-right font-medium">Items</th>
-                <th className="px-4 py-2.5 font-medium">Answers</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
@@ -158,9 +178,6 @@ export default function RoadmapPage() {
                     <td className="px-4 py-3 text-right text-muted">
                       {formatNumber(source.items)}
                     </td>
-                    <td className="px-4 py-3">
-                      <Badge tone="warning">Pending</Badge>
-                    </td>
                   </tr>
                 );
               })}
@@ -171,25 +188,28 @@ export default function RoadmapPage() {
 
       <section className="grid gap-4 lg:grid-cols-2">
         <div className="rounded-xl border border-border bg-surface p-4">
-          <h2 className="text-sm font-semibold text-foreground">How to add reviewed content</h2>
+          <h2 className="text-sm font-semibold text-foreground">
+            How to add a lesson and questions
+          </h2>
           <ol className="mt-3 space-y-3 text-xs leading-5 text-muted">
             <li>
-              <span className="font-medium text-muted-strong">1. Edit the outline.</span> Update
-              the relevant markdown file in <code className="font-mono">topics/</code>. Keep the
-              existing section/list shape where possible.
+              <span className="font-medium text-muted-strong">1. Author the lesson.</span> Add a
+              markdown file under{" "}
+              <code className="font-mono">content/topics/&lt;track&gt;/&lt;subject&gt;</code> with
+              the required frontmatter. Use the existing URL mapping rules in{" "}
+              <code className="font-mono">content/README.md</code>.
             </li>
             <li>
-              <span className="font-medium text-muted-strong">2. Regenerate the data.</span>
+              <span className="font-medium text-muted-strong">2. Add guided questions.</span> Add a
+              matching file under{" "}
+              <code className="font-mono">content/questions/&lt;track&gt;/&lt;subject&gt;</code>{" "}
+              with one <code className="font-mono">##</code> block per question.
+            </li>
+            <li>
+              <span className="font-medium text-muted-strong">3. Regenerate and validate.</span>
               <pre className="mt-1 overflow-x-auto rounded-lg border border-border bg-background/50 p-3 font-mono text-[11px] leading-6 text-muted-strong">
                 {`pnpm content:build\npnpm content:check`}
               </pre>
-            </li>
-            <li>
-              <span className="font-medium text-muted-strong">3. Add reference answers.</span>{" "}
-              The model already supports an <code className="font-mono">authored</code> flag per
-              topic. Add reviewed answers under{" "}
-              <code className="font-mono">content/answers/&lt;topic-slug&gt;.md</code> when that
-              authoring surface is introduced.
             </li>
             <li>
               <span className="font-medium text-muted-strong">4. Verify and deploy.</span> Run{" "}
@@ -272,7 +292,7 @@ export default function RoadmapPage() {
             "Mock interview sessions",
             "AI evaluation",
             "Spaced repetition",
-            "Authored reference answers",
+            "Lessons for remaining tracks",
             "Analytics",
           ].map((item) => (
             <Badge key={item} tone="neutral">

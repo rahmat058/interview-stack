@@ -96,6 +96,8 @@ export interface Topic {
   authored: boolean;
   keywords: string;
   summary?: string;
+  hasLesson?: boolean;
+  lessonSlug?: string;
 }
 
 export interface CurriculumStats {
@@ -135,7 +137,15 @@ export interface Curriculum {
 
 export interface SearchEntry {
   id: string;
-  type: "page" | "track" | "section" | "topic" | "question" | "design" | "command";
+  type:
+    | "page"
+    | "track"
+    | "section"
+    | "topic"
+    | "lesson"
+    | "question"
+    | "design"
+    | "command";
   title: string;
   subtitle: string;
   href: string;
@@ -156,6 +166,8 @@ export interface TopicSummary {
   trackSlugs: string[];
   trackTitles: string[];
   contextTitles: string[];
+  hasLesson?: boolean;
+  lessonSlug?: string;
 }
 
 export interface QuestionEntry {

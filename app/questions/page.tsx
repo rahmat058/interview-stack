@@ -1,18 +1,22 @@
 import type { Metadata } from "next";
+import { AuthoredQuestionBank } from "@/components/questions/authored-question-bank";
 import { QuestionBank } from "@/components/questions/question-bank";
+import { QuestionTabs } from "@/components/questions/question-tabs";
 import { PageHeader } from "@/components/ui/page-header";
 import { getQuestions, getStats, getTracks } from "@/lib/content";
+import { getAuthoredQuestions } from "@/lib/content/questions";
 import { formatNumber } from "@/lib/utils/format";
 
 export const metadata: Metadata = {
   title: "Question bank",
   description:
-    "Interview questions and senior engineering challenges with self-answer space, attempt tracking, and local self-ratings.",
+    "Guided Node.js, Express, and NestJS questions with model answers and follow-ups, plus interview questions and senior challenges with local self-practice.",
   alternates: { canonical: "/questions" },
 };
 
 export default function QuestionsPage() {
   const questions = getQuestions();
+  const authored = getAuthoredQuestions();
   const stats = getStats();
   const tracks = getTracks().map((track) => ({ slug: track.slug, title: track.title }));
 
@@ -21,18 +25,26 @@ export default function QuestionsPage() {
       <PageHeader
         eyebrow="Practice"
         title="Question bank"
-        description={`${formatNumber(stats.questions)} interview questions and ${formatNumber(
+        description={`${formatNumber(authored.length)} guided questions with model answers, plus ${formatNumber(
+          stats.questions
+        )} outline interview questions and ${formatNumber(
           stats.challenges
-        )} senior challenges. Answer in your own words, self-rate the attempt, and keep notes locally.`}
+        )} senior challenges for self-practice.`}
       />
 
       <div className="rounded-xl border border-border bg-surface-2/40 px-4 py-3 text-xs leading-5 text-muted">
-        <span className="font-medium text-muted-strong">Reference answers are pending.</span>{" "}
-        This is a self-testing surface: write the answer you would give, rate how it went, and
-        revisit the ones marked shaky or missed. Nothing is generated or scored automatically.
+        <span className="font-medium text-muted-strong">
+          Guided questions have worked answers; outline questions do not.
+        </span>{" "}
+        Answer first, then reveal the model answer. Notes and self-ratings stay in this browser.
       </div>
 
-      <QuestionBank questions={questions} tracks={tracks} />
+      <QuestionTabs
+        guided={<AuthoredQuestionBank questions={authored} />}
+        outline={<QuestionBank questions={questions} tracks={tracks} />}
+        guidedCount={authored.length}
+        outlineCount={questions.length}
+      />
     </div>
   );
 }

@@ -35,12 +35,12 @@ export function TopicMeta({
             <dd className="mt-1 text-muted-strong">{occurrences.length}</dd>
           </div>
           <div>
-            <dt className="text-muted">Reference answer</dt>
+            <dt className="text-muted">Study prompts</dt>
             <dd className="mt-1">
-              {topic.authored ? (
-                <Badge tone="success">Available</Badge>
+              {topic.prompts.length ? (
+                <Badge tone="success">Ready</Badge>
               ) : (
-                <Badge tone="warning">Pending</Badge>
+                <Badge tone="muted">None</Badge>
               )}
             </dd>
           </div>
@@ -81,8 +81,9 @@ export function TopicMeta({
           Content status
         </p>
         <p className="mt-1.5">
-          This outline is imported from the source topics folder. Reference answers are not
-          authored yet, so the study prompts are the current study surface.
+          This outline topic does not have an authored lesson yet. The source lives in{" "}
+          <span className="font-mono text-[10px]">content/catalog/</span>, and the study prompts
+          are the current study surface.
         </p>
         <Link
           href="/roadmap"

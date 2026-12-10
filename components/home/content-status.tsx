@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Badge, type BadgeTone } from "@/components/ui/badge";
 import { Icon } from "@/components/ui/icon";
+import { getLessonSummaryList } from "@/lib/content/lessons";
+import { getAuthoredQuestions } from "@/lib/content/questions";
 import type { CurriculumStats, SourceSummary } from "@/lib/content/types";
 import { formatNumber } from "@/lib/utils/format";
 
@@ -33,14 +35,16 @@ export function ContentStatus({
   stats: CurriculumStats;
   sources: SourceSummary[];
 }) {
+  const lessonCount = getLessonSummaryList().length;
+  const questionCount = getAuthoredQuestions().length;
+
   return (
     <section className="overflow-hidden rounded-xl border border-border bg-surface">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <div>
           <h2 className="text-sm font-semibold text-foreground">What is real right now</h2>
           <p className="mt-0.5 text-xs text-muted">
-            No fabricated answers. The source files are outlines; the study prompts and local
-            tools are ready.
+            Authored lessons with code and diagrams, plus the outline library and local tools.
           </p>
         </div>
         <Link
@@ -66,16 +70,16 @@ export function ContentStatus({
           tone="accent"
         />
         <StatusCell
-          label="Study prompts"
-          value="Every topic"
+          label="Guided lessons"
+          value={`${formatNumber(lessonCount)} authored`}
           status="Ready"
           tone="success"
         />
         <StatusCell
-          label="Reference answers"
-          value="0 authored"
-          status="Pending"
-          tone="warning"
+          label="Authored questions"
+          value={`${formatNumber(questionCount)} with answers`}
+          status="Ready"
+          tone="accent"
         />
         <StatusCell
           label="Progress"
@@ -86,9 +90,9 @@ export function ContentStatus({
       </div>
 
       <div className="border-t border-border px-4 py-3 text-xs leading-5 text-muted">
-        <span className="font-medium text-muted-strong">Why this matters:</span> the curriculum is
-        honest about what exists. Use the prompts to build your own answers now; authored,
-        reviewed reference answers can be added later without changing the routes or the progress
+        <span className="font-medium text-muted-strong">Why this matters:</span> authored lessons
+        cover the backend seed path; every other canonical topic keeps a study sheet with prompts
+        and local notes. Coverage grows by adding Markdown, not by changing routes or the progress
         model.{" "}
         <Link href="/roadmap" className="text-accent hover:underline">
           See the content workflow

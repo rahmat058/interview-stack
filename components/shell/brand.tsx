@@ -16,7 +16,7 @@ export function BrandMark({ compact = false }: { compact?: boolean }) {
           Interview Stack
         </span>
         {!compact ? (
-          <span className="block truncate font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+          <span className="block truncate font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
             Learn · Practise · Design
           </span>
         ) : null}

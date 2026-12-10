@@ -9,6 +9,8 @@ import {
   getTracks,
   getTrackTopics,
 } from "@/lib/content";
+import { getLessonSummaryList } from "@/lib/content/lessons";
+import { getAuthoredQuestions } from "@/lib/content/questions";
 import type { ProgressLookup } from "@/lib/progress/hooks";
 import { formatNumber } from "@/lib/utils/format";
 
@@ -30,19 +32,35 @@ export default function ProgressPage() {
     topicSlugs: getTrackTopics(track),
   }));
 
+  const topicLookup = Object.fromEntries(
+    getTopics().map((topic) => [
+      topic.slug,
+      { title: topic.title, href: `/topics/${topic.slug}` },
+    ])
+  );
+  for (const lesson of getLessonSummaryList()) {
+    topicLookup[lesson.slug] = {
+      title: lesson.title,
+      href: `/topics/${lesson.slug}`,
+    };
+  }
+
+  const questionLookup = Object.fromEntries(
+    getQuestions().map(({ item }) => [
+      item.id,
+      { title: item.label, href: `/questions#${item.anchor}` },
+    ])
+  );
+  for (const question of getAuthoredQuestions()) {
+    questionLookup[question.id] = {
+      title: question.title,
+      href: `/questions/${question.slug}`,
+    };
+  }
+
   const lookup: ProgressLookup = {
-    topics: Object.fromEntries(
-      getTopics().map((topic) => [
-        topic.slug,
-        { title: topic.title, href: `/topics/${topic.slug}` },
-      ])
-    ),
-    questions: Object.fromEntries(
-      getQuestions().map(({ item }) => [
-        item.id,
-        { title: item.label, href: `/questions#${item.anchor}` },
-      ])
-    ),
+    topics: topicLookup,
+    questions: questionLookup,
     designs: Object.fromEntries(
       getDesignEntries().map((entry) => [
         entry.slug,
@@ -58,7 +76,7 @@ export default function ProgressPage() {
         title="Progress"
         description={`Track your way through ${formatNumber(
           stats.topics
-        )} canonical topics. Everything on this page is stored in this browser and can be exported as JSON.`}
+        )} canonical topics and the guided lessons. Everything on this page is stored in this browser and can be exported as JSON.`}
       />
 
       <div className="rounded-xl border border-border bg-surface-2/40 px-4 py-3 text-xs leading-5 text-muted">

@@ -84,7 +84,7 @@ function main() {
     if (!track.icon) fail(`Track ${track.slug} has no icon`);
     if (!track.accent) fail(`Track ${track.slug} has no accent`);
 
-    const sourcePath = path.join(ROOT, "topics", track.sourceFile);
+    const sourcePath = path.join(ROOT, "content", "catalog", track.sourceFile);
     if (!fs.existsSync(sourcePath)) {
       fail(`Track ${track.slug} source file missing: ${track.sourceFile}`);
     }

@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { curriculum, getDesignEntries, getTopics, getTracks } from "@/lib/content";
+import { getLessonSummaryList } from "@/lib/content/lessons";
+import { getAuthoredQuestions } from "@/lib/content/questions";
 import { SITE } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -44,5 +46,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...trackRoutes, ...topicRoutes, ...designRoutes];
+  const lessonRoutes = getLessonSummaryList()
+    .filter((lesson) => !lesson.topicSlug)
+    .map((lesson) => ({
+      url: `${base}/topics/${lesson.slug}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    }));
+
+  const authoredQuestionRoutes = getAuthoredQuestions().map((question) => ({
+    url: `${base}/questions/${question.slug}`,
+    lastModified,
+    changeFrequency: "monthly" as const,
+    priority: 0.5,
+  }));
+
+  return [
+    ...staticRoutes,
+    ...trackRoutes,
+    ...topicRoutes,
+    ...lessonRoutes,
+    ...designRoutes,
+    ...authoredQuestionRoutes,
+  ];
 }

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "backend-engineering",
+    "title": "Backend Engineering",
+    "description": "Runtime internals, HTTP APIs, and the frameworks you build them with.",
+    "icon": "Server",
+    "accent": "violet",
+    "order": 1,
+    "subjects": [
+      {
+        "id": "nodejs",
+        "title": "Node.js",
+        "description": "The runtime, the event loop, async I/O, streams, and scaling.",
+        "order": 1
+      },
+      {
+        "id": "express",
+        "title": "Express",
+        "description": "Request lifecycle, middleware, and production API structure.",
+        "order": 2
+      },
+      {
+        "id": "nestjs",
+        "title": "NestJS",
+        "description": "Modules, dependency injection, and the request pipeline.",
+        "order": 3
+      }
+    ]
+  }
+]

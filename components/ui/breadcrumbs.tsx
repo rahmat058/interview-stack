@@ -30,7 +30,10 @@ export function Breadcrumbs({
                 {item.label}
               </Link>
             ) : (
-              <span className="max-w-[24rem] truncate text-muted-strong" aria-current="page">
+              <span
+                className="max-w-[16rem] truncate text-muted-strong sm:max-w-[24rem]"
+                aria-current="page"
+              >
                 {item.label}
               </span>
             )}

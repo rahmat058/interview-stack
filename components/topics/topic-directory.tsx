@@ -255,6 +255,7 @@ export function TopicDirectory({
                           {topic.kinds.map((kind) => (
                             <KindBadge key={kind} kind={kind} showIcon={false} />
                           ))}
+                          {topic.hasLesson ? <Badge tone="accent">Lesson</Badge> : null}
                           {topic.authored ? <Badge tone="success">Answer</Badge> : null}
                         </span>
                         <span className="mt-1 line-clamp-1 block text-xs text-muted">
