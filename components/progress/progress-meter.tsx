@@ -8,6 +8,7 @@ export interface ProgressMeterProps {
   topicSlugs: string[];
   compact?: boolean;
   className?: string;
+  barClassName?: string;
   label?: string;
 }
 
@@ -15,6 +16,7 @@ export function ProgressMeter({
   topicSlugs,
   compact = false,
   className,
+  barClassName,
   label = "topics studied",
 }: ProgressMeterProps) {
   const hydrated = useHydrated();
@@ -41,6 +43,7 @@ export function ProgressMeter({
         <Progress
           value={progress.percent}
           className="w-16"
+          barClassName={barClassName}
           label={`${progress.studied} of ${progress.total} ${label}`}
         />
         <span className="font-mono text-[10px] text-muted">
@@ -61,6 +64,7 @@ export function ProgressMeter({
       <Progress
         value={progress.percent}
         className="mt-1.5"
+        barClassName={barClassName}
         label={`${progress.studied} of ${progress.total} ${label}`}
       />
     </div>

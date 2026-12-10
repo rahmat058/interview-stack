@@ -165,7 +165,11 @@ export function ProgressDashboard({
                     {track.title}
                   </Link>
                 </div>
-                <ProgressMeter topicSlugs={track.topicSlugs} className="mt-3" />
+                <ProgressMeter
+                  topicSlugs={track.topicSlugs}
+                  className="mt-3"
+                  barClassName="accent-bar"
+                />
               </div>
             );
           })}

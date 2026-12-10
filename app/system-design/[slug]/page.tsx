@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { DesignCanvas } from "@/components/system-design/design-canvas";
 import { Badge } from "@/components/ui/badge";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { ButtonLink } from "@/components/ui/button";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 import { Icon } from "@/components/ui/icon";
 import { accentStyle } from "@/lib/content/derive";
 import {
@@ -50,7 +52,19 @@ export async function generateMetadata({
   };
 }
 
-export default async function DesignPage({
+export default function DesignPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense fallback={<ContentSkeleton />}>
+      <DesignContent params={params} />
+    </Suspense>
+  );
+}
+
+async function DesignContent({
   params,
 }: {
   params: Promise<{ slug: string }>;

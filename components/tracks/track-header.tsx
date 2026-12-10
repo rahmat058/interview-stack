@@ -94,7 +94,7 @@ export function TrackHeader({
               </ButtonLink>
             ) : null}
           </div>
-          <ProgressMeter topicSlugs={topicSlugs} className="sm:min-w-52" />
+          <ProgressMeter topicSlugs={topicSlugs} className="sm:min-w-52" barClassName="accent-bar" />
         </div>
       </div>
     </div>

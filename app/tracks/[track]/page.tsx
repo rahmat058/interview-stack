@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { SectionCard } from "@/components/tracks/section-card";
 import { TrackHeader } from "@/components/tracks/track-header";
 import { ButtonLink } from "@/components/ui/button";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { getTrack, getTracks, getTrackTopics, getTrackSections } from "@/lib/content";
 
@@ -32,7 +34,19 @@ export async function generateMetadata({
   };
 }
 
-export default async function TrackPage({
+export default function TrackPage({
+  params,
+}: {
+  params: Promise<{ track: string }>;
+}) {
+  return (
+    <Suspense fallback={<ContentSkeleton />}>
+      <TrackContent params={params} />
+    </Suspense>
+  );
+}
+
+async function TrackContent({
   params,
 }: {
   params: Promise<{ track: string }>;

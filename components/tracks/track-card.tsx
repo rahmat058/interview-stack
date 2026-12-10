@@ -57,7 +57,7 @@ export function TrackCard({ track, topicSlugs }: { track: Track; topicSlugs: str
       </div>
 
       <div className="relative mt-auto">
-        <ProgressMeter topicSlugs={topicSlugs} compact />
+        <ProgressMeter topicSlugs={topicSlugs} compact barClassName="accent-bar" />
       </div>
     </Link>
   );

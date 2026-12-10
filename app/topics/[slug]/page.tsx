@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { OccurrenceList } from "@/components/topics/occurrence-list";
 import { PrevNext } from "@/components/topics/prev-next";
@@ -6,6 +7,7 @@ import { RelatedTopics } from "@/components/topics/related-topics";
 import { StudyPrompts } from "@/components/topics/study-prompts";
 import { TopicHeader } from "@/components/topics/topic-header";
 import { TopicMeta } from "@/components/topics/topic-meta";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 import {
   getRelatedTopics,
   getTopic,
@@ -45,7 +47,19 @@ export async function generateMetadata({
   };
 }
 
-export default async function TopicPage({
+export default function TopicPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense fallback={<ContentSkeleton variant="split" />}>
+      <TopicContent params={params} />
+    </Suspense>
+  );
+}
+
+async function TopicContent({
   params,
 }: {
   params: Promise<{ slug: string }>;

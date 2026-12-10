@@ -69,13 +69,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-theme="dark"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
         <ThemeScript />
       </head>
-      <body className="min-h-dvh bg-background text-foreground">
+      <body
+        suppressHydrationWarning
+        className="min-h-dvh bg-background text-foreground"
+      >
         <a href="#main" className="skip-link">
           Skip to content
         </a>
