@@ -115,6 +115,20 @@ label {
   user-select: none;
 }
 
+@layer base {
+  button,
+  a,
+  summary,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
+
 textarea {
   resize: vertical;
 }

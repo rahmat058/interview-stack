@@ -57,7 +57,7 @@ export function LessonToc({
 
   return (
     <nav aria-label="On this page" className={cn("text-sm", className)}>
-      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+      <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
         On this page
       </p>
       <ul className="mt-3 space-y-0.5">
@@ -70,7 +70,7 @@ export function LessonToc({
                 href={`#${heading.id}`}
                 aria-current={active ? "location" : undefined}
                 className={cn(
-                  "block border-l py-1 pl-3 text-xs leading-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70",
+                  "block border-l py-1 pl-3 text-[13px] leading-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70",
                   heading.depth === 3 && "pl-5",
                   active
                     ? "border-accent font-medium text-foreground"

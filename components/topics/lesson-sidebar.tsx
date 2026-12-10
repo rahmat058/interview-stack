@@ -23,7 +23,7 @@ export function LessonSidebar({
 
   return (
     <nav aria-label={`${track.title} lessons`} className={cn("text-sm", className)}>
-      <p className="px-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+      <p className="px-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
         {track.title}
       </p>
       <p className="mt-1 px-2 text-[11px] leading-5 text-muted">{track.description}</p>
@@ -42,10 +42,10 @@ export function LessonSidebar({
                 onClick={() =>
                   setOverrides((current) => ({ ...current, [subject.id]: !open }))
                 }
-                className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left font-mono text-[10px] uppercase tracking-[0.14em] text-muted transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70"
+                className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left font-mono text-xs uppercase tracking-[0.14em] text-muted transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70"
               >
                 <span className="min-w-0 flex-1 truncate">{subject.title}</span>
-                <span className="text-[10px] font-normal tracking-normal text-muted">
+                <span className="text-[11px] font-normal tracking-normal text-muted">
                   {subject.lessons.length}
                 </span>
                 <Icon
