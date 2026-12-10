@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(node -e \"const c=require('./content/curriculum.json'); const pick=['event-loop','caching','cap-theorem','design-a-parking-lot','slow-apis','state-management-migration','git-status','what-is-jwt-and-how-does-it-work','partitioning-vs-sharding']; for(const s of pick){const t=c.topics.find(x=>x.slug===s); console.log('\\n### '+s); console.log(t?JSON.stringify({title:t.title,kinds:t.kinds,summary:t.summary,prompts:t.prompts.map(p=>p.label),appearsIn:t.appearsIn.map(a=>a.trackSlug+' / '+a.context),related:t.related.slice(0,4)},null,2):'NOT FOUND');}\")",
+      "Shell(node -e \"const i=require('./public/search-index.json'); const types={}; for(const e of i)types[e.type]=(types[e.type]||0)+1; console.log(types); console.log(i.filter(e=>e.type==='command').slice(0,5)); console.log(i.filter(e=>e.type==='design').slice(0,3));\")"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}

@@ -1,0 +1,78 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { SectionCard } from "@/components/tracks/section-card";
+import { TrackHeader } from "@/components/tracks/track-header";
+import { ButtonLink } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
+import { getTrack, getTracks, getTrackTopics, getTrackSections } from "@/lib/content";
+
+export function generateStaticParams() {
+  return getTracks().map((track) => ({ track: track.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ track: string }>;
+}): Promise<Metadata> {
+  const { track: slug } = await params;
+  const track = getTrack(slug);
+
+  if (!track) return { title: "Track not found" };
+
+  return {
+    title: track.title,
+    description: track.description,
+    alternates: { canonical: `/tracks/${track.slug}` },
+    openGraph: {
+      title: track.title,
+      description: track.description,
+      url: `/tracks/${track.slug}`,
+    },
+  };
+}
+
+export default async function TrackPage({
+  params,
+}: {
+  params: Promise<{ track: string }>;
+}) {
+  const { track: slug } = await params;
+  const track = getTrack(slug);
+
+  if (!track) notFound();
+
+  const topicSlugs = getTrackTopics(track);
+  const sections = getTrackSections(track);
+
+  return (
+    <div className="space-y-8">
+      <TrackHeader track={track} topicSlugs={topicSlugs} />
+
+      <div className="rounded-xl border border-border bg-surface-2/40 px-4 py-3 text-xs leading-5 text-muted">
+        <span className="font-medium text-muted-strong">Content status:</span> the outline is
+        imported from <span className="font-mono text-[11px]">{track.sourceFile}</span>. Reference
+        answers are pending, so each item opens a study sheet with generated prompts and local
+        notes.
+      </div>
+
+      {sections.length ? (
+        <div className="space-y-3">
+          {track.sections.map((section, index) => (
+            <SectionCard key={section.id} section={section} defaultOpen={index === 0} />
+          ))}
+        </div>
+      ) : (
+        <EmptyState
+          title="No sections in this track"
+          description="This track has no parsed sections yet."
+          action={
+            <ButtonLink href="/tracks" variant="secondary" size="sm">
+              Back to tracks
+            </ButtonLink>
+          }
+        />
+      )}
+    </div>
+  );
+}
