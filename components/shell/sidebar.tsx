@@ -8,7 +8,7 @@ import type { ShellStats } from "./types";
 
 export function Sidebar({ stats }: { stats: ShellStats }) {
   return (
-    <aside className="hidden w-[260px] shrink-0 flex-col border-r border-border bg-surface/30 lg:flex">
+    <aside className="sticky top-0 hidden h-dvh w-[260px] shrink-0 flex-col border-r border-border bg-surface/30 lg:flex">
       <div className="flex h-16 shrink-0 items-center border-b border-border px-4">
         <BrandMark />
       </div>
