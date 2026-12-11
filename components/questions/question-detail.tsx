@@ -5,6 +5,7 @@ import { Breadcrumbs, type BreadcrumbItem } from "@/components/ui/breadcrumbs";
 import { Icon } from "@/components/ui/icon";
 import { LessonInteractions } from "@/components/topics/lesson-interactions";
 import type { AuthoredQuestionDoc } from "@/lib/content/lesson-types";
+import { cn } from "@/lib/utils/cn";
 import { QuestionQuiz } from "./question-quiz";
 
 const DIFFICULTY_TONES: Record<string, BadgeTone> = {
@@ -12,6 +13,52 @@ const DIFFICULTY_TONES: Record<string, BadgeTone> = {
   intermediate: "info",
   advanced: "warning",
 };
+
+function AnswerSection({
+  title,
+  icon,
+  tone,
+  html,
+}: {
+  title: string;
+  icon: string;
+  tone: "info" | "danger";
+  html: string;
+}) {
+  const styles =
+    tone === "info"
+      ? {
+          box: "border-info/25 bg-info/5",
+          icon: "border-info/30 bg-info/10 text-info",
+          title: "text-info",
+        }
+      : {
+          box: "border-danger/25 bg-danger/5",
+          icon: "border-danger/30 bg-danger/10 text-danger",
+          title: "text-danger",
+        };
+
+  return (
+    <div className={cn("rounded-lg border p-4", styles.box)}>
+      <div className="flex items-center gap-2">
+        <span
+          className={cn(
+            "flex size-6 shrink-0 items-center justify-center rounded-md border",
+            styles.icon
+          )}
+        >
+          <Icon name={icon} className="size-3.5" />
+        </span>
+        <h2 className={cn("text-sm font-semibold", styles.title)}>{title}</h2>
+      </div>
+      <div
+        data-content-translate
+        className="lesson-article mt-3"
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+    </div>
+  );
+}
 
 function ModelAnswer({ question }: { question: AuthoredQuestionDoc }) {
   return (
@@ -49,25 +96,21 @@ function ModelAnswer({ question }: { question: AuthoredQuestionDoc }) {
       ) : null}
 
       {question.followUpHtml ? (
-        <div>
-          <h2 className="text-sm font-semibold text-foreground">Follow-up questions</h2>
-          <div
-            data-content-translate
-            className="lesson-article mt-2"
-            dangerouslySetInnerHTML={{ __html: question.followUpHtml }}
-          />
-        </div>
+        <AnswerSection
+          title="Follow-up questions"
+          icon="CircleHelp"
+          tone="info"
+          html={question.followUpHtml}
+        />
       ) : null}
 
       {question.mistakesHtml ? (
-        <div>
-          <h2 className="text-sm font-semibold text-foreground">Common mistakes</h2>
-          <div
-            data-content-translate
-            className="lesson-article mt-2"
-            dangerouslySetInnerHTML={{ __html: question.mistakesHtml }}
-          />
-        </div>
+        <AnswerSection
+          title="Common mistakes"
+          icon="TriangleAlert"
+          tone="danger"
+          html={question.mistakesHtml}
+        />
       ) : null}
     </div>
   );
