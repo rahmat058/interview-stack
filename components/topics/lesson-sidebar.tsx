@@ -6,6 +6,12 @@ import { Icon } from "@/components/ui/icon";
 import type { LessonManifestTrack } from "@/lib/content/lesson-types";
 import { cn } from "@/lib/utils/cn";
 
+const SUBJECT_TONES = [
+  "bg-accent/15 text-accent-strong",
+  "bg-info/15 text-info",
+  "bg-warning/15 text-warning",
+];
+
 export function LessonSidebar({
   track,
   currentSlug,
@@ -29,7 +35,7 @@ export function LessonSidebar({
       <p className="mt-1 px-2 text-[11px] leading-5 text-muted">{track.description}</p>
 
       <div className="mt-4 space-y-1">
-        {track.subjects.map((subject) => {
+        {track.subjects.map((subject, index) => {
           const open = overrides[subject.id] ?? subject.id === currentSubjectId;
           const panelId = `${idPrefix}-lesson-group-${track.id}-${subject.id}`;
 
@@ -45,7 +51,12 @@ export function LessonSidebar({
                 className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left font-mono text-xs uppercase tracking-[0.14em] text-muted transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70"
               >
                 <span className="min-w-0 flex-1 truncate">{subject.title}</span>
-                <span className="text-[11px] font-normal tracking-normal text-muted">
+                <span
+                  className={cn(
+                    "shrink-0 rounded-full px-1.5 py-0.5 font-mono text-[10px] leading-4 tabular-nums",
+                    SUBJECT_TONES[index % SUBJECT_TONES.length]
+                  )}
+                >
                   {subject.lessons.length}
                 </span>
                 <Icon
