@@ -121,3 +121,65 @@
 38. `systemctl start service`  
 39. `systemctl stop service`  
 40. `journalctl -u service`
+
+---
+
+## 5\. Essential Docker Commands
+
+1. `docker --version`  
+2. `docker info`  
+3. `docker pull <image>`  
+4. `docker images`  
+5. `docker build -t <tag> .`  
+6. `docker run <image>`  
+7. `docker run -d <image>`  
+8. `docker run -p <host>:<container> <image>`  
+9. `docker ps`  
+10. `docker ps -a`  
+11. `docker logs <container>`  
+12. `docker exec -it <container> sh`  
+13. `docker stop <container>`  
+14. `docker start <container>`  
+15. `docker restart <container>`  
+16. `docker rm <container>`  
+17. `docker rmi <image>`  
+18. `docker inspect <container>`  
+19. `docker stats`  
+20. `docker compose up -d`  
+21. `docker compose down`  
+22. `docker compose logs -f`  
+23. `docker network ls`  
+24. `docker volume ls`  
+25. `docker system prune`  
+26. `docker login`
+
+---
+
+## 6\. Essential Kubernetes Commands
+
+1. `kubectl version --client`  
+2. `kubectl cluster-info`  
+3. `kubectl get nodes`  
+4. `kubectl get pods`  
+5. `kubectl get pods -A`  
+6. `kubectl get deployments`  
+7. `kubectl get services`  
+8. `kubectl describe pod <pod>`  
+9. `kubectl logs <pod>`  
+10. `kubectl logs -f <pod>`  
+11. `kubectl exec -it <pod> -- sh`  
+12. `kubectl apply -f <file>`  
+13. `kubectl delete -f <file>`  
+14. `kubectl delete pod <pod>`  
+15. `kubectl rollout status deployment/<name>`  
+16. `kubectl rollout restart deployment/<name>`  
+17. `kubectl rollout undo deployment/<name>`  
+18. `kubectl scale deployment/<name> --replicas=<n>`  
+19. `kubectl port-forward <pod> <local>:<remote>`  
+20. `kubectl config get-contexts`  
+21. `kubectl config use-context <name>`  
+22. `kubectl top pods`  
+23. `kubectl get events`  
+24. `kubectl drain <node>`  
+25. `kubectl apply -k <dir>`  
+26. `kubectl create namespace <name>`

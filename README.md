@@ -7,12 +7,12 @@ A content-first engineering interview workspace built from the outlines in `cont
 ## What is in this build
 
 - **7 outline tracks** from 7 source markdown files: software engineering core, frontend, backend/system design, Node.js/JavaScript, full-stack toolkit, must-know checklist, and senior frontend/databases.
-- **39 sections · 669 outline items · 605 canonical topics.**
+- **41 sections · 721 outline items · 655 canonical topics.**
 - **12 authored lessons** across Node.js, Express, and NestJS, with syntax-highlighted code, Mermaid diagrams, TOC/scroll-spy, and an animated lesson tree.
 - **43 authored questions** with model answers, senior follow-ups, and common mistakes, grouped by lesson and topic.
 - **82 outline questions + 8 challenges** with self-answer space and self-ratings.
 - **20 LLD/HLD design canvases + 20 production-scenario canvases.**
-- **59 Git/Linux commands** with hints, copy buttons, and risk flags.
+- **111 Git/Linux/Docker/Kubernetes commands** with hints, copy buttons, and risk flags.
 - **Local-first progress:** bookmarks, status, confidence, prompt checks, notes, question attempts, design canvases, streaks, and JSON export/import. No account, server, or database.
 
 Outline topics without a lesson keep the study-sheet experience. Topics covered by a lesson render the lesson at the same `/topics/[slug]` URL, so links and progress keys stay stable.
@@ -85,7 +85,7 @@ See [`content/README.md`](content/README.md) for the lesson and question authori
 | `/questions` | Guided questions with model answers, plus the outline self-practice bank |
 | `/questions/[slug]` | Authored question detail with revealable model answer and follow-ups |
 | `/system-design` · `/system-design/[slug]` | LLD/HLD/scenario catalogue and structured canvas |
-| `/commands` | Git/Linux cheatsheets |
+| `/commands` | Git/Linux/Docker/Kubernetes cheatsheets |
 | `/progress` | Local dashboard, export/import/reset |
 | `/search` | Full-page search over the same index as the ⌘K palette |
 | `/roadmap` | Content status, authoring workflow, and deferred phases |

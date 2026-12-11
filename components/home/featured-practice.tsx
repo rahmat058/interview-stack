@@ -117,7 +117,7 @@ export function FeaturedPractice({
         <PracticeCard
           icon="Terminal"
           title="Command cheatsheets"
-          description="Git and Linux commands with one-line hints, copy buttons, and risk flags for destructive operations."
+          description="Git, Linux, Docker, and Kubernetes commands with one-line hints, copy buttons, and risk flags for destructive operations."
           badge={`${formatNumber(stats.commands)} commands`}
           href="/commands"
           linkLabel="Open commands"

@@ -76,7 +76,7 @@ export function HomeHero({ stats }: { stats: CurriculumStats }) {
           <Stat
             label="Commands"
             value={formatNumber(stats.commands)}
-            hint="Git and Linux"
+            hint="Git, Linux, Docker, K8s"
             className="border-border/70 bg-background/40"
           />
         </div>

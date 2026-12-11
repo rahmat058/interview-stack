@@ -7,7 +7,7 @@ import { formatNumber } from "@/lib/utils/format";
 export const metadata: Metadata = {
   title: "Command cheatsheets",
   description:
-    "Git and Linux command cheatsheets with one-line hints, copy buttons, and risk flags for destructive operations.",
+    "Git, Linux, Docker, and Kubernetes command cheatsheets with one-line hints, copy buttons, and risk flags for destructive operations.",
   alternates: { canonical: "/commands" },
 };
 
@@ -22,7 +22,7 @@ export default function CommandsPage() {
         title="Command cheatsheets"
         description={`${formatNumber(
           stats.commands
-        )} Git and Linux commands imported from the full-stack outline. Search, copy, and flag the destructive ones.`}
+        )} Git, Linux, Docker, and Kubernetes commands imported from the full-stack outline. Search, copy, and flag the destructive ones.`}
       />
 
       <div className="rounded-xl border border-border bg-surface-2/40 px-4 py-3 text-xs leading-5 text-muted">

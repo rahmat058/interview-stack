@@ -13,10 +13,75 @@ import type { CommandEntry } from "@/lib/content/types";
 import { cn } from "@/lib/utils/cn";
 import { formatNumber } from "@/lib/utils/format";
 
-type GroupKey = "all" | "git" | "linux";
+type GroupKey = "git" | "linux" | "docker" | "kubernetes";
+type FilterKey = "all" | GroupKey;
 
-function groupFor(entry: CommandEntry): "git" | "linux" {
-  return entry.section.title.toLowerCase().includes("git") ? "git" : "linux";
+interface GroupMeta {
+  key: GroupKey;
+  label: string;
+  title: string;
+  icon: string;
+  accent: string;
+}
+
+const GROUPS: GroupMeta[] = [
+  {
+    key: "git",
+    label: "Git",
+    title: "Git commands",
+    icon: "GitBranch",
+    accent: "accent-orange",
+  },
+  {
+    key: "linux",
+    label: "Linux",
+    title: "Linux commands",
+    icon: "Terminal",
+    accent: "accent-emerald",
+  },
+  {
+    key: "docker",
+    label: "Docker",
+    title: "Docker commands",
+    icon: "Box",
+    accent: "accent-sky",
+  },
+  {
+    key: "kubernetes",
+    label: "Kubernetes",
+    title: "Kubernetes commands",
+    icon: "Hexagon",
+    accent: "accent-violet",
+  },
+];
+
+const FILTERS: { key: FilterKey; label: string; icon: string }[] = [
+  { key: "all", label: "All", icon: "List" },
+  ...GROUPS.map(({ key, label, icon }) => ({ key, label, icon })),
+];
+
+const ROW_GRID =
+  "md:grid-cols-[minmax(0,1.35fr)_minmax(0,2fr)_8rem_10.5rem] md:items-center md:gap-4";
+
+function groupFor(entry: CommandEntry): GroupKey {
+  const title = entry.section.title.toLowerCase();
+  if (title.includes("git")) return "git";
+  if (title.includes("docker")) return "docker";
+  if (title.includes("kube")) return "kubernetes";
+  return "linux";
+}
+
+function RiskBadge({ risk }: { risk: ReturnType<typeof getCommandRisk> }) {
+  if (!risk) {
+    return <span className="hidden text-xs text-muted/50 md:inline">—</span>;
+  }
+
+  return (
+    <Badge tone={risk === "danger" ? "danger" : "warning"}>
+      <Icon name="TriangleAlert" className="size-3" />
+      {risk === "danger" ? "Destructive" : "Caution"}
+    </Badge>
+  );
 }
 
 function CommandRow({ entry }: { entry: CommandEntry }) {
@@ -25,23 +90,28 @@ function CommandRow({ entry }: { entry: CommandEntry }) {
   const risk = getCommandRisk(command);
 
   return (
-    <div
+    <li
       id={entry.item.anchor}
-      className="scroll-mt-24 rounded-xl border border-border bg-surface p-3 transition-colors hover:border-border-strong sm:p-4"
+      className="scroll-mt-24 px-3 py-3 transition-colors hover:bg-surface-2/50 sm:px-4"
     >
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex min-w-0 flex-wrap items-center gap-2">
-          <span className="font-mono text-sm text-accent">$</span>
-          <code className="min-w-0 overflow-x-auto whitespace-nowrap font-mono text-sm text-foreground">
+      <div className={cn("flex flex-col gap-2 md:grid", ROW_GRID)}>
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="select-none font-mono text-sm text-muted">$</span>
+          <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-[13px] leading-5 text-accent">
             {command}
           </code>
-          {risk ? (
-            <Badge tone={risk === "danger" ? "danger" : "warning"}>
-              {risk === "danger" ? "Destructive" : "Caution"}
-            </Badge>
-          ) : null}
         </div>
-        <div className="flex shrink-0 items-center gap-2">
+
+        <p className="text-xs leading-5 text-muted">
+          {hint ??
+            "What does this command do? Open the study sheet and write your own explanation."}
+        </p>
+
+        <div className={cn("flex items-center gap-2", !risk && "hidden md:flex")}>
+          <RiskBadge risk={risk} />
+        </div>
+
+        <div className="flex items-center gap-2 md:justify-end">
           <Link
             href={`/topics/${entry.item.topicSlug}`}
             className="text-[11px] font-medium text-accent hover:underline"
@@ -51,52 +121,71 @@ function CommandRow({ entry }: { entry: CommandEntry }) {
           <CopyButton value={command} label="Copy" compact />
         </div>
       </div>
-      <p className="mt-1.5 text-xs leading-5 text-muted">
-        {hint ??
-          "What does this command do? Open the study sheet and write your own explanation."}
-      </p>
-    </div>
+    </li>
   );
 }
 
-function CommandGroup({
-  title,
-  icon,
+function CommandTable({
+  group,
   entries,
 }: {
-  title: string;
-  icon: string;
+  group: GroupMeta;
   entries: CommandEntry[];
 }) {
   return (
-    <section>
-      <div className="flex items-center gap-2">
-        <Icon name={icon} className="size-4 text-muted" />
-        <h2 className="text-sm font-semibold text-foreground">{title}</h2>
-        <span className="text-xs text-muted">{formatNumber(entries.length)}</span>
+    <section
+      className={cn(
+        group.accent,
+        "overflow-hidden rounded-xl border border-border bg-surface"
+      )}
+    >
+      <div className="flex items-center gap-2.5 border-b border-border bg-surface-2/30 px-4 py-3">
+        <span className="flex size-7 items-center justify-center rounded-md border accent-border accent-bg accent-text">
+          <Icon name={group.icon} className="size-3.5" />
+        </span>
+        <h2 className="text-sm font-semibold text-foreground">{group.title}</h2>
+        <span className="font-mono text-[11px] text-muted">
+          {formatNumber(entries.length)}
+        </span>
       </div>
-      <div className="mt-2 space-y-1.5">
+
+      <div
+        className={cn(
+          "hidden border-b border-border bg-surface-2/50 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted md:grid",
+          ROW_GRID
+        )}
+      >
+        <span>Command</span>
+        <span>What it does</span>
+        <span>Risk</span>
+        <span className="text-right">Actions</span>
+      </div>
+
+      <ul className="divide-y divide-border">
         {entries.map((entry) => (
           <CommandRow key={entry.item.id} entry={entry} />
         ))}
-      </div>
+      </ul>
     </section>
   );
 }
 
 export function CommandList({ commands }: { commands: CommandEntry[] }) {
   const [query, setQuery] = useState("");
-  const [group, setGroup] = useState<GroupKey>("all");
+  const [group, setGroup] = useState<FilterKey>("all");
   const deferredQuery = useDeferredValue(query);
 
-  const counts = useMemo(
-    () => ({
+  const counts = useMemo(() => {
+    const result: Record<FilterKey, number> = {
       all: commands.length,
-      git: commands.filter((entry) => groupFor(entry) === "git").length,
-      linux: commands.filter((entry) => groupFor(entry) === "linux").length,
-    }),
-    [commands]
-  );
+      git: 0,
+      linux: 0,
+      docker: 0,
+      kubernetes: 0,
+    };
+    for (const entry of commands) result[groupFor(entry)] += 1;
+    return result;
+  }, [commands]);
 
   const filtered = useMemo(() => {
     const terms = normalizeSearchText(deferredQuery).split(" ").filter(Boolean);
@@ -114,8 +203,10 @@ export function CommandList({ commands }: { commands: CommandEntry[] }) {
     });
   }, [commands, deferredQuery, group]);
 
-  const gitEntries = filtered.filter((entry) => groupFor(entry) === "git");
-  const linuxEntries = filtered.filter((entry) => groupFor(entry) === "linux");
+  const grouped = GROUPS.map((meta) => ({
+    meta,
+    entries: filtered.filter((entry) => groupFor(entry) === meta.key),
+  })).filter(({ entries }) => entries.length > 0);
 
   function clearFilters() {
     setQuery("");
@@ -134,13 +225,7 @@ export function CommandList({ commands }: { commands: CommandEntry[] }) {
         />
 
         <div className="flex flex-wrap items-center gap-1 rounded-lg border border-border bg-surface p-1">
-          {(
-            [
-              ["all", "All", counts.all, "List"],
-              ["git", "Git", counts.git, "GitBranch"],
-              ["linux", "Linux", counts.linux, "Terminal"],
-            ] as const
-          ).map(([key, label, count, icon]) => (
+          {FILTERS.map(({ key, label, icon }) => (
             <button
               key={key}
               type="button"
@@ -149,13 +234,16 @@ export function CommandList({ commands }: { commands: CommandEntry[] }) {
               className={cn(
                 "inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70",
                 group === key
-                  ? "bg-surface-2 text-foreground"
-                  : "text-muted hover:text-foreground"
+                  ? "bg-accent/10 text-foreground"
+                  : "text-muted hover:bg-surface-2 hover:text-foreground"
               )}
             >
-              <Icon name={icon} className="size-3.5" />
+              <Icon
+                name={icon}
+                className={cn("size-3.5", group === key && "text-accent")}
+              />
               {label}
-              <span className="font-mono text-[10px] text-muted">{count}</span>
+              <span className="font-mono text-[10px] text-muted">{counts[key]}</span>
             </button>
           ))}
         </div>
@@ -164,19 +252,16 @@ export function CommandList({ commands }: { commands: CommandEntry[] }) {
       </div>
 
       {filtered.length ? (
-        <div className="space-y-6">
-          {gitEntries.length ? (
-            <CommandGroup title="Git commands" icon="GitBranch" entries={gitEntries} />
-          ) : null}
-          {linuxEntries.length ? (
-            <CommandGroup title="Linux commands" icon="Terminal" entries={linuxEntries} />
-          ) : null}
+        <div className="space-y-5">
+          {grouped.map(({ meta, entries }) => (
+            <CommandTable key={meta.key} group={meta} entries={entries} />
+          ))}
         </div>
       ) : (
         <EmptyState
           icon="Search"
           title="No commands match"
-          description="Try a different keyword, or clear the filters to browse all Git and Linux commands."
+          description="Try a different keyword, or clear the filters to browse Git, Linux, Docker, and Kubernetes commands."
           action={
             <button
               type="button"

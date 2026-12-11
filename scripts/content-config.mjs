@@ -85,6 +85,8 @@ export const SECTION_TITLE_FIXES = {
   "20 Systems Design Problems & Solutions": "Production Scenarios",
   "Essential Git Commands": "Git Commands",
   "Essential Linux Commands": "Linux Commands",
+  "Essential Docker Commands": "Docker Commands",
+  "Essential Kubernetes Commands": "Kubernetes Commands",
   "Backend Engineer Must Learn Topics": "Backend Engineering Topics",
   "Need To Know": "Technologies & Tools",
   "Must Know Concepts": "Distributed Systems & Infrastructure",
