@@ -197,6 +197,7 @@ async function DesignContent({
             <div className="min-w-0">
               <article
                 id="design-solution"
+                data-content-translate
                 className="lesson-article"
                 dangerouslySetInnerHTML={{ __html: solution.html }}
               />

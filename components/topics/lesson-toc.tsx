@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ContentText } from "@/components/i18n/content-text";
 import type { LessonHeading } from "@/lib/content/lesson-types";
 import { cn } from "@/lib/utils/cn";
 
@@ -77,7 +78,7 @@ export function LessonToc({
                     : "border-border text-muted hover:border-border-strong hover:text-foreground"
                 )}
               >
-                {heading.text}
+                <ContentText text={heading.text} />
               </a>
             </li>
           );

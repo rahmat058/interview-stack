@@ -105,12 +105,9 @@ html[data-language="bn"] body {
     "Bangla MN", "Vrinda", ui-sans-serif, system-ui, sans-serif;
 }
 
-.lang-bn-note {
-  display: none;
-}
-
-html[data-language="bn"] .lang-bn-note {
-  display: block;
+[data-content-translate][data-translating="true"] {
+  opacity: 0.65;
+  transition: opacity 160ms ease;
 }
 
 body,

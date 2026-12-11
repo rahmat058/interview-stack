@@ -1,6 +1,7 @@
 import { Badge, type BadgeTone } from "@/components/ui/badge";
 import { Breadcrumbs, type BreadcrumbItem } from "@/components/ui/breadcrumbs";
 import { ButtonLink } from "@/components/ui/button";
+import { ContentText } from "@/components/i18n/content-text";
 import { Icon } from "@/components/ui/icon";
 import type { LessonDoc } from "@/lib/content/lesson-types";
 import { TopicControls } from "./topic-controls";
@@ -51,14 +52,18 @@ export function LessonHeader({
       <h1 className="mt-3 max-w-3xl text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
         {lesson.title}
       </h1>
-      <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-strong">{lesson.summary}</p>
+      <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-strong">
+        <ContentText text={lesson.summary} />
+      </p>
 
       {lesson.objectives.length ? (
         <ul className="mt-4 grid gap-2 text-sm leading-6 text-muted-strong sm:grid-cols-2">
           {lesson.objectives.map((objective) => (
             <li key={objective} className="flex items-start gap-2">
               <Icon name="Check" className="mt-1 size-3.5 shrink-0 text-accent" />
-              <span>{objective}</span>
+              <span>
+                <ContentText text={objective} />
+              </span>
             </li>
           ))}
         </ul>

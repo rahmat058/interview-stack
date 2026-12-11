@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import { Icon } from "@/components/ui/icon";
 import { ANSWER_FRAMEWORK } from "@/lib/content/study-framework";
+import { useHydrated } from "@/lib/progress/hooks";
 import { LessonInteractions } from "./lesson-interactions";
 
 export interface StudyBriefOccurrence {
@@ -79,7 +80,8 @@ export function TopicStudyBrief({
   related: StudyBriefRelated[];
 }) {
   const { i18n } = useTranslation();
-  const isBn = i18n.resolvedLanguage === "bn";
+  const hydrated = useHydrated();
+  const isBn = hydrated && i18n.resolvedLanguage === "bn";
 
   const trackTitles = uniqueStrings(occurrences.map(({ trackTitle }) => trackTitle));
   const contexts = uniqueStrings(occurrences.map(({ sectionTitle }) => sectionTitle));

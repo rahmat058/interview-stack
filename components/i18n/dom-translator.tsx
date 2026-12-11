@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { useDomReady } from "@/lib/i18n/use-dom-ready";
 
 const SKIP_TAGS = new Set([
   "SCRIPT",
@@ -18,6 +19,8 @@ const SKIP_TAGS = new Set([
 
 const ATTRIBUTES = ["placeholder", "aria-label", "title", "alt"] as const;
 
+const SKIP_SELECTOR = "[data-no-translate], [data-content-translate]";
+
 const textOriginals = new WeakMap<Text, string>();
 const attributeOriginals = new WeakMap<Element, Map<string, string>>();
 
@@ -27,13 +30,16 @@ function normalize(value: string): string {
 
 export function DomTranslator() {
   const { i18n } = useTranslation();
+  const ready = useDomReady();
   const language = i18n.resolvedLanguage === "bn" ? "bn" : "en";
 
   useEffect(() => {
+    if (!ready) return;
+
     const translateText = (node: Text) => {
       const parent = node.parentElement;
       if (!parent) return;
-      if (SKIP_TAGS.has(parent.tagName) || parent.closest("[data-no-translate]")) {
+      if (SKIP_TAGS.has(parent.tagName) || parent.closest(SKIP_SELECTOR)) {
         return;
       }
 
@@ -58,7 +64,7 @@ export function DomTranslator() {
     };
 
     const translateAttributes = (element: Element) => {
-      if (SKIP_TAGS.has(element.tagName) || element.closest("[data-no-translate]")) {
+      if (SKIP_TAGS.has(element.tagName) || element.closest(SKIP_SELECTOR)) {
         return;
       }
 
@@ -91,7 +97,7 @@ export function DomTranslator() {
       if (root.nodeType !== Node.ELEMENT_NODE) return;
 
       const element = root as Element;
-      if (SKIP_TAGS.has(element.tagName) || element.closest("[data-no-translate]")) {
+      if (SKIP_TAGS.has(element.tagName) || element.closest(SKIP_SELECTOR)) {
         return;
       }
 
@@ -100,7 +106,7 @@ export function DomTranslator() {
         if (child.nodeType === Node.TEXT_NODE) translateText(child as Text);
       }
       element.querySelectorAll("*").forEach((child) => {
-        if (SKIP_TAGS.has(child.tagName) || child.closest("[data-no-translate]")) {
+        if (SKIP_TAGS.has(child.tagName) || child.closest(SKIP_SELECTOR)) {
           return;
         }
         translateAttributes(child);
@@ -132,7 +138,7 @@ export function DomTranslator() {
     });
 
     return () => observer.disconnect();
-  }, [i18n, language]);
+  }, [ready, i18n, language]);
 
   return null;
 }

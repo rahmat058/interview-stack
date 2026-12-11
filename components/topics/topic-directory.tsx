@@ -13,7 +13,7 @@ import { Select } from "@/components/ui/select";
 import { KIND_ICONS, KIND_LABELS } from "@/lib/content/derive";
 import { normalizeSearchText } from "@/lib/content/search";
 import type { ItemKind, TopicSummary } from "@/lib/content/types";
-import { useProgress } from "@/lib/progress/hooks";
+import { useHydrated, useProgress } from "@/lib/progress/hooks";
 import { cn } from "@/lib/utils/cn";
 import { formatNumber } from "@/lib/utils/format";
 
@@ -48,7 +48,8 @@ export function TopicDirectory({
   const [visible, setVisible] = useState(PAGE_SIZE);
 
   const { i18n } = useTranslation();
-  const isBn = i18n.resolvedLanguage === "bn";
+  const hydrated = useHydrated();
+  const isBn = hydrated && i18n.resolvedLanguage === "bn";
 
   const deferredQuery = useDeferredValue(query);
   const progress = useProgress();

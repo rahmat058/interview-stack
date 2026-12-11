@@ -1,3 +1,4 @@
+import { ContentText } from "@/components/i18n/content-text";
 import Link from "next/link";
 import { Badge, type BadgeTone } from "@/components/ui/badge";
 import { Breadcrumbs, type BreadcrumbItem } from "@/components/ui/breadcrumbs";
@@ -41,7 +42,7 @@ export function QuestionDetail({ question }: { question: AuthoredQuestionDoc }) 
         </div>
 
         <h1 className="mt-3 text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-          {question.title}
+          <ContentText text={question.title} />
         </h1>
 
         <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-muted">
@@ -77,6 +78,7 @@ export function QuestionDetail({ question }: { question: AuthoredQuestionDoc }) 
           >
             {question.promptHtml ? (
               <div
+                data-content-translate
                 className="lesson-article"
                 dangerouslySetInnerHTML={{ __html: question.promptHtml }}
               />
@@ -88,6 +90,7 @@ export function QuestionDetail({ question }: { question: AuthoredQuestionDoc }) 
                   Short answer
                 </p>
                 <div
+                  data-content-translate
                   className="lesson-article mt-2"
                   dangerouslySetInnerHTML={{ __html: question.shortAnswerHtml }}
                 />
@@ -98,6 +101,7 @@ export function QuestionDetail({ question }: { question: AuthoredQuestionDoc }) 
               <div>
                 <h2 className="text-sm font-semibold text-foreground">Detailed answer</h2>
                 <div
+                  data-content-translate
                   className="lesson-article mt-2"
                   dangerouslySetInnerHTML={{ __html: question.detailedAnswerHtml }}
                 />
@@ -110,6 +114,7 @@ export function QuestionDetail({ question }: { question: AuthoredQuestionDoc }) 
                   Follow-up questions
                 </h2>
                 <div
+                  data-content-translate
                   className="lesson-article mt-2"
                   dangerouslySetInnerHTML={{ __html: question.followUpHtml }}
                 />
@@ -120,6 +125,7 @@ export function QuestionDetail({ question }: { question: AuthoredQuestionDoc }) 
               <div>
                 <h2 className="text-sm font-semibold text-foreground">Common mistakes</h2>
                 <div
+                  data-content-translate
                   className="lesson-article mt-2"
                   dangerouslySetInnerHTML={{ __html: question.mistakesHtml }}
                 />

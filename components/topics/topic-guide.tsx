@@ -1,3 +1,4 @@
+import { ContentText } from "@/components/i18n/content-text";
 import { Icon } from "@/components/ui/icon";
 import type { TopicGuideDoc } from "@/lib/content/topic-guide-types";
 import { LessonInteractions } from "./lesson-interactions";
@@ -12,7 +13,7 @@ export function TopicGuide({ guide }: { guide: TopicGuideDoc }) {
         <div>
           <h2 className="text-sm font-semibold text-foreground">Reference guide</h2>
           <p className="mt-0.5 text-xs leading-5 text-muted">
-            {guide.summary} · {guide.readTimeMinutes} min read
+            <ContentText text={guide.summary} /> · {guide.readTimeMinutes} min read
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 text-[11px] text-muted">
@@ -33,17 +34,9 @@ export function TopicGuide({ guide }: { guide: TopicGuideDoc }) {
         </div>
       </div>
 
-      <p
-        data-no-translate
-        className="lang-bn-note border-b border-border bg-surface-2/40 px-4 py-2 text-xs leading-5 text-muted"
-      >
-        এই reference guide-টি English-এ আছে; technical terms English-এই রাখা হয়েছে। নিচের study
-        sheet বাংলায়।
-      </p>
-
       <div
         id={articleId}
-        data-no-translate
+        data-content-translate
         className="lesson-article px-4 py-5 sm:px-6"
         dangerouslySetInnerHTML={{ __html: guide.html }}
       />

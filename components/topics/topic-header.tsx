@@ -1,3 +1,4 @@
+import { ContentText } from "@/components/i18n/content-text";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Breadcrumbs, type BreadcrumbItem } from "@/components/ui/breadcrumbs";
@@ -83,12 +84,15 @@ export function TopicHeader({
         ) : null}
 
         {primaryKind === "challenge" && topic.summary ? (
-          <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-strong">{topic.summary}</p>
+          <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-strong">
+            <ContentText text={topic.summary} />
+          </p>
         ) : null}
 
         {primaryKind === "scenario" && topic.summary ? (
           <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-strong">
-            <span className="font-medium text-foreground">Source fix:</span> {topic.summary}
+            <span className="font-medium text-foreground">Source fix:</span>{" "}
+            <ContentText text={topic.summary} />
           </p>
         ) : null}
 

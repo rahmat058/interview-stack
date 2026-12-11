@@ -1,11 +1,13 @@
 "use client";
 
 import { useTranslation } from "react-i18next";
+import { useHydrated } from "@/lib/progress/hooks";
 import { cn } from "@/lib/utils/cn";
 
 export function LanguageToggle({ className }: { className?: string }) {
   const { i18n } = useTranslation();
-  const current = i18n.resolvedLanguage === "bn" ? "bn" : "en";
+  const hydrated = useHydrated();
+  const current = hydrated && i18n.resolvedLanguage === "bn" ? "bn" : "en";
 
   function changeLanguage(language: "en" | "bn") {
     void i18n.changeLanguage(language);
@@ -16,6 +18,12 @@ export function LanguageToggle({ className }: { className?: string }) {
     }
     document.documentElement.setAttribute("lang", language);
     document.documentElement.setAttribute("data-language", language);
+
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("lang")) {
+      url.searchParams.set("lang", language);
+      window.history.replaceState(null, "", url.toString());
+    }
   }
 
   return (

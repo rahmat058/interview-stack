@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { CopyButton } from "@/components/ui/copy-button";
 import { Icon } from "@/components/ui/icon";
 import { translatePrompt } from "@/lib/content/study-framework";
+import { useHydrated } from "@/lib/progress/hooks";
 
 export interface StudyPromptsTopic {
   slug: string;
@@ -21,7 +22,8 @@ export function StudyPrompts({
   solutionsBn: Record<string, string>;
 }) {
   const { i18n } = useTranslation();
-  const isBn = i18n.resolvedLanguage === "bn";
+  const hydrated = useHydrated();
+  const isBn = hydrated && i18n.resolvedLanguage === "bn";
 
   const prompts = topic.prompts.map((prompt) => ({
     ...prompt,

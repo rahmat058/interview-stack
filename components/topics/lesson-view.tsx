@@ -71,15 +71,9 @@ export function LessonView({
         </aside>
 
         <div className="min-w-0">
-          <p
-            data-no-translate
-            className="lang-bn-note mb-3 rounded-lg border border-border bg-surface-2/40 px-3 py-2 text-xs leading-5 text-muted"
-          >
-            এই lesson-এর মূল content English-এ আছে; technical terms English-এই রাখা হয়েছে।
-          </p>
           <article
             id="lesson-article"
-            data-no-translate
+            data-content-translate
             className="lesson-article"
             dangerouslySetInnerHTML={{ __html: lesson.html }}
           />
