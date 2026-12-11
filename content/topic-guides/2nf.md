@@ -2,6 +2,21 @@
 topic: 2nf
 title: 2NF
 summary: Second normal form is 1NF plus no partial dependency, so every non-key column depends on the whole composite key.
+solutions:
+  - question: "What is 2NF, in one or two sentences?"
+    answer: "2NF is 1NF plus no partial dependency: every non-key column depends on the whole composite primary key, not just one part of it."
+  - question: "Why does 2NF exist? What problem does it solve?"
+    answer: "It removes anomalies where a value that depends on only one key column is repeated across rows. A product name stored on every order line can drift, while the quantity genuinely belongs to the order line."
+  - question: "How does 2NF work internally?"
+    answer: "For a composite key, test each non-key column against each key part. If a column is determined by one part alone, move it to a table keyed by that part and reference it with a foreign key."
+  - question: "When would you use 2NF, and when would you avoid it?"
+    answer: "Use it for join tables and line items with composite keys where descriptive attributes belong to one entity. Avoid splitting when the key is a single column, because 1NF already implies 2NF in that case."
+  - question: "What trade-offs does 2NF introduce in production?"
+    answer: "The split adds a join on reads. It is usually an indexed primary-key lookup, but reporting across many tables can become expensive; use a read model or warehouse for analytics."
+  - question: "What are common mistakes or misconceptions about 2NF?"
+    answer: "A common mistake is applying 2NF to a single-column key, moving historical values such as unit price to the product table, or forgetting the foreign key and index that keep the join fast."
+  - question: "Describe a production scenario involving 2NF and how you would handle it."
+    answer: "An order_items table stores product_name alongside the composite key order_id plus product_id. A product rename updates some rows and not others. Move product_name to products, keep unit_price_minor on the line as a purchase-time snapshot, and join on product_id."
 ---
 
 ## In one sentence

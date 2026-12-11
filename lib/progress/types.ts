@@ -6,6 +6,7 @@ export interface TopicProgress {
   confidence: number;
   notes: string;
   checkedPrompts: string[];
+  answers: Record<string, string>;
   updatedAt: string;
 }
 

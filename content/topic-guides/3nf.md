@@ -2,6 +2,21 @@
 topic: 3nf
 title: 3NF
 summary: Third normal form removes transitive dependencies so non-key columns depend only on the key, not on other non-key columns.
+solutions:
+  - question: "What is 3NF, in one or two sentences?"
+    answer: "3NF is 2NF plus no transitive dependency: every non-key column depends directly on the key, not on another non-key column."
+  - question: "Why does 3NF exist? What problem does it solve?"
+    answer: "It removes duplicate lookup data. If department_name depends on department_id, storing it on every employee row means a rename must update every row and can leave contradictions."
+  - question: "How does 3NF work internally?"
+    answer: "Find non-key columns that determine other non-key columns. Move the dependent facts into a table keyed by that determinant and reference it with a foreign key."
+  - question: "When would you use 3NF, and when would you avoid it?"
+    answer: "Use it for transactional schemas with lookup tables such as departments, categories, or countries. Avoid over-normalizing tiny stable enums where a code and label are never joined."
+  - question: "What trade-offs does 3NF introduce in production?"
+    answer: "The lookup join is cheap and cacheable, but reporting across many dimensions can be expensive. Use a materialized view or warehouse for analytics rather than denormalizing by hand."
+  - question: "What are common mistakes or misconceptions about 3NF?"
+    answer: "A common mistake is keeping a denormalized copy without a refresh path, over-normalizing stable codes, or confusing 3NF with BCNF, which also handles overlapping candidate keys."
+  - question: "Describe a production scenario involving 3NF and how you would handle it."
+    answer: "An employees table stores department_name and department_head. A department rename requires updating every employee row. Move the department facts to departments, reference department_id, and join for display."
 ---
 
 ## In one sentence

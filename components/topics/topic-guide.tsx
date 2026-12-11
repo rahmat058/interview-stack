@@ -4,6 +4,7 @@ import { LessonInteractions } from "./lesson-interactions";
 
 export function TopicGuide({ guide }: { guide: TopicGuideDoc }) {
   const articleId = `topic-guide-${guide.slug}`;
+  const solutionCount = Object.keys(guide.solutions).length;
 
   return (
     <section className="overflow-hidden rounded-xl border border-border bg-surface">
@@ -14,14 +15,22 @@ export function TopicGuide({ guide }: { guide: TopicGuideDoc }) {
             {guide.summary} · {guide.readTimeMinutes} min read
           </p>
         </div>
-        <span className="inline-flex items-center gap-1 text-[11px] text-muted">
-          <Icon name="Workflow" className="size-3.5" />
-          {guide.diagrams.length
-            ? `${guide.diagrams.length} ${
-                guide.diagrams.length === 1 ? "diagram" : "diagrams"
-              }`
-            : "Text only"}
-        </span>
+        <div className="flex flex-wrap items-center gap-2 text-[11px] text-muted">
+          <span className="inline-flex items-center gap-1">
+            <Icon name="Workflow" className="size-3.5" />
+            {guide.diagrams.length
+              ? `${guide.diagrams.length} ${
+                  guide.diagrams.length === 1 ? "diagram" : "diagrams"
+                }`
+              : "Text only"}
+          </span>
+          {solutionCount ? (
+            <span className="inline-flex items-center gap-1">
+              <Icon name="CheckCheck" className="size-3.5" />
+              {solutionCount} exact solutions
+            </span>
+          ) : null}
+        </div>
       </div>
 
       <div

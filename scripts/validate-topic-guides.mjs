@@ -73,6 +73,26 @@ for (const filePath of files) {
   if (doc.slug !== slug) {
     fail(`Guide "${slug}" generated a mismatched slug "${doc.slug}"`);
   }
+
+  const solutions = doc.solutions ?? {};
+  if (typeof solutions !== "object" || Array.isArray(solutions)) {
+    fail(`Guide "${slug}" has invalid solutions`);
+  } else {
+    const promptLabels = new Set(
+      (topicsBySlug.get(slug)?.prompts ?? []).map((prompt) => prompt.label)
+    );
+    for (const question of Object.keys(solutions)) {
+      if (!promptLabels.has(question)) {
+        fail(`Guide "${slug}" has a solution for an unknown prompt: ${question}`);
+      }
+    }
+    const manifestGuide = (manifest?.guides ?? []).find((guide) => guide.slug === slug);
+    if (manifestGuide && manifestGuide.solutionCount !== Object.keys(solutions).length) {
+      fail(
+        `Guide "${slug}" solution count does not match the manifest (${Object.keys(solutions).length} vs ${manifestGuide.solutionCount})`
+      );
+    }
+  }
 }
 
 for (const guide of manifest?.guides ?? []) {

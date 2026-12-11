@@ -2,6 +2,21 @@
 topic: normalization
 title: Normalization
 summary: Why relational schemas split data into related tables, how 1NF through 3NF get there, and when denormalization is the right trade.
+solutions:
+  - question: "What is Normalization, in one or two sentences?"
+    answer: "Normalization is the process of organizing tables so each fact is stored once, removing redundancy that causes insert, update, and delete anomalies."
+  - question: "Why does Normalization exist? What problem does it solve?"
+    answer: "Without it, the same fact is repeated across rows. A customer address in every order can drift, and deleting the last order can erase the only product record."
+  - question: "How does Normalization work internally?"
+    answer: "Apply 1NF for atomic columns and no repeating groups, 2NF to remove partial dependencies on composite keys, and 3NF to remove transitive dependencies between non-key columns."
+  - question: "When would you use Normalization, and when would you avoid it?"
+    answer: "Use it for transactional schemas where correctness and update consistency matter. Avoid maximal normalization when a measured hot read path needs denormalization, but keep an explicit refresh owner."
+  - question: "What trade-offs does Normalization introduce in production?"
+    answer: "Normalization reduces anomalies but adds joins. The cost shows up as join fan-out on read-heavy paths; fix it with indexes, projections, pagination, or a read model rather than collapsing every table."
+  - question: "What are common mistakes or misconceptions about Normalization?"
+    answer: "A common mistake is treating normalization as a goal by itself, denormalizing without refresh logic, confusing it with partitioning or sharding, or using JSONB to avoid schema design and later needing constraints and joins."
+  - question: "Describe a production scenario involving Normalization and how you would handle it."
+    answer: "A wide orders table repeats customer, product, and department data. Split customers, products, orders, and order_items, keep the purchase-time price on the line, and denormalize a reporting view if joins become the measured bottleneck."
 ---
 
 ## What normalization is

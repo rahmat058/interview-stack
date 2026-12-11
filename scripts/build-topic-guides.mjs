@@ -82,6 +82,35 @@ async function main() {
       : 0;
     const readTimeMinutes = Math.max(1, Math.round(wordCount / 200));
 
+    const solutions = {};
+    if (parsed.data.solutions !== undefined) {
+      if (!Array.isArray(parsed.data.solutions)) {
+        throw new Error(`Guide "${slug}" solutions must be an array`);
+      }
+      const promptLabels = new Set(topic.prompts.map((prompt) => prompt.label));
+      for (const entry of parsed.data.solutions) {
+        if (!entry || typeof entry !== "object" || !entry.question || !entry.answer) {
+          throw new Error(`Guide "${slug}" has a solution without a question and answer`);
+        }
+        const question = String(entry.question).trim();
+        if (!promptLabels.has(question)) {
+          throw new Error(`Guide "${slug}" has a solution for an unknown prompt: ${question}`);
+        }
+        if (solutions[question]) {
+          throw new Error(`Guide "${slug}" has a duplicate solution for: ${question}`);
+        }
+        solutions[question] = String(entry.answer).trim();
+      }
+      const missing = topic.prompts.filter((prompt) => !solutions[prompt.label]);
+      if (missing.length) {
+        throw new Error(
+          `Guide "${slug}" is missing solutions for: ${missing
+            .map((prompt) => prompt.label)
+            .join(" | ")}`
+        );
+      }
+    }
+
     const doc = {
       schemaVersion: PIPELINE_VERSION,
       slug,
@@ -91,6 +120,7 @@ async function main() {
       headings: markdown.headings,
       html: markdown.html,
       diagrams: markdown.diagrams,
+      solutions,
       sourceFile: toPosixPath(path.relative(ROOT, filePath)),
     };
 
@@ -112,6 +142,7 @@ async function main() {
       sourceFile: guide.sourceFile,
       headingCount: guide.headings.length,
       hasDiagrams: guide.diagrams.length > 0,
+      solutionCount: Object.keys(guide.solutions).length,
     })),
   };
 
@@ -129,7 +160,7 @@ async function main() {
   }
   for (const guide of guides) {
     console.log(
-      `${guide.slug.padEnd(24)} ${guide.readTimeMinutes} min · ${guide.headings.length} headings · ${guide.diagrams.length} diagrams`
+      `${guide.slug.padEnd(24)} ${guide.readTimeMinutes} min · ${guide.headings.length} headings · ${guide.diagrams.length} diagrams · ${Object.keys(guide.solutions).length} solutions`
     );
   }
   console.log(`\nTOTAL: ${guides.length} topic guides`);

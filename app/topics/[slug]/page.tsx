@@ -8,6 +8,7 @@ import { StudyPrompts } from "@/components/topics/study-prompts";
 import { TopicHeader } from "@/components/topics/topic-header";
 import { TopicMeta } from "@/components/topics/topic-meta";
 import { TopicGuide } from "@/components/topics/topic-guide";
+import { TopicStudyBrief } from "@/components/topics/topic-study-brief";
 import { LessonView } from "@/components/topics/lesson-view";
 import { ContentSkeleton } from "@/components/ui/content-skeleton";
 import {
@@ -25,6 +26,7 @@ import {
   loadLessonDoc,
 } from "@/lib/content/lessons";
 import { getAuthoredQuestionsForLesson } from "@/lib/content/questions";
+import { getTopicSolutions } from "@/lib/content/study-framework";
 import { loadTopicGuide } from "@/lib/content/topic-guides";
 import type { TopicGuideDoc } from "@/lib/content/topic-guide-types";
 import { truncate } from "@/lib/utils/format";
@@ -137,18 +139,30 @@ function StudySheetView({
   const related = getRelatedTopics(topic);
   const neighbors = getTopicNeighbors(topic);
   const context = occurrences[0];
+  const solutions = {
+    ...getTopicSolutions(topic, occurrences),
+    ...(guide?.solutions ?? {}),
+  };
 
   return (
     <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_18rem]">
       <div className="min-w-0 space-y-6">
         <TopicHeader topic={topic} context={context} />
-        {guide ? <TopicGuide guide={guide} /> : null}
-        <StudyPrompts topic={topic} />
+        {guide ? (
+          <TopicGuide guide={guide} />
+        ) : (
+          <TopicStudyBrief topic={topic} occurrences={occurrences} related={related} />
+        )}
+        <StudyPrompts topic={topic} solutions={solutions} />
         <OccurrenceList occurrences={occurrences} />
         <RelatedTopics topics={related} />
         <PrevNext prev={neighbors.prev} next={neighbors.next} />
       </div>
-      <TopicMeta topic={topic} occurrences={occurrences} hasGuide={Boolean(guide)} />
+      <TopicMeta
+        topic={topic}
+        occurrences={occurrences}
+        guideKind={guide ? "authored" : "brief"}
+      />
     </div>
   );
 }

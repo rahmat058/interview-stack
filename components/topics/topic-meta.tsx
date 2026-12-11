@@ -7,11 +7,11 @@ import type { ItemContext, Topic } from "@/lib/content/types";
 export function TopicMeta({
   topic,
   occurrences,
-  hasGuide = false,
+  guideKind,
 }: {
   topic: Topic;
   occurrences: ItemContext[];
-  hasGuide?: boolean;
+  guideKind?: "authored" | "brief";
 }) {
   const sources = [
     ...new Set(occurrences.map(({ item }) => `${item.source.file}:${item.source.line}`)),
@@ -47,9 +47,15 @@ export function TopicMeta({
             </dd>
           </div>
           <div>
-            <dt className="text-muted">Reference guide</dt>
+            <dt className="text-muted">Study guide</dt>
             <dd className="mt-1">
-              {hasGuide ? <Badge tone="success">Ready</Badge> : <Badge tone="muted">None</Badge>}
+              {guideKind === "authored" ? (
+                <Badge tone="success">Authored</Badge>
+              ) : guideKind === "brief" ? (
+                <Badge tone="info">Generated</Badge>
+              ) : (
+                <Badge tone="muted">None</Badge>
+              )}
             </dd>
           </div>
           <div>
@@ -89,10 +95,15 @@ export function TopicMeta({
           Content status
         </p>
         <p className="mt-1.5">
-          {hasGuide ? (
+          {guideKind === "authored" ? (
             <>
               This topic has an authored reference guide above, with examples, diagrams, and
-              trade-offs. The study prompts and notes below are still yours to work through.
+              trade-offs. Every question below has an exact answer.
+            </>
+          ) : guideKind === "brief" ? (
+            <>
+              This topic has a generated study guide above, built from its outline context and
+              study prompts. Every question below has generated answer text.
             </>
           ) : (
             <>
@@ -103,10 +114,10 @@ export function TopicMeta({
           )}
         </p>
         <Link
-          href={hasGuide ? "/topics" : "/roadmap"}
+          href={guideKind ? "/topics" : "/roadmap"}
           className="mt-2 inline-flex items-center gap-1 font-medium text-accent hover:underline"
         >
-          {hasGuide ? "Browse topics" : "See the roadmap"}
+          {guideKind ? "Browse topics" : "See the roadmap"}
           <Icon name="ArrowRight" className="size-3" />
         </Link>
       </div>

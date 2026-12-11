@@ -65,6 +65,7 @@ const PHASES: {
       "85 guided lessons across all seven curriculum tracks.",
       "Frontend, software engineering core, full-stack toolkit, and must-know lessons authored.",
       "System design routes render complete LLD/HLD and production-scenario solutions.",
+      "Every canonical topic page has a study sheet with answer text and a guide layer: lesson, authored reference, or generated study guide.",
       "Add prerequisites, curated learning paths, and timed practice sets.",
       "Author question sets for the remaining lessons.",
     ],

@@ -45,12 +45,19 @@ function sanitizeTopic(value: unknown): TopicProgress | null {
   if (status !== "new" && status !== "learning" && status !== "review" && status !== "mastered") {
     return null;
   }
+  const answers: Record<string, string> = {};
+  if (isRecord(value.answers)) {
+    for (const [key, answer] of Object.entries(value.answers)) {
+      if (typeof answer === "string") answers[key] = answer.slice(0, MAX_NOTES);
+    }
+  }
   return {
     status,
     confidence:
       typeof value.confidence === "number" ? Math.round(clamp(value.confidence, 0, 5)) : 0,
     notes: typeof value.notes === "string" ? value.notes.slice(0, MAX_NOTES) : "",
     checkedPrompts: sanitizeStrings(value.checkedPrompts),
+    answers,
     updatedAt: typeof value.updatedAt === "string" ? value.updatedAt : "",
   };
 }
@@ -227,6 +234,7 @@ function createTopicProgress(): TopicProgress {
     confidence: 0,
     notes: "",
     checkedPrompts: [],
+    answers: {},
     updatedAt: now(),
   };
 }
@@ -305,6 +313,24 @@ export function togglePrompt(slug: string, promptId: string): void {
       ? current.checkedPrompts.filter((id) => id !== promptId)
       : [...current.checkedPrompts, promptId];
     draft.topics[slug] = { ...current, checkedPrompts: checked, updatedAt: now() };
+  });
+}
+
+export function setPromptAnswer(slug: string, promptId: string, answer: string): void {
+  update((draft) => {
+    const current = draft.topics[slug] ?? createTopicProgress();
+    const nextAnswer = answer.slice(0, MAX_NOTES);
+    const hasAnswer = nextAnswer.trim().length > 0;
+    const checkedPrompts =
+      hasAnswer && !current.checkedPrompts.includes(promptId)
+        ? [...current.checkedPrompts, promptId]
+        : current.checkedPrompts;
+    draft.topics[slug] = {
+      ...current,
+      answers: { ...current.answers, [promptId]: nextAnswer },
+      checkedPrompts,
+      updatedAt: now(),
+    };
   });
 }
 

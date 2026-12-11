@@ -61,9 +61,9 @@ export default function TopicsPage() {
         <span className="font-medium text-muted-strong">
           Lessons are authored; outlines are prompts.
         </span>{" "}
-        Guided lessons include explanations, runnable examples, and diagrams, with a worked
-        question set where one is authored. Canonical outline topics keep the structured study
-        sheet and local notes.
+        Guided lessons include explanations, runnable examples, and diagrams. Every canonical
+        topic also has a study sheet with question-by-question answer text, plus an authored
+        reference or a generated study guide.
       </div>
 
       <TopicsTabs

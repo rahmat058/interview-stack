@@ -69,6 +69,7 @@ export function useTrackProgress(topicSlugs: string[]): TrackProgressSummary {
         entry.checkedPrompts.length > 0 ||
         entry.status !== "new" ||
         entry.notes.trim().length > 0 ||
+        Object.values(entry.answers).some((answer) => answer.trim().length > 0) ||
         entry.confidence > 0
       ) {
         studied += 1;
@@ -116,6 +117,7 @@ export function useProgressSummary(knownTopicSlugs: string[]): ProgressSummary {
         entry.checkedPrompts.length > 0 ||
         entry.status !== "new" ||
         entry.notes.trim().length > 0 ||
+        Object.values(entry.answers).some((answer) => answer.trim().length > 0) ||
         entry.confidence > 0
       ) {
         studiedTopics += 1;

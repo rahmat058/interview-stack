@@ -2,6 +2,21 @@
 topic: 1nf
 title: 1NF
 summary: First normal form means every column holds a single atomic value and every row is unique, with no repeating groups.
+solutions:
+  - question: "What is 1NF, in one or two sentences?"
+    answer: "1NF is the normal form where every column holds one atomic value, every row is unique, and no column stores a repeating group. A list of items in one cell or item_1, item_2, item_3 columns violates it."
+  - question: "Why does 1NF exist? What problem does it solve?"
+    answer: "It exists to remove repeating groups that force the application to parse cells, block foreign keys, and create update anomalies. Without it, the same item can be stored as text, an array, or numbered columns in different rows."
+  - question: "How does 1NF work internally?"
+    answer: "It splits a repeating group into a child table with one row per value, keeping a primary key on the parent and a foreign key on the child. Each cell then holds one value, so the database can enforce types, constraints, and joins."
+  - question: "When would you use 1NF, and when would you avoid it?"
+    answer: "Use it when a column holds a list or numbered columns that you need to filter, join, or constrain. Avoid forcing it when a document is truly opaque and always read as a whole, but do not use JSONB just to avoid schema design."
+  - question: "What trade-offs does 1NF introduce in production?"
+    answer: "The cost is an extra table and a join on reads. The join can fan out for large orders, so index the child foreign key, paginate lines, and load them in one batched query instead of N+1."
+  - question: "What are common mistakes or misconceptions about 1NF?"
+    answer: "A common mistake is thinking 1NF means no duplicate rows; uniqueness is a separate constraint. Another is keeping comma-separated values or JSON arrays and then discovering you need constraints and joins."
+  - question: "Describe a production scenario involving 1NF and how you would handle it."
+    answer: "An orders table stores items as a comma-separated string. Searching for a product or enforcing a foreign key is impossible, and a rename corrupts history. Split items into order_items with product_id, quantity, and a purchase-time price, then join on order_id."
 ---
 
 ## In one sentence

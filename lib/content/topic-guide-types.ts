@@ -9,6 +9,7 @@ export interface TopicGuideDoc {
   headings: LessonHeading[];
   html: string;
   diagrams: LessonDiagram[];
+  solutions: Record<string, string>;
   sourceFile: string;
 }
 
@@ -20,6 +21,7 @@ export interface TopicGuideManifestEntry {
   sourceFile: string;
   headingCount: number;
   hasDiagrams: boolean;
+  solutionCount: number;
 }
 
 export interface TopicGuideManifest {
