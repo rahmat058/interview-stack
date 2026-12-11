@@ -139,9 +139,43 @@ function StudySheetView({
   const related = getRelatedTopics(topic);
   const neighbors = getTopicNeighbors(topic);
   const context = occurrences[0];
-  const solutions = {
-    ...getTopicSolutions(topic, occurrences),
+  const solutionsEn = {
+    ...getTopicSolutions(topic, occurrences, "en"),
     ...(guide?.solutions ?? {}),
+  };
+  const solutionsBn = getTopicSolutions(topic, occurrences, "bn");
+  const briefTopic = {
+    slug: topic.slug,
+    title: topic.title,
+    summary: topic.summary,
+    kinds: topic.kinds,
+    promptCount: topic.prompts.length,
+  };
+  const briefOccurrences = occurrences.map(({ track, section, item }) => ({
+    itemId: item.id,
+    trackSlug: track.slug,
+    trackTitle: track.title,
+    sectionTitle: section.title,
+    sectionAnchor: section.anchor,
+    prompt: item.prompt,
+    command: item.command,
+    symptom: item.symptom,
+    fix: item.fix,
+    childLabels: item.children.map((child) => child.label),
+    sourceFile: item.source.file,
+    sourceLine: item.source.line,
+  }));
+  const briefRelated = related.map((item) => ({
+    slug: item.slug,
+    title: item.title,
+  }));
+  const promptTopic = {
+    slug: topic.slug,
+    title: topic.title,
+    prompts: topic.prompts.map((prompt) => ({
+      id: prompt.id,
+      label: prompt.label,
+    })),
   };
   const lessonLink = guide?.lesson
     ? {
@@ -164,9 +198,13 @@ function StudySheetView({
         {guide ? (
           <TopicGuide guide={guide} />
         ) : (
-          <TopicStudyBrief topic={topic} occurrences={occurrences} related={related} />
+          <TopicStudyBrief
+            topic={briefTopic}
+            occurrences={briefOccurrences}
+            related={briefRelated}
+          />
         )}
-        <StudyPrompts topic={topic} solutions={solutions} />
+        <StudyPrompts topic={promptTopic} solutions={solutionsEn} solutionsBn={solutionsBn} />
         <OccurrenceList occurrences={occurrences} />
         <RelatedTopics topics={related} />
         <PrevNext prev={neighbors.prev} next={neighbors.next} />

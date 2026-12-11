@@ -2,6 +2,7 @@
 
 import { useDeferredValue, useMemo, useState } from "react";
 import Link from "next/link";
+import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -45,6 +46,9 @@ export function TopicDirectory({
   const [bookmarkedOnly, setBookmarkedOnly] = useState(false);
   const [sort, setSort] = useState<"az" | "track">("az");
   const [visible, setVisible] = useState(PAGE_SIZE);
+
+  const { i18n } = useTranslation();
+  const isBn = i18n.resolvedLanguage === "bn";
 
   const deferredQuery = useDeferredValue(query);
   const progress = useProgress();
@@ -143,7 +147,11 @@ export function TopicDirectory({
         <SearchInput
           value={query}
           onChange={handleQuery}
-          placeholder={`Search ${formatNumber(topics.length)} topics…`}
+          placeholder={
+            isBn
+              ? `${formatNumber(topics.length)}টি topic search করুন…`
+              : `Search ${formatNumber(topics.length)} topics…`
+          }
           label="Search topics"
           className="xl:max-w-md xl:flex-1"
         />
@@ -216,8 +224,19 @@ export function TopicDirectory({
 
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
         <span>
-          {formatNumber(filtered.length)} {filtered.length === 1 ? "topic" : "topics"}
-          {filtered.length !== topics.length ? ` of ${formatNumber(topics.length)}` : ""}
+          {isBn
+            ? `${formatNumber(filtered.length)}টি topic${
+                filtered.length !== topics.length
+                  ? ` (${formatNumber(topics.length)}টির মধ্যে)`
+                  : ""
+              }`
+            : `${formatNumber(filtered.length)} ${
+                filtered.length === 1 ? "topic" : "topics"
+              }${
+                filtered.length !== topics.length
+                  ? ` of ${formatNumber(topics.length)}`
+                  : ""
+              }`}
         </span>
         {hasFilters ? (
           <button
@@ -292,7 +311,13 @@ export function TopicDirectory({
                 size="sm"
                 onClick={() => setVisible((value) => value + PAGE_SIZE)}
               >
-                Show {formatNumber(Math.min(PAGE_SIZE, filtered.length - visible))} more
+                {isBn
+                  ? `আরও ${formatNumber(
+                      Math.min(PAGE_SIZE, filtered.length - visible)
+                    )}টি দেখান`
+                  : `Show ${formatNumber(
+                      Math.min(PAGE_SIZE, filtered.length - visible)
+                    )} more`}
               </Button>
             </div>
           ) : null}

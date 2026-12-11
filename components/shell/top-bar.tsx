@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { BrandMark } from "./brand";
+import { LanguageToggle } from "./language-toggle";
 import { MobileNav } from "./mobile-nav";
 import { SearchButton } from "./search-button";
 import { ThemeToggle } from "./theme-toggle";
@@ -36,6 +37,7 @@ export function TopBar({ stats }: { stats: ShellStats }) {
           <Icon name="BarChart3" className="size-3.5" />
           <span className="hidden md:inline">Progress</span>
         </Link>
+        <LanguageToggle />
         <ThemeToggle />
       </div>
     </header>

@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { LanguageProvider } from "@/components/i18n/language-provider";
 import { AppShell } from "@/components/shell/app-shell";
+import { LanguageScript } from "@/components/shell/language-script";
 import { ThemeScript } from "@/components/shell/theme-script";
 import { SITE } from "@/lib/site";
 
@@ -68,6 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-language="en"
       data-theme="dark"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
@@ -75,6 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <ThemeScript />
+        <LanguageScript />
       </head>
       <body
         suppressHydrationWarning
@@ -83,7 +87,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <AppShell>{children}</AppShell>
+        <LanguageProvider>
+          <AppShell>{children}</AppShell>
+        </LanguageProvider>
       </body>
     </html>
   );

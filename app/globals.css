@@ -100,6 +100,19 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+html[data-language="bn"] body {
+  font-family: var(--font-geist-sans), "Noto Sans Bengali", "Nirmala UI",
+    "Bangla MN", "Vrinda", ui-sans-serif, system-ui, sans-serif;
+}
+
+.lang-bn-note {
+  display: none;
+}
+
+html[data-language="bn"] .lang-bn-note {
+  display: block;
+}
+
 body,
 button,
 input,

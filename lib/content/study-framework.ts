@@ -20,11 +20,178 @@ function meaningfulSummary(topic: Topic): string | null {
   return summary;
 }
 
-export function getGeneratedSolution(
+export type StudyLocale = "en" | "bn";
+
+export function translatePrompt(
+  label: string,
+  locale: StudyLocale,
+  topicTitle: string
+): string {
+  if (locale === "en") return label;
+
+  const title = topicTitle;
+
+  if (label === `What is ${title}, in one or two sentences?`) {
+    return `${title} কী, এক-দুই বাক্যে?`;
+  }
+  if (label === `Why does ${title} exist? What problem does it solve?`) {
+    return `${title} কেন আছে? এটি কী problem solve করে?`;
+  }
+  if (label === `How does ${title} work internally?`) {
+    return `${title} internally কীভাবে কাজ করে?`;
+  }
+  if (label === `When would you use ${title}, and when would you avoid it?`) {
+    return `${title} কখন use করবেন, আর কখন avoid করবেন?`;
+  }
+  if (label === `What trade-offs does ${title} introduce in production?`) {
+    return `${title} production-এ কী trade-offs আনে?`;
+  }
+  if (label === `What are common mistakes or misconceptions about ${title}?`) {
+    return `${title} নিয়ে common mistakes বা misconceptions কী?`;
+  }
+  if (
+    label === `Describe a production scenario involving ${title} and how you would handle it.`
+  ) {
+    return `${title} জড়িত একটি production scenario এবং আপনি কীভাবে handle করবেন—বর্ণনা করুন।`;
+  }
+  if (label.startsWith("What does ") && label.endsWith(" do?")) {
+    return `${title} কী করে?`;
+  }
+  if (label.startsWith("Which flags or arguments matter most")) {
+    return "কোন flags বা arguments সবচেয়ে গুরুত্বপূর্ণ, এবং তাদের risk কী?";
+  }
+  if (label.startsWith("Show a safe example")) {
+    return "একটি safe example দেখান এবং এটি ঠিক কী change করে তা বলুন।";
+  }
+  if (label.startsWith("When would you reach for this during an incident")) {
+    return "Incident-এর সময় এটি কখন ব্যবহার করবেন?";
+  }
+  if (label === "Give the short interview answer.") {
+    return "Short interview answer দিন।";
+  }
+  if (label.startsWith("Explain the internals and the trade-offs")) {
+    return "Internals এবং trade-offs ব্যাখ্যা করুন।";
+  }
+  if (label.startsWith("Describe a production example or failure mode")) {
+    return "একটি production example বা failure mode বর্ণনা করুন।";
+  }
+  if (label.startsWith("What follow-up questions")) {
+    return "Interviewer কী follow-up questions করতে পারে?";
+  }
+
+  return label;
+}
+
+function getBanglaSolution(
   topic: Topic,
   prompt: StudyPrompt,
   occurrences: ItemContext[]
 ): string {
+  const label = prompt.label.toLowerCase();
+  const title = topic.title;
+  const context = topic.appearsIn[0]?.context ?? "outline";
+  const kind = KIND_LABELS[topic.kinds[0] ?? "concept"] ?? "topic";
+  const summary = meaningfulSummary(topic);
+  const command = firstValue(occurrences.map(({ item }) => item.command));
+  const symptom = firstValue(occurrences.map(({ item }) => item.symptom));
+  const fix = firstValue(occurrences.map(({ item }) => item.fix));
+  const children = [
+    ...new Set(occurrences.flatMap(({ item }) => item.children.map((child) => child.label))),
+  ];
+  const childText = children.length
+    ? `Related subtopics: ${children.slice(0, 4).join(", ")}।`
+    : "";
+
+  if (topic.kinds.includes("question") || topic.kinds.includes("challenge")) {
+    if (label.includes("short interview answer")) {
+      return `"${title}"-এর একটি direct one-paragraph answer দিন, একটি trade-off এবং একটি production example সহ।`;
+    }
+    if (label.includes("internals")) {
+      return `"${title}"-এর internals, trade-offs এবং failure modes explain করুন। production-এ কী measure করবেন বলুন।`;
+    }
+    if (label.includes("production example") || label.includes("failure mode")) {
+      return `"${title}"-এর একটি concrete production example বা failure mode দিন, evidence, root cause এবং fix সহ।`;
+    }
+    if (label.includes("follow-up")) {
+      return `"${title}" নিয়ে edge cases, failure modes এবং production trade-offs-এর follow-up আসতে পারে। একটি example এবং counterexample রাখুন।`;
+    }
+    return `"${title}"-এর সরাসরি এক বাক্যের উত্তর দিন, তারপর internals, একটি trade-off এবং একটি concrete example যোগ করুন।`;
+  }
+
+  if (label.startsWith("what is") || label.startsWith("what are")) {
+    return summary
+      ? `${summary} Interview-এ এক বাক্যে define করুন, boundary বলুন, এবং একটি concrete example দিন।`
+      : `${title} হলো ${context}-এর একটি ${kind}। এক বাক্যে define করুন, এটি কী নয় তা বলুন, এবং একটি concrete example দিন।${childText}`;
+  }
+
+  if (label.startsWith("why")) {
+    return `${title} কেন ${context}-এ দরকার, এটি না থাকলে কী failure হয়, এবং এর cost কী—এগুলো explain করুন। একটি concrete symptom দিন।`;
+  }
+
+  if (label.startsWith("how")) {
+    return `${title} internally কীভাবে কাজ করে ধাপে ধাপে বলুন: input, data flow/algorithm, key data structure/protocol, এবং failure modes।${childText}`;
+  }
+
+  if (label.startsWith("when")) {
+    return `${title} কখন ${context}-এর constraint-এর সাথে match করে use করবেন, আর কখন simpler alternative বা cost-এর কারণে avoid করবেন—দুই ক্ষেত্রেই একটি example দিন।`;
+  }
+
+  if (label.includes("trade-off") || label.includes("tradeoff")) {
+    return `${title}-এর benefits, cost/bottleneck, mitigation, এবং production-এ কোন metric দেখবেন—এগুলো বলুন।`;
+  }
+
+  if (label.includes("mistake") || label.includes("misconception")) {
+    return `${title} নিয়ে সবচেয়ে common misconception, এটি কোন production symptom তৈরি করে, এবং সঠিক mental model বা prevention কী—বলুন।`;
+  }
+
+  if (
+    label.includes("production scenario") ||
+    label.includes("failure mode") ||
+    label.startsWith("describe a production")
+  ) {
+    if (symptom || fix) {
+      return [
+        symptom ? `Symptom: ${symptom}` : null,
+        fix ? `Fix: ${fix}` : null,
+        "Detection, root cause, remediation, এবং prevention—walk through করুন।",
+      ]
+        .filter(Boolean)
+        .join(" ");
+    }
+    return `${title}-এর একটি concrete production context দিন, symptom এবং evidence বলুন, তারপর root cause, fix এবং prevention cover করুন।`;
+  }
+
+  if (label.includes("short interview answer")) {
+    return `এক paragraph-এ ${title} define করুন, কেন এটি আছে বলুন, এবং একটি trade-off বলুন।`;
+  }
+
+  if (label.includes("internals")) {
+    return `${title}-এর internal mechanism, data flow, trade-offs, failure modes এবং production metric—explain করুন।`;
+  }
+
+  if (label.includes("follow-up")) {
+    return `${title} নিয়ে edge cases, failure modes এবং production trade-offs-এর follow-up আসতে পারে। একটি example এবং counterexample রাখুন।`;
+  }
+
+  if (label.includes("example") || label.includes("smallest")) {
+    return `${title}-এর smallest concrete example দিন: input, change, result, risk এবং verification.`;
+  }
+
+  if (command) {
+    return `Command হলো \`${command}\`। এটি কী reads বা changes, important flags, এবং production risk—explain করুন।`;
+  }
+
+  return `${title}-এর এক বাক্যের definition, একটি concrete example, main trade-off, এবং production verification—এগুলো দিন।`;
+}
+
+export function getGeneratedSolution(
+  topic: Topic,
+  prompt: StudyPrompt,
+  occurrences: ItemContext[],
+  locale: StudyLocale = "en"
+): string {
+  if (locale === "bn") return getBanglaSolution(topic, prompt, occurrences);
+
   const label = prompt.label.toLowerCase();
   const title = topic.title;
   const context = topic.appearsIn[0]?.context ?? "the outline";
@@ -124,11 +291,12 @@ export function getGeneratedSolution(
 
 export function getTopicSolutions(
   topic: Topic,
-  occurrences: ItemContext[]
+  occurrences: ItemContext[],
+  locale: StudyLocale = "en"
 ): Record<string, string> {
   const solutions: Record<string, string> = {};
   for (const prompt of topic.prompts) {
-    solutions[prompt.label] = getGeneratedSolution(topic, prompt, occurrences);
+    solutions[prompt.label] = getGeneratedSolution(topic, prompt, occurrences, locale);
   }
   return solutions;
 }

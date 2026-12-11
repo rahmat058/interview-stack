@@ -33,8 +33,17 @@ export function TopicGuide({ guide }: { guide: TopicGuideDoc }) {
         </div>
       </div>
 
+      <p
+        data-no-translate
+        className="lang-bn-note border-b border-border bg-surface-2/40 px-4 py-2 text-xs leading-5 text-muted"
+      >
+        এই reference guide-টি English-এ আছে; technical terms English-এই রাখা হয়েছে। নিচের study
+        sheet বাংলায়।
+      </p>
+
       <div
         id={articleId}
+        data-no-translate
         className="lesson-article px-4 py-5 sm:px-6"
         dangerouslySetInnerHTML={{ __html: guide.html }}
       />
