@@ -47,7 +47,7 @@ function DesignCard({
           <Badge tone={isScenario ? "danger" : "accent"}>
             {isScenario ? "Scenario" : entry.item.designType?.toUpperCase()}
           </Badge>
-          {hasLesson ? <Badge tone="success">Guided lesson</Badge> : null}
+          {hasLesson ? <Badge tone="success">Complete solution</Badge> : null}
         </div>
         {started ? <Badge tone="success">Started</Badge> : null}
       </div>
@@ -65,8 +65,8 @@ function DesignCard({
       )}
 
       <div className="mt-auto flex items-center gap-1 pt-3 text-[11px] text-muted">
-        <Icon name="NotebookPen" className="size-3" />
-        {sections.length} canvas sections
+        <Icon name={hasLesson ? "BookOpen" : "NotebookPen"} className="size-3" />
+        {hasLesson ? "Complete reference solution" : `${sections.length} canvas sections`}
         <Icon
           name="ArrowRight"
           className="ml-auto size-3 opacity-0 transition-opacity group-hover:opacity-100"
@@ -95,14 +95,14 @@ export function DesignCatalog({
       {
         key: "lld",
         label: "Low-level design",
-        description: "Model classes, interfaces, state, concurrency, and test cases.",
+        description: "Complete low-level solutions: classes, concurrency, framework code, and data models.",
         entries: designs.filter((entry) => entry.item.designType === "lld"),
       },
       {
         key: "hld",
         label: "High-level design",
         description:
-          "Requirements, estimates, architecture, bottlenecks, failure handling, and trade-offs.",
+          "Complete high-level solutions: requirements, architecture, scaling, bottlenecks, and trade-offs.",
         entries: designs.filter((entry) => entry.item.designType === "hld"),
       },
       {

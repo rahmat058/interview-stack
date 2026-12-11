@@ -11,6 +11,7 @@
 ## Content
 
 - For technical lesson/course content, wants examples shown in both frameworks (Express and NestJS) and both databases (PostgreSQL and MongoDB) rather than a single stack, plus explicit diagrams/flows where they help. Confidence: 0.6
+- Expects content/feature work to cover the full set of tracks in scope, not a hand-picked subset — corrected the assistant for authoring lessons for only two tracks when the app has seven. Confidence: 0.65
 
 ## Layout / UX
 

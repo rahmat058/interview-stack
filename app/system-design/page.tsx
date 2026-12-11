@@ -6,9 +6,9 @@ import { getLessonByTopicSlug } from "@/lib/content/lessons";
 import { formatNumber } from "@/lib/utils/format";
 
 export const metadata: Metadata = {
-  title: "System design lab",
+  title: "System design solutions",
   description:
-    "Low-level design, high-level design, and production-scenario canvases with structured prompts and locally saved notes.",
+    "Complete low-level and high-level design reference solutions with diagrams, code, data models, bottlenecks, and trade-offs, plus production-scenario practice canvases.",
   alternates: { canonical: "/system-design" },
 };
 
@@ -27,21 +27,20 @@ export default function SystemDesignPage() {
     <div className="space-y-6">
       <PageHeader
         eyebrow="Design"
-        title="System design lab"
-        description={`${formatNumber(stats.designs)} LLD/HLD problems and ${formatNumber(
+        title="System design solutions"
+        description={`${formatNumber(stats.designs)} complete LLD/HLD reference solutions with code, diagrams, bottlenecks, and trade-offs, plus ${formatNumber(
           stats.scenarios
-        )} production scenarios. Each one opens a structured canvas that saves locally.`}
+        )} production-scenario practice canvases.`}
       />
 
       <div className="rounded-xl border border-border bg-surface-2/40 px-4 py-3 text-xs leading-5 text-muted">
         <span className="font-medium text-muted-strong">
           {lessonCount
-            ? `Reference lessons are available for ${lessonCount} of these problems.`
+            ? `Complete reference solutions are available for ${lessonCount} LLD/HLD problems.`
             : "Reference solutions are pending."}
         </span>{" "}
-        The canvas is the practice surface: clarify requirements, write the estimates and APIs,
-        name the bottlenecks, and state the trade-offs. Covered problems also link to an authored
-        guided lesson with code, data models, and diagrams.
+        Each solution covers requirements, architecture, data models, code, diagrams,
+        bottlenecks, and trade-offs. Production scenarios remain interactive practice canvases.
       </div>
 
       <DesignCatalog designs={designs} scenarios={scenarios} lessonSlugs={lessonSlugs} />

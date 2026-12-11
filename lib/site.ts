@@ -55,7 +55,7 @@ export const NAV_SECTIONS: NavSection[] = [
         href: "/system-design",
         label: "System Design",
         icon: "Network",
-        description: "LLD, HLD, and production scenarios.",
+        description: "Complete LLD/HLD solutions and production scenarios.",
       },
       {
         href: "/commands",

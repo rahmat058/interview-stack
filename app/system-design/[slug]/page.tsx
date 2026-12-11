@@ -7,12 +7,14 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { ButtonLink } from "@/components/ui/button";
 import { ContentSkeleton } from "@/components/ui/content-skeleton";
 import { Icon } from "@/components/ui/icon";
+import { LessonInteractions } from "@/components/topics/lesson-interactions";
+import { LessonToc } from "@/components/topics/lesson-toc";
 import { accentStyle } from "@/lib/content/derive";
 import {
   getDesignBySlug,
   getDesignEntries,
 } from "@/lib/content";
-import { getLessonByTopicSlug } from "@/lib/content/lessons";
+import { getLessonByTopicSlug, loadLessonDoc } from "@/lib/content/lessons";
 import { cn } from "@/lib/utils/cn";
 import { truncate } from "@/lib/utils/format";
 
@@ -41,7 +43,7 @@ export async function generateMetadata({
     entry.item.kind === "scenario" && entry.item.fix
       ? truncate(entry.item.fix, 155)
       : lesson
-        ? `Structured ${typeLabel} canvas for ${entry.item.label}, with an authored guided lesson covering code, data models, and diagrams.`
+        ? `Complete reference solution for ${entry.item.label}: requirements, architecture, data models, code, diagrams, bottlenecks, and trade-offs.`
         : `Structured ${typeLabel} canvas for ${entry.item.label}: requirements, architecture, bottlenecks, and trade-offs.`;
 
   return {
@@ -82,6 +84,7 @@ async function DesignContent({
   const accent = accentStyle(track.accent);
   const isScenario = item.kind === "scenario";
   const lesson = getLessonByTopicSlug(item.topicSlug);
+  const solution = lesson ? await loadLessonDoc(lesson.key) : undefined;
   const typeLabel = isScenario
     ? "Production scenario"
     : item.designType === "lld"
@@ -108,13 +111,15 @@ async function DesignContent({
 
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <Badge tone={isScenario ? "danger" : "accent"}>{typeLabel}</Badge>
-            {lesson ? (
+            {solution ? (
               <>
-                <Badge tone="success">Guided lesson available</Badge>
+                <Badge tone="success">Complete reference solution</Badge>
                 <Badge tone="muted">
-                  {lesson.difficulty} · {lesson.readTimeMinutes} min
+                  {lesson?.difficulty} · {lesson?.readTimeMinutes} min
                 </Badge>
               </>
+            ) : isScenario ? (
+              <Badge tone="muted">Practice canvas</Badge>
             ) : (
               <Badge tone="muted">Reference solution pending</Badge>
             )}
@@ -152,14 +157,14 @@ async function DesignContent({
 
           <div className="mt-4 flex flex-wrap gap-2">
             {lesson ? (
-              <ButtonLink href={`/topics/${lesson.slug}`} size="sm">
-                Read the guided lesson
+              <ButtonLink href={`/topics/${lesson.slug}`} variant="secondary" size="sm">
+                Open topic page
                 <Icon name="ArrowRight" className="size-3.5" />
               </ButtonLink>
             ) : null}
             <ButtonLink href="/system-design" variant="secondary" size="sm">
               <Icon name="ArrowLeft" className="size-3.5" />
-              Back to lab
+              Back to system design
             </ButtonLink>
             <ButtonLink
               href={`/tracks/${track.slug}#${section.anchor}`}
@@ -172,7 +177,45 @@ async function DesignContent({
         </div>
       </div>
 
-      <DesignCanvas entry={entry} />
+      {solution ? (
+        <div className="space-y-4">
+          <details className="group rounded-xl border border-border bg-surface xl:hidden">
+            <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 text-sm font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70">
+              <Icon name="ListFilter" className="size-4 text-muted" />
+              On this page
+              <Icon
+                name="ChevronDown"
+                className="ml-auto size-4 text-muted transition-transform group-open:rotate-180"
+              />
+            </summary>
+            <div className="border-t border-border p-4">
+              <LessonToc headings={solution.headings} />
+            </div>
+          </details>
+
+          <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_15rem]">
+            <div className="min-w-0">
+              <article
+                id="design-solution"
+                className="lesson-article"
+                dangerouslySetInnerHTML={{ __html: solution.html }}
+              />
+              <LessonInteractions
+                articleId="design-solution"
+                diagrams={solution.diagrams}
+              />
+            </div>
+
+            <aside className="hidden xl:block">
+              <div className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto">
+                <LessonToc headings={solution.headings} />
+              </div>
+            </aside>
+          </div>
+        </div>
+      ) : (
+        <DesignCanvas entry={entry} />
+      )}
     </div>
   );
 }

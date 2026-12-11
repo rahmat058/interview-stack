@@ -10,6 +10,7 @@ import { TopicMeta } from "@/components/topics/topic-meta";
 import { LessonView } from "@/components/topics/lesson-view";
 import { ContentSkeleton } from "@/components/ui/content-skeleton";
 import {
+  getDesignEntries,
   getRelatedTopics,
   getTopic,
   getTopicNeighbors,
@@ -43,14 +44,21 @@ export async function generateMetadata({
 
   if (lesson) {
     const description = truncate(lesson.summary, 155);
+    const design = getDesignEntries().find(
+      (entry) => entry.item.topicSlug === lesson.slug
+    );
+    const canonical = design
+      ? `/system-design/${design.slug}`
+      : `/topics/${lesson.slug}`;
+
     return {
       title: truncate(lesson.title, 70),
       description,
-      alternates: { canonical: `/topics/${lesson.slug}` },
+      alternates: { canonical },
       openGraph: {
         title: truncate(lesson.title, 70),
         description,
-        url: `/topics/${lesson.slug}`,
+        url: canonical,
       },
     };
   }
