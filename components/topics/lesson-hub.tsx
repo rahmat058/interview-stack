@@ -15,9 +15,11 @@ const DIFFICULTY_TONES = {
 export function LessonHub({
   tracks,
   questionCounts,
+  showHeader = true,
 }: {
   tracks: LessonManifestTrack[];
   questionCounts: Record<string, number>;
+  showHeader?: boolean;
 }) {
   const lessonCount = tracks.reduce(
     (total, track) =>
@@ -29,20 +31,22 @@ export function LessonHub({
 
   return (
     <section className="space-y-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2 className="text-lg font-semibold tracking-tight text-foreground">
-            Guided lessons
-          </h2>
-          <p className="mt-1 max-w-2xl text-sm leading-6 text-muted">
-            Authored, topic-wise lessons with runnable code, diagrams, and worked examples
-            across every curriculum track.
-          </p>
+      {showHeader ? (
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="text-lg font-semibold tracking-tight text-foreground">
+              Guided lessons
+            </h2>
+            <p className="mt-1 max-w-2xl text-sm leading-6 text-muted">
+              Authored, topic-wise lessons with runnable code, diagrams, and worked examples
+              across every curriculum track.
+            </p>
+          </div>
+          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+            {lessonCount} {lessonCount === 1 ? "lesson" : "lessons"}
+          </span>
         </div>
-        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-          {lessonCount} {lessonCount === 1 ? "lesson" : "lessons"}
-        </span>
-      </div>
+      ) : null}
 
       {tracks.map((track) => {
         const accent = accentStyle(track.accent);

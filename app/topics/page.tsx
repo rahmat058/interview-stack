@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/page-header";
 import { LessonHub } from "@/components/topics/lesson-hub";
 import { TopicDirectory } from "@/components/topics/topic-directory";
+import { TopicsTabs } from "@/components/topics/topics-tabs";
 import { getStats, getTopicSummaries, getTracks } from "@/lib/content";
 import { getLessonByTopicSlug, getLessonTracks } from "@/lib/content/lessons";
 import { getAuthoredQuestionCount } from "@/lib/content/questions";
@@ -16,6 +17,11 @@ export const metadata: Metadata = {
 
 export default function TopicsPage() {
   const lessonTracks = getLessonTracks();
+  const lessonCount = lessonTracks.reduce(
+    (total, track) =>
+      total + track.subjects.reduce((count, subject) => count + subject.lessons.length, 0),
+    0
+  );
   const questionCounts = Object.fromEntries(
     lessonTracks.flatMap((track) =>
       track.subjects.flatMap((subject) =>
@@ -60,20 +66,20 @@ export default function TopicsPage() {
         sheet and local notes.
       </div>
 
-      <LessonHub tracks={lessonTracks} questionCounts={questionCounts} />
-
-      <section className="space-y-4">
-        <div>
-          <h2 className="text-lg font-semibold tracking-tight text-foreground">
-            Topic library
-          </h2>
-          <p className="mt-1 max-w-2xl text-sm leading-6 text-muted">
-            Every canonical topic extracted from the source outlines. Filter by track or kind,
-            bookmark what matters, and open a study sheet.
-          </p>
-        </div>
-        <TopicDirectory topics={topics} tracks={tracks} />
-      </section>
+      <TopicsTabs
+        lessonCount={lessonCount}
+        topicCount={topics.length}
+        lessonDescription="Authored, topic-wise lessons with runnable code, diagrams, and worked examples across every curriculum track."
+        libraryDescription="Every canonical topic extracted from the source outlines. Filter by track or kind, bookmark what matters, and open a study sheet."
+        lessons={
+          <LessonHub
+            tracks={lessonTracks}
+            questionCounts={questionCounts}
+            showHeader={false}
+          />
+        }
+        library={<TopicDirectory topics={topics} tracks={tracks} />}
+      />
     </div>
   );
 }

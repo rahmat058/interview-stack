@@ -73,7 +73,7 @@ export function LessonToc({
                   "block border-l py-1 pl-3 text-[13px] leading-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70",
                   heading.depth === 3 && "pl-5",
                   active
-                    ? "border-accent font-medium text-foreground"
+                    ? "border-accent-strong font-medium text-accent-strong"
                     : "border-border text-muted hover:border-border-strong hover:text-foreground"
                 )}
               >
