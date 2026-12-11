@@ -7,6 +7,7 @@ import { RelatedTopics } from "@/components/topics/related-topics";
 import { StudyPrompts } from "@/components/topics/study-prompts";
 import { TopicHeader } from "@/components/topics/topic-header";
 import { TopicMeta } from "@/components/topics/topic-meta";
+import { TopicGuide } from "@/components/topics/topic-guide";
 import { LessonView } from "@/components/topics/lesson-view";
 import { ContentSkeleton } from "@/components/ui/content-skeleton";
 import {
@@ -24,6 +25,8 @@ import {
   loadLessonDoc,
 } from "@/lib/content/lessons";
 import { getAuthoredQuestionsForLesson } from "@/lib/content/questions";
+import { loadTopicGuide } from "@/lib/content/topic-guides";
+import type { TopicGuideDoc } from "@/lib/content/topic-guide-types";
 import { truncate } from "@/lib/utils/format";
 
 export function generateStaticParams() {
@@ -119,10 +122,17 @@ async function TopicContent({
   const topic = getTopic(slug);
   if (!topic) notFound();
 
-  return <StudySheetView topic={topic} />;
+  const guide = await loadTopicGuide(topic.slug);
+  return <StudySheetView topic={topic} guide={guide} />;
 }
 
-function StudySheetView({ topic }: { topic: NonNullable<ReturnType<typeof getTopic>> }) {
+function StudySheetView({
+  topic,
+  guide,
+}: {
+  topic: NonNullable<ReturnType<typeof getTopic>>;
+  guide?: TopicGuideDoc;
+}) {
   const occurrences = getTopicOccurrences(topic);
   const related = getRelatedTopics(topic);
   const neighbors = getTopicNeighbors(topic);
@@ -132,12 +142,13 @@ function StudySheetView({ topic }: { topic: NonNullable<ReturnType<typeof getTop
     <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_18rem]">
       <div className="min-w-0 space-y-6">
         <TopicHeader topic={topic} context={context} />
+        {guide ? <TopicGuide guide={guide} /> : null}
         <StudyPrompts topic={topic} />
         <OccurrenceList occurrences={occurrences} />
         <RelatedTopics topics={related} />
         <PrevNext prev={neighbors.prev} next={neighbors.next} />
       </div>
-      <TopicMeta topic={topic} occurrences={occurrences} />
+      <TopicMeta topic={topic} occurrences={occurrences} hasGuide={Boolean(guide)} />
     </div>
   );
 }

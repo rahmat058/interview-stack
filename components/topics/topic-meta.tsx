@@ -7,9 +7,11 @@ import type { ItemContext, Topic } from "@/lib/content/types";
 export function TopicMeta({
   topic,
   occurrences,
+  hasGuide = false,
 }: {
   topic: Topic;
   occurrences: ItemContext[];
+  hasGuide?: boolean;
 }) {
   const sources = [
     ...new Set(occurrences.map(({ item }) => `${item.source.file}:${item.source.line}`)),
@@ -42,6 +44,12 @@ export function TopicMeta({
               ) : (
                 <Badge tone="muted">None</Badge>
               )}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-muted">Reference guide</dt>
+            <dd className="mt-1">
+              {hasGuide ? <Badge tone="success">Ready</Badge> : <Badge tone="muted">None</Badge>}
             </dd>
           </div>
           <div>
@@ -81,15 +89,24 @@ export function TopicMeta({
           Content status
         </p>
         <p className="mt-1.5">
-          This outline topic does not have an authored lesson yet. The source lives in{" "}
-          <span className="font-mono text-[10px]">content/catalog/</span>, and the study prompts
-          are the current study surface.
+          {hasGuide ? (
+            <>
+              This topic has an authored reference guide above, with examples, diagrams, and
+              trade-offs. The study prompts and notes below are still yours to work through.
+            </>
+          ) : (
+            <>
+              This outline topic does not have an authored lesson yet. The source lives in{" "}
+              <span className="font-mono text-[10px]">content/catalog/</span>, and the study
+              prompts are the current study surface.
+            </>
+          )}
         </p>
         <Link
-          href="/roadmap"
+          href={hasGuide ? "/topics" : "/roadmap"}
           className="mt-2 inline-flex items-center gap-1 font-medium text-accent hover:underline"
         >
-          See the roadmap
+          {hasGuide ? "Browse topics" : "See the roadmap"}
           <Icon name="ArrowRight" className="size-3" />
         </Link>
       </div>
