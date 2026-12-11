@@ -19,9 +19,19 @@ export function QuestionTabs({
 }) {
   const [tab, setTab] = useState<Tab>("guided");
 
-  const tabs: { id: Tab; label: string; count: number }[] = [
-    { id: "guided", label: "Guided practice", count: guidedCount },
-    { id: "outline", label: "Outline bank", count: outlineCount },
+  const tabs: { id: Tab; label: string; count: number; badge: string }[] = [
+    {
+      id: "guided",
+      label: "Guided practice",
+      count: guidedCount,
+      badge: "border-accent/30 bg-accent/15 text-accent-strong",
+    },
+    {
+      id: "outline",
+      label: "Outline bank",
+      count: outlineCount,
+      badge: "border-info/30 bg-info/15 text-info",
+    },
   ];
 
   return (
@@ -48,7 +58,14 @@ export function QuestionTabs({
             )}
           >
             {item.label}
-            <span className="font-mono text-[10px] text-muted">{item.count}</span>
+            <span
+              className={cn(
+                "rounded-full border px-1.5 py-0.5 font-mono text-[10px] leading-4 tabular-nums",
+                item.badge
+              )}
+            >
+              {item.count}
+            </span>
           </button>
         ))}
       </div>
