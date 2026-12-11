@@ -93,6 +93,7 @@ export interface AuthoredQuestionManifestEntry {
   title: string;
   difficulty: LessonDifficulty;
   tags: string[];
+  optionCount: number;
   lessonKey: string;
   lessonSlug: string;
   lessonUrlSlug: string;

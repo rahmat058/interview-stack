@@ -16,14 +16,12 @@ import { Icon } from "@/components/ui/icon";
 import { KindBadge } from "@/components/ui/kind-badge";
 import { SearchInput } from "@/components/ui/search-input";
 import { Select } from "@/components/ui/select";
-import { RESULT_LABELS } from "@/lib/content/derive";
 import { normalizeSearchText } from "@/lib/content/search";
 import type { QuestionEntry } from "@/lib/content/types";
 import type { QuestionProgress, QuestionResult } from "@/lib/progress/types";
 import { useProgress } from "@/lib/progress/hooks";
-import { recordQuestionAttempt, setQuestionNotes } from "@/lib/progress/store";
-import { cn } from "@/lib/utils/cn";
 import { formatNumber } from "@/lib/utils/format";
+import { QuestionQuiz } from "./question-quiz";
 
 const PAGE_SIZE = 40;
 
@@ -35,16 +33,10 @@ const subscribeHash = (callback: () => void) => {
 const getHash = () => window.location.hash;
 const getServerHash = () => "";
 
-const RESULT_BUTTON_LABELS: Record<QuestionResult, string> = {
-  nailed: RESULT_LABELS.nailed,
-  partial: RESULT_LABELS.partial,
-  missed: RESULT_LABELS.missed,
-};
-
-const RESULT_ACTIVE_CLASSES: Record<QuestionResult, string> = {
-  nailed: "border-success/30 bg-success/10 text-success",
-  partial: "border-warning/30 bg-warning/10 text-warning",
-  missed: "border-danger/30 bg-danger/10 text-danger",
+const RESULT_LABELS: Record<QuestionResult, string> = {
+  nailed: "Got it",
+  partial: "Shaky",
+  missed: "Missed",
 };
 
 function QuestionCard({
@@ -58,16 +50,6 @@ function QuestionCard({
 }) {
   const { item, track, section } = entry;
   const detailsRef = useRef<HTMLDetailsElement>(null);
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const savedAnswer = questionProgress?.notes ?? "";
-
-  useEffect(() => {
-    const element = textareaRef.current;
-    if (!element) return;
-    if (document.activeElement !== element && element.value !== savedAnswer) {
-      element.value = savedAnswer;
-    }
-  }, [savedAnswer]);
 
   useEffect(() => {
     if (!highlighted) return;
@@ -127,68 +109,31 @@ function QuestionCard({
           </p>
         ) : null}
 
-        <div className="flex items-center justify-between gap-2">
-          <label
-            htmlFor={`answer-${item.id}`}
-            className="text-xs font-medium text-muted-strong"
-          >
-            Your answer
-          </label>
-          <span className="text-[11px] text-muted">Saved locally on blur</span>
-        </div>
-        <textarea
-          id={`answer-${item.id}`}
-          ref={textareaRef}
-          defaultValue={savedAnswer}
-          onBlur={(event) => setQuestionNotes(item.id, event.target.value)}
-          placeholder="Answer it the way you would in the interview: short answer, internals, trade-offs, production example…"
-          className="mt-2 min-h-32 w-full rounded-lg border border-border bg-background/40 p-3 text-sm leading-6 text-foreground outline-none transition-colors placeholder:text-muted focus:border-accent/50 focus-visible:ring-2 focus-visible:ring-ring/70"
-        />
-
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap gap-2">
-            {(Object.keys(RESULT_BUTTON_LABELS) as QuestionResult[]).map((value) => (
-              <button
-                key={value}
-                type="button"
-                onClick={() => recordQuestionAttempt(item.id, value)}
-                className={cn(
-                  "inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70",
-                  result === value
-                    ? RESULT_ACTIVE_CLASSES[value]
-                    : "border-border bg-surface text-muted-strong hover:bg-surface-2 hover:text-foreground"
-                )}
-              >
-                <Icon
-                  name={
-                    value === "nailed"
-                      ? "CheckCheck"
-                      : value === "partial"
-                        ? "CircleDot"
-                        : "X"
-                  }
-                  className="size-3.5"
-                />
-                {RESULT_BUTTON_LABELS[value]}
-              </button>
-            ))}
+        <QuestionQuiz
+          id={item.id}
+          options={item.options ?? []}
+          correctOption={item.correctOption ?? -1}
+        >
+          <div className="space-y-3">
+            {item.answer ? (
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent">
+                  Answer
+                </p>
+                <p className="mt-1 text-sm leading-6 text-muted-strong">
+                  {item.answer}
+                </p>
+              </div>
+            ) : null}
+            <Link
+              href={`/topics/${item.topicSlug}`}
+              className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline"
+            >
+              Open study sheet
+              <Icon name="ArrowRight" className="size-3" />
+            </Link>
           </div>
-
-          <Link
-            href={`/topics/${item.topicSlug}`}
-            className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline"
-          >
-            Open study sheet
-            <Icon name="ArrowRight" className="size-3" />
-          </Link>
-        </div>
-
-        <p className="mt-3 text-[11px] text-muted">
-          Reference answer pending ·{" "}
-          <span className="font-mono">
-            {item.source.file}:{item.source.line}
-          </span>
-        </p>
+        </QuestionQuiz>
       </div>
     </details>
   );

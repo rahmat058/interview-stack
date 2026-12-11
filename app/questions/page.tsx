@@ -10,7 +10,7 @@ import { formatNumber } from "@/lib/utils/format";
 export const metadata: Metadata = {
   title: "Question bank",
   description:
-    "Guided Node.js, Express, and NestJS questions with model answers and follow-ups, plus interview questions and senior challenges with local self-practice.",
+    "Guided and outline multiple-choice questions with exact answers, plus senior challenges for local self-practice.",
   alternates: { canonical: "/questions" },
 };
 
@@ -25,18 +25,19 @@ export default function QuestionsPage() {
       <PageHeader
         eyebrow="Practice"
         title="Question bank"
-        description={`${formatNumber(authored.length)} guided questions with model answers, plus ${formatNumber(
+        description={`${formatNumber(authored.length)} guided multiple-choice questions with worked solutions, plus ${formatNumber(
           stats.questions
         )} outline interview questions and ${formatNumber(
           stats.challenges
-        )} senior challenges for self-practice.`}
+        )} senior challenges with exact answers.`}
       />
 
       <div className="rounded-xl border border-border bg-surface-2/40 px-4 py-3 text-xs leading-5 text-muted">
         <span className="font-medium text-muted-strong">
-          Guided questions have worked answers; outline questions do not.
+          Guided and outline questions are multiple-choice.
         </span>{" "}
-        Answer first, then reveal the model answer. Notes and self-ratings stay in this browser.
+        Pick an option, then open the exact answer or study sheet. Your attempts stay in this
+        browser.
       </div>
 
       <QuestionTabs

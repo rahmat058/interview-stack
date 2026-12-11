@@ -175,6 +175,10 @@ Rules:
 - Question ids are namespaced as `q:<track>/<subject>/<lesson>/<question-slug>` for progress storage.
 - Question detail URLs are `/questions/<lesson-slug>-<question-slug>` and must be globally unique.
 
+## Outline question MCQs
+
+`content/outline-mcqs.mjs` maps each outline question label to four options, a `correctOption` index, and a short exact `answer`. Every question and challenge item in the catalog must have an entry; the catalog build fails if one is missing. Options are rotated deterministically at build time.
+
 ## Build and validation
 
 ```bash

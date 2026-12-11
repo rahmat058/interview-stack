@@ -125,6 +125,18 @@ function main() {
         if (item.kind === "command" && !item.command) {
           fail(`Command item ${item.id} has no command text`);
         }
+        if (item.kind === "question" || item.kind === "challenge") {
+          if (!Array.isArray(item.options) || item.options.length < 2) {
+            fail(`Outline question ${item.id} has no MCQ options`);
+          } else if (
+            !Number.isInteger(item.correctOption) ||
+            item.correctOption < 0 ||
+            item.correctOption >= item.options.length
+          ) {
+            fail(`Outline question ${item.id} has an invalid correct option`);
+          }
+          if (!item.answer) fail(`Outline question ${item.id} has no answer`);
+        }
         if (item.kind === "design" && !item.designType) {
           fail(`Design item ${item.id} has no designType`);
         }

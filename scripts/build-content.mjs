@@ -6,6 +6,7 @@ import {
   STOP_WORDS,
   TRACKS,
 } from "./content-config.mjs";
+import { OUTLINE_MCQS } from "../content/outline-mcqs.mjs";
 
 const ROOT = process.cwd();
 const TOPICS_DIR = path.join(ROOT, "content", "catalog");
@@ -101,6 +102,26 @@ function uniqueSlug(base, used) {
   }
   used.add(slug);
   return slug;
+}
+
+function hashString(value) {
+  let hash = 0;
+  for (let index = 0; index < value.length; index += 1) {
+    hash = (hash * 31 + value.charCodeAt(index)) >>> 0;
+  }
+  return hash;
+}
+
+function rotateOptions(options, correctOption, seed) {
+  if (!Array.isArray(options) || options.length < 2 || correctOption < 0) {
+    return { options, correctOption };
+  }
+  const offset = hashString(seed) % options.length;
+  if (!offset) return { options, correctOption };
+  return {
+    options: [...options.slice(offset), ...options.slice(0, offset)],
+    correctOption: (correctOption - offset + options.length) % options.length,
+  };
 }
 
 function parseHeading(rawTitle, level) {
@@ -781,6 +802,24 @@ function main() {
 
   for (const track of tracks) {
     finalizeTrack(track, topicRegistry, designRegistry);
+  }
+
+  for (const track of tracks) {
+    for (const section of allSections(track)) {
+      for (const item of flattenItems(section)) {
+        if (item.kind !== "question" && item.kind !== "challenge") continue;
+        const mcq = OUTLINE_MCQS[item.label];
+        if (!mcq) {
+          throw new Error(
+            `No outline MCQ authored for "${item.label}" (${item.source.file}:${item.source.line})`
+          );
+        }
+        const rotated = rotateOptions(mcq.options, mcq.correctOption, item.label);
+        item.options = rotated.options;
+        item.correctOption = rotated.correctOption;
+        item.answer = mcq.answer;
+      }
+    }
   }
 
   for (const track of tracks) {

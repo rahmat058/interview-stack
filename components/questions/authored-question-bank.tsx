@@ -217,7 +217,10 @@ export function AuthoredQuestionBank({
                             >
                               {question.difficulty}
                             </Badge>
-                            <Badge tone="success">Model answer</Badge>
+                            <Badge tone="success">MCQ</Badge>
+                            <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
+                              {question.optionCount} choices
+                            </span>
                             {question.tags.slice(0, 3).map((tag) => (
                               <span
                                 key={tag}

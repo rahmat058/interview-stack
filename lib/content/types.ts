@@ -27,6 +27,9 @@ export interface Item {
   rawLabel: string;
   prompt?: string;
   command?: string;
+  options?: string[];
+  correctOption?: number;
+  answer?: string;
   symptom?: string;
   fix?: string;
   designType?: "lld" | "hld";
