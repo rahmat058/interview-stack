@@ -26,6 +26,7 @@ import {
   loadLessonDoc,
 } from "@/lib/content/lessons";
 import { getAuthoredQuestionsForLesson } from "@/lib/content/questions";
+import { getAuthoredAnswers } from "@/lib/content/authored-answers";
 import { getTopicSolutions } from "@/lib/content/study-framework";
 import { loadTopicGuide } from "@/lib/content/topic-guides";
 import type { TopicGuideDoc } from "@/lib/content/topic-guide-types";
@@ -139,11 +140,16 @@ function StudySheetView({
   const related = getRelatedTopics(topic);
   const neighbors = getTopicNeighbors(topic);
   const context = occurrences[0];
+  const authoredAnswers = getAuthoredAnswers(topic.slug, topic.prompts);
   const solutionsEn = {
     ...getTopicSolutions(topic, occurrences, "en"),
     ...(guide?.solutions ?? {}),
+    ...authoredAnswers,
   };
-  const solutionsBn = getTopicSolutions(topic, occurrences, "bn");
+  const solutionsBn = {
+    ...getTopicSolutions(topic, occurrences, "bn"),
+    ...authoredAnswers,
+  };
   const briefTopic = {
     slug: topic.slug,
     title: topic.title,

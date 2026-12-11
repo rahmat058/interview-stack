@@ -1,7 +1,6 @@
 "use client";
 
 import { useTranslation } from "react-i18next";
-import { CopyButton } from "@/components/ui/copy-button";
 import { Icon } from "@/components/ui/icon";
 import { translatePrompt } from "@/lib/content/study-framework";
 import { useHydrated } from "@/lib/progress/hooks";
@@ -33,22 +32,12 @@ export function StudyPrompts({
       : solutions[prompt.label],
   }));
 
-  const studySheet = [
-    `# ${topic.title}`,
-    "",
-    ...prompts.flatMap((prompt) => [
-      `## ${prompt.display}`,
-      `Answer: ${prompt.answer ?? "No answer yet."}`,
-      "",
-    ]),
-  ].join("\n");
-
   return (
     <section
       data-no-translate
       className="overflow-hidden rounded-xl border border-border bg-surface"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
+      <div className="border-b border-border px-4 py-3">
         <div>
           <h2 className="text-sm font-semibold text-foreground">Study sheet</h2>
           <p className="mt-0.5 text-xs text-muted">
@@ -57,7 +46,6 @@ export function StudyPrompts({
               : `${topic.prompts.length} questions · open a question to reveal the answer`}
           </p>
         </div>
-        <CopyButton value={studySheet} label="Copy sheet" />
       </div>
 
       <ul className="divide-y divide-border">

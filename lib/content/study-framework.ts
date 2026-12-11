@@ -87,6 +87,11 @@ function getBanglaSolution(
   prompt: StudyPrompt,
   occurrences: ItemContext[]
 ): string {
+  const authoredAnswer = occurrences
+    .map(({ item }) => item.answer)
+    .find((value): value is string => Boolean(value));
+  if (prompt.id === "prompt" && authoredAnswer) return authoredAnswer;
+
   const label = prompt.label.toLowerCase();
   const title = topic.title;
   const context = topic.appearsIn[0]?.context ?? "outline";
@@ -191,6 +196,11 @@ export function getGeneratedSolution(
   locale: StudyLocale = "en"
 ): string {
   if (locale === "bn") return getBanglaSolution(topic, prompt, occurrences);
+
+  const authoredAnswer = occurrences
+    .map(({ item }) => item.answer)
+    .find((value): value is string => Boolean(value));
+  if (prompt.id === "prompt" && authoredAnswer) return authoredAnswer;
 
   const label = prompt.label.toLowerCase();
   const title = topic.title;
