@@ -9,6 +9,26 @@ const QUESTIONS_DIR = path.join(ROOT, "content", "questions");
 const LESSON_MANIFEST = path.join(ROOT, "content", "generated", "lessons", "manifest.json");
 const OUTPUT_DIR = path.join(ROOT, "content", "generated", "questions");
 
+function hashString(value) {
+  let hash = 0;
+  for (let index = 0; index < value.length; index += 1) {
+    hash = (hash * 31 + value.charCodeAt(index)) >>> 0;
+  }
+  return hash;
+}
+
+function rotateOptions(options, correctOption, seed) {
+  if (!Array.isArray(options) || options.length < 2 || correctOption < 0) {
+    return { options, correctOption };
+  }
+  const offset = hashString(seed) % options.length;
+  if (!offset) return { options, correctOption };
+  return {
+    options: [...options.slice(offset), ...options.slice(0, offset)],
+    correctOption: (correctOption - offset + options.length) % options.length,
+  };
+}
+
 function frontmatterLineOffset(raw) {
   const match = raw.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/);
   if (!match) return 0;
@@ -108,6 +128,11 @@ async function main() {
       usedSlugs.set(urlSlug, relative);
 
       const id = `q:${trackId}/${subjectId}/${lessonSlug}/${question.slug}`;
+      const rotated = rotateOptions(
+        question.options,
+        question.correctOption,
+        urlSlug
+      );
       const doc = {
         schemaVersion: 1,
         id,
@@ -123,6 +148,8 @@ async function main() {
         title: question.title,
         difficulty: question.difficulty,
         tags: question.tags,
+        options: rotated.options,
+        correctOption: rotated.correctOption,
         promptHtml: question.promptHtml,
         shortAnswerHtml: question.shortAnswerHtml,
         detailedAnswerHtml: question.detailedAnswerHtml,

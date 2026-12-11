@@ -7,6 +7,12 @@ lesson: runtime-architecture
 **Difficulty:** beginner
 **Tags:** node, runtime, threads
 
+**Options**
+- [x] JavaScript runs on one main thread, but the process uses libuv's thread pool and OS readiness for I/O.
+- [ ] The entire Node.js process uses exactly one thread for everything.
+- [ ] Node.js runs every request on its own thread, like a traditional threaded server.
+- [ ] Node.js uses multiple JavaScript threads by default and shares variables between them.
+
 **Short answer**
 Your JavaScript runs on one main thread, but the Node.js process is not single-threaded. libuv uses a thread pool for file system, DNS, and crypto work, and the operating system handles network readiness.
 
@@ -30,6 +36,12 @@ The practical consequence is that CPU-bound JavaScript blocks everything, while 
 **Difficulty:** intermediate
 **Tags:** node, v8, libuv
 
+**Options**
+- [x] V8 parses, compiles, executes, and garbage-collects JavaScript; libuv provides the event loop and async I/O primitives.
+- [ ] V8 provides the event loop and file system; libuv executes JavaScript.
+- [ ] Both are JavaScript engines; Node.js chooses one at startup.
+- [ ] libuv compiles JavaScript, and V8 schedules timers.
+
 **Short answer**
 V8 parses, compiles, executes, and garbage-collects JavaScript. libuv provides the event loop, timers, and cross-platform asynchronous I/O primitives; Node.js bindings connect them.
 
@@ -52,6 +64,12 @@ V8 itself has no concept of files, sockets, or timers. Those are embedder capabi
 
 **Difficulty:** intermediate
 **Tags:** node, workers, cpu
+
+**Options**
+- [x] When work runs for more than a few milliseconds and delays timers, I/O callbacks, or health checks; move it to a worker or separate service.
+- [ ] Whenever a function is marked `async`, because async functions always run off-thread.
+- [ ] Only when the work performs network requests.
+- [ ] Never; the event loop automatically parallelizes CPU work.
 
 **Short answer**
 When the work can run for more than a few milliseconds and would delay timers, I/O callbacks, or health checks. Move it to a worker thread or a separate service.

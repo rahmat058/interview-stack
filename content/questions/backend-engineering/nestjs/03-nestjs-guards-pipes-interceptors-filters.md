@@ -7,6 +7,12 @@ lesson: nestjs-guards-pipes-interceptors-filters
 **Difficulty:** advanced
 **Tags:** nestjs, guards, pipes, interceptors, filters
 
+**Options**
+- [x] Middleware → guards → interceptors (pre) → pipes → handler → interceptors (post) → exception filters.
+- [ ] Guards → middleware → pipes → interceptors → handler → filters.
+- [ ] Pipes → guards → middleware → handler → interceptors → filters.
+- [ ] Interceptors → pipes → guards → handler → middleware → filters.
+
 **Short answer**
 Middleware → guards → interceptors (pre) → pipes → handler → interceptors (post) → exception filters when something throws.
 
@@ -29,6 +35,12 @@ The order is why authorization belongs in a guard and response shaping belongs i
 
 **Difficulty:** advanced
 **Tags:** nestjs, authorization, guards
+
+**Options**
+- [x] Use a guard for authentication and coarse role checks; put object-level ownership checks in the service that loads the resource.
+- [ ] Put all authorization in a guard, because it always has the loaded resource.
+- [ ] Put all authorization in an interceptor so it can transform the response.
+- [ ] Rely on the frontend hiding buttons and menus.
 
 **Short answer**
 Use a guard for authentication and coarse role checks. Put object-level authorization in the service that loads the resource.
@@ -53,6 +65,12 @@ But a guard rarely knows whether this user owns this order or belongs to this te
 **Difficulty:** advanced
 **Tags:** nestjs, pipes, guards, dependency-injection
 
+**Options**
+- [x] Global pipes run after guards, so a guard sees raw, untransformed request data.
+- [ ] Guards run after pipes, so guards always receive validated values.
+- [ ] Global pipes automatically run inside every guard.
+- [ ] `ValidationPipe` only applies to controllers, never to guards or routes.
+
 **Short answer**
 Global pipes run in the request pipeline after guards. A guard executes earlier, so it sees raw request data and cannot rely on pipe-transformed values.
 
@@ -75,6 +93,12 @@ If a guard needs validated input, it must validate it itself or move the check t
 
 **Difficulty:** intermediate
 **Tags:** nestjs, interceptors, middleware
+
+**Options**
+- [x] Use an interceptor when you need the handler's result or execution context; use middleware for raw request concerns before routing.
+- [ ] Use an interceptor for authentication and raw request logging before routing.
+- [ ] Use middleware when you need to transform the handler's return value.
+- [ ] They are interchangeable; interceptors are just newer middleware.
 
 **Short answer**
 Use an interceptor when you need the handler's result or execution context, such as response mapping, timing, or caching. Use middleware for raw request concerns that run before routing.

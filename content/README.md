@@ -154,10 +154,22 @@ Node.js drains the nextTick queue before the promise microtask queue.
 - Treating nextTick as a timer.
 ```
 
+Add the multiple-choice options under an `Options` heading. Mark exactly one correct answer with `[x]`; every other option uses `[ ]`:
+
+```md
+**Options**
+- [x] The exact answer.
+- [ ] A plausible distractor.
+- [ ] Another distractor.
+```
+
+Questions render as an interactive MCQ with a solution toggle that reveals the full model answer. Option order is rotated deterministically at build time, so the correct answer is not always first.
+
 Rules:
 
 - The frontmatter `lesson` must match the lesson slug (filename without the numeric prefix).
 - Each `##` heading is one question.
+- `Options` with at least two entries and exactly one `[x]` is required.
 - `Short answer` and `Detailed answer` are required.
 - `Follow-up questions` and `Common mistakes` are optional but recommended.
 - Question ids are namespaced as `q:<track>/<subject>/<lesson>/<question-slug>` for progress storage.

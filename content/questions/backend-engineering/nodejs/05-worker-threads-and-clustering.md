@@ -7,6 +7,12 @@ lesson: worker-threads-and-clustering
 **Difficulty:** advanced
 **Tags:** node, workers, cluster, scaling
 
+**Options**
+- [x] Worker threads move CPU-heavy work off the main thread inside one process; cluster or multiple processes scale an HTTP server across cores with separate event loops and memory.
+- [ ] Worker threads fork entire processes; cluster creates threads inside one process.
+- [ ] Cluster shares memory between processes; worker threads cannot share data.
+- [ ] Use cluster for CPU-heavy image processing and worker threads only for HTTP servers.
+
 **Short answer**
 Use worker threads to move CPU-heavy work off the main thread inside one process. Use cluster or multiple processes to scale an HTTP server across CPU cores with separate event loops and memory.
 
@@ -30,6 +36,12 @@ Cluster forks processes. Each worker process has its own heap, event loop, and m
 **Difficulty:** intermediate
 **Tags:** node, workers, message-passing
 
+**Options**
+- [x] `postMessage` with structured cloning, optional transfer lists, and `SharedArrayBuffer` plus `Atomics` for true shared memory.
+- [ ] Direct access to the main thread's variables and closures.
+- [ ] Only through files on disk.
+- [ ] Through `process.env`, which is shared between threads.
+
 **Short answer**
 Through `postMessage` with structured cloning, with optional transfer lists for ownership moves and `SharedArrayBuffer` plus `Atomics` for true shared memory.
 
@@ -52,6 +64,12 @@ Worker lifecycle events (`message`, `error`, `exit`) are part of the protocol. A
 
 **Difficulty:** beginner
 **Tags:** node, workers, performance
+
+**Options**
+- [x] Worker startup allocates a new isolate and thread, which is expensive and unbounded under load; use a bounded worker pool.
+- [ ] It is recommended, because one worker per request gives perfect isolation.
+- [ ] It is cheap, because worker threads share the main isolate.
+- [ ] It is required to avoid blocking; pools do not help.
 
 **Short answer**
 Worker startup allocates a new isolate and thread, which is expensive and unbounded under load. A pool with a bounded queue is cheaper and protects the process from overload.

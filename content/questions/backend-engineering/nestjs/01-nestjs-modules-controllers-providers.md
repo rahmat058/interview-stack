@@ -7,6 +7,12 @@ lesson: nestjs-modules-controllers-providers
 **Difficulty:** beginner
 **Tags:** nestjs, modules, providers
 
+**Options**
+- [x] Controllers declare routes, providers contain injectable logic, and imports bring exported providers from other modules.
+- [ ] Controllers contain injectable services; providers declare routes; imports define environment variables.
+- [ ] Providers declare HTTP routes, controllers register database tables, and imports install npm packages.
+- [ ] All three are aliases for the same module metadata array.
+
 **Short answer**
 Controllers declare routes, providers contain injectable logic, and imports bring other modules' exported providers into the current module.
 
@@ -29,6 +35,12 @@ A module is a boundary: declaring a provider makes it visible inside that module
 
 **Difficulty:** intermediate
 **Tags:** nestjs, modules, encapsulation
+
+**Options**
+- [x] The injector only exposes providers listed in the module's `exports` array; declaring a provider makes it visible only inside its own module.
+- [ ] Every provider is globally visible after it is declared in any module.
+- [ ] Exporting a provider is required before it can be used inside its own module.
+- [ ] Another module can inject a provider by importing the provider class directly.
 
 **Short answer**
 The injector only exposes providers listed in a module's `exports` array. Declaring a provider makes it available inside its own module, not outside it.
@@ -53,6 +65,12 @@ Module encapsulation is deliberate. If every provider were globally visible, mod
 **Difficulty:** intermediate
 **Tags:** nestjs, providers, scopes
 
+**Options**
+- [x] Yes by default: one instance per application unless request or transient scope is declared.
+- [ ] No, Nest creates a new provider instance for every request by default.
+- [ ] Only controllers are singletons; providers are always transient.
+- [ ] Singletons are created once per module, not once per application.
+
 **Short answer**
 Yes, by default. Each provider has one instance per application unless you declare request or transient scope.
 
@@ -75,6 +93,12 @@ Request-scoped providers get a new instance per request, but the scope propagate
 
 **Difficulty:** beginner
 **Tags:** nestjs, bootstrap, modules
+
+**Options**
+- [x] `NestFactory.create(AppModule)`, configure global components, then `app.listen(port)`.
+- [ ] `new AppModule()` followed by manually instantiating every provider.
+- [ ] `app.bootstrap()` before importing the root module.
+- [ ] `NestFactory.create()` without a module, then register controllers at runtime.
 
 **Short answer**
 Create the application from the root module with `NestFactory.create(AppModule)`, configure global components, then call `app.listen(port)`.

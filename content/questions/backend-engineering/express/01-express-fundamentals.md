@@ -7,6 +7,12 @@ lesson: express-fundamentals
 **Difficulty:** beginner
 **Tags:** express, lifecycle, middleware
 
+**Options**
+- [x] Node.js accepts the socket and parses HTTP, then Express builds `req`/`res`, runs middleware in registration order, and calls the matching route handler.
+- [ ] Express opens the TCP socket and parses HTTP before Node.js hands off the request.
+- [ ] Express runs the route handler first, then middleware in reverse registration order.
+- [ ] Node.js selects the route handler; Express only serializes the response.
+
 **Short answer**
 Node.js accepts the socket and parses the HTTP message. Express creates `req` and `res`, runs middleware in registration order, then invokes the matching route handler.
 
@@ -30,6 +36,12 @@ If no handler responds, the chain reaches the 404 middleware registered after th
 **Difficulty:** beginner
 **Tags:** express, routing, middleware
 
+**Options**
+- [x] `app.use()` matches path prefixes for every HTTP method; `app.get()` matches GET requests and the exact route pattern.
+- [ ] `app.use()` only matches GET requests; `app.get()` matches every HTTP method.
+- [ ] `app.use()` matches exact paths; `app.get()` matches path prefixes.
+- [ ] They are aliases; `app.get()` is just a shorter name for `app.use()`.
+
 **Short answer**
 `app.use()` mounts middleware for all HTTP methods and matches path prefixes. `app.get()` registers a handler for GET requests and matches the exact route pattern.
 
@@ -52,6 +64,12 @@ A common bug is using `app.use` when a specific method is intended, which makes 
 
 **Difficulty:** beginner
 **Tags:** express, body-parser, middleware
+
+**Options**
+- [x] Middleware runs in registration order, so a route registered before the JSON parser sees `req.body` as undefined.
+- [ ] Express always parses the body before routing, regardless of where the parser is registered.
+- [ ] `express.json()` rewrites route handlers so they run only after parsing completes.
+- [ ] `express.json()` should be registered last; Express parses lazily when `req.body` is accessed.
 
 **Short answer**
 It is middleware that reads the request stream and assigns `req.body`. Routes registered earlier run before it, so they see `req.body` as undefined.

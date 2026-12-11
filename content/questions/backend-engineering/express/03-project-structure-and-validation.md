@@ -7,6 +7,12 @@ lesson: project-structure-and-validation
 **Difficulty:** intermediate
 **Tags:** express, validation, architecture
 
+**Options**
+- [x] At the HTTP boundary, before the controller calls a service; validate `params`, `query`, and `body` with schemas.
+- [ ] Inside the service, after side effects have already started.
+- [ ] In the database layer, because the database knows the constraints.
+- [ ] Only in the client, so the server can trust every request.
+
 **Short answer**
 At the boundary, before the controller calls a service. Validate `params`, `query`, and `body` with schemas, then pass typed data inward.
 
@@ -29,6 +35,12 @@ A middleware or a per-route schema keeps the boundary explicit. The service can 
 
 **Difficulty:** intermediate
 **Tags:** express, validation, zod
+
+**Options**
+- [x] Define separate schemas for each input source and explicitly coerce `params` and `query` strings.
+- [ ] Assume `params` and `query` are already typed numbers and use them directly.
+- [ ] Validate only `req.query`, because `req.params` is always trusted route data.
+- [ ] Convert everything with `String()` and rely on TypeScript types at runtime.
 
 **Short answer**
 Define schemas for each input source and run them separately. Coerce query and param strings to numbers or booleans explicitly.
@@ -53,6 +65,12 @@ Query parameters can repeat (`?tag=a&tag=b`), so schemas should model arrays whe
 **Difficulty:** beginner
 **Tags:** express, validation, api-design
 
+**Options**
+- [x] Return a stable error code and field-level details with 400 or 422, without leaking stack traces or database errors.
+- [ ] Return the raw ORM error so clients can debug the failing query.
+- [ ] Return a 500 for every invalid field.
+- [ ] Return a bare string; clients should parse the message themselves.
+
 **Short answer**
 Return a stable error code and field-level details, usually with 400 or 422, and never expose internal stack traces or database errors.
 
@@ -75,6 +93,12 @@ The response should identify the field and the reason without echoing sensitive 
 
 **Difficulty:** intermediate
 **Tags:** express, architecture, testing
+
+**Options**
+- [x] Controllers translate HTTP input and output; services enforce business rules and transactions.
+- [ ] Controllers own SQL and transactions; services format HTTP responses.
+- [ ] Services read `req` and `res` directly so controllers can stay empty.
+- [ ] Both should contain the same business logic to avoid coupling.
 
 **Short answer**
 Controllers translate HTTP input and output; services implement business rules and transactions. Controllers should be thin and replaceable.

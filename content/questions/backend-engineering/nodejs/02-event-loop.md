@@ -7,6 +7,12 @@ lesson: event-loop
 **Difficulty:** advanced
 **Tags:** node, event-loop, microtasks
 
+**Options**
+- [x] Node drains the `nextTick` queue before the promise microtask queue after the current operation.
+- [ ] Promises always run before `nextTick` because they are microtasks.
+- [ ] `nextTick` callbacks run in the timers phase, after promises.
+- [ ] `nextTick` and promise callbacks run in the same FIFO queue.
+
 **Short answer**
 Node.js drains the `nextTick` queue before the promise microtask queue after the current operation. Both run before the event loop advances to the next phase.
 
@@ -29,6 +35,12 @@ The distinction matters when a promise and a `nextTick` are scheduled in the sam
 
 **Difficulty:** intermediate
 **Tags:** node, event-loop, phases
+
+**Options**
+- [x] Timers, pending callbacks, poll, check, and close callbacks, with nextTick and microtask queues drained between phases.
+- [ ] Parse, compile, execute, and garbage-collect, with promises in a dedicated phase.
+- [ ] Request, middleware, handler, response, and error phases.
+- [ ] Timers, promises, I/O, and `setImmediate`, in that exact order always.
 
 **Short answer**
 Timers, pending callbacks, poll, check, and close callbacks, with the nextTick and microtask queues drained between phases.
@@ -53,6 +65,12 @@ The exact phase count is less important than the model: callbacks are grouped by
 **Difficulty:** intermediate
 **Tags:** node, event-loop, performance
 
+**Options**
+- [x] Long synchronous work or recursive microtask/`nextTick` queues prevent timers, I/O, and health checks; keep callbacks short and move CPU work off-thread.
+- [ ] The event loop cannot be starved as long as promises are used.
+- [ ] Starvation only happens when the thread pool is larger than four.
+- [ ] Calling `setTimeout` more often prevents starvation.
+
 **Short answer**
 Long synchronous work or an endlessly recursive microtask/nextTick queue prevents timers, I/O, and health checks from running. Prevent it by keeping callbacks short and moving CPU work off the main thread.
 
@@ -75,6 +93,12 @@ Prevention is workload-specific: split large synchronous work into chunks with `
 
 **Difficulty:** intermediate
 **Tags:** node, timers, event-loop
+
+**Options**
+- [x] `setImmediate` runs in the check phase; `setTimeout(fn, 0)` runs in timers when due, so ordering can vary at the top level.
+- [ ] `setTimeout(fn, 0)` always runs before `setImmediate` in every context.
+- [ ] `setImmediate` runs in the timers phase and `setTimeout` runs in the check phase.
+- [ ] Both run synchronously before the current stack unwinds.
 
 **Short answer**
 `setImmediate` runs in the check phase, after poll. `setTimeout(fn, 0)` runs in the timers phase when its timer is due, which can be before or after the current tick depending on timing.

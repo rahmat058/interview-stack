@@ -7,6 +7,12 @@ lesson: middleware-and-errors
 **Difficulty:** beginner
 **Tags:** express, errors, middleware
 
+**Options**
+- [x] By arity: a function with four parameters `(error, request, response, next)` is treated as error middleware.
+- [ ] By the function name containing the word `error`.
+- [ ] By registering it with `app.error()` instead of `app.use()`.
+- [ ] By checking at runtime whether the first argument is an `Error` instance.
+
 **Short answer**
 By arity. A function with four parameters `(error, request, response, next)` is treated as error middleware; three-parameter functions are normal middleware.
 
@@ -29,6 +35,12 @@ Because arity is the signal, default parameters or rest parameters can break det
 
 **Difficulty:** beginner
 **Tags:** express, middleware, debugging
+
+**Options**
+- [x] The request hangs until a client or server timeout because the middleware chain never advances.
+- [ ] Express skips that middleware and continues to the next matching route.
+- [ ] Express automatically sends a `204 No Content` response.
+- [ ] The error handler runs with a "next was not called" error.
 
 **Short answer**
 The request hangs until the client or server times out, because the middleware chain never advances.
@@ -53,6 +65,12 @@ This is common in async middleware where an early return hides a missing `next()
 **Difficulty:** intermediate
 **Tags:** express, async, errors
 
+**Options**
+- [x] Express 5 forwards rejected promises automatically; on Express 4, catch the error and call `next(error)` or use an async wrapper.
+- [ ] Every Express version forwards rejected promises automatically.
+- [ ] Express inspects the response body and routes it to the error handler.
+- [ ] Async errors can only be handled with a process-level `unhandledRejection` listener.
+
 **Short answer**
 Express 5 forwards rejected promises automatically. On Express 4, you must catch and call `next(error)` or use an async wrapper.
 
@@ -75,6 +93,12 @@ Express 5 adds promise support. If you are unsure of the version, use an explici
 
 **Difficulty:** beginner
 **Tags:** express, middleware, order
+
+**Options**
+- [x] Each middleware sees the request as modified by earlier middleware, so parsers, auth, routes, 404s, and error handlers must be registered in dependency order.
+- [ ] Order matters only for error middleware; normal middleware always runs in parallel.
+- [ ] Express sorts middleware alphabetically before running it.
+- [ ] Order matters only when two routes share the same path.
 
 **Short answer**
 Middleware runs in registration order, so parsers, authentication, routes, 404s, and error handlers must be added in dependency order.

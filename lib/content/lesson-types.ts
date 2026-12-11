@@ -107,6 +107,8 @@ export interface AuthoredQuestionManifestEntry {
 
 export interface AuthoredQuestionDoc extends AuthoredQuestionManifestEntry {
   schemaVersion: 1;
+  options: string[];
+  correctOption: number;
   promptHtml: string;
   shortAnswerHtml: string;
   detailedAnswerHtml: string;

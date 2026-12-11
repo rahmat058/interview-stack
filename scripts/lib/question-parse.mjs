@@ -22,7 +22,8 @@ function labelFromParagraph(node) {
   else if (label === "detailed answer") key = "detailed";
   else if (label === "follow-up questions" || label === "followup questions") {
     key = "followUps";
-  } else if (label === "common mistakes") key = "mistakes";
+  } else if (label === "options" || label === "choices") key = "options";
+  else if (label === "common mistakes") key = "mistakes";
   if (!key) return null;
 
   const rest = node.children.slice(1).map((child) => ({ ...child }));
@@ -62,6 +63,19 @@ function metadataFromParagraph(node) {
   return entries;
 }
 
+function collectOptions(nodes) {
+  const options = [];
+  for (const node of nodes) {
+    if (node.type !== "list") continue;
+    for (const item of node.children) {
+      const text = stripInlineMarkdown(nodeText(item)).trim();
+      if (!text) continue;
+      options.push({ text, correct: item.checked === true });
+    }
+  }
+  return options;
+}
+
 function splitQuestions(markdown) {
   const tree = unified().use(remarkParse).use(remarkGfm).parse(String(markdown ?? ""));
   const blocks = [];
@@ -95,7 +109,13 @@ export async function parseQuestionFile(markdown) {
     let promptNodes = [];
     const metadata = {};
     let currentLabel = null;
-    const sections = { short: [], detailed: [], followUps: [], mistakes: [] };
+    const sections = {
+      options: [],
+      short: [],
+      detailed: [],
+      followUps: [],
+      mistakes: [],
+    };
 
     for (const node of block.nodes) {
       const label = labelFromParagraph(node);
@@ -127,6 +147,19 @@ export async function parseQuestionFile(markdown) {
       .map((tag) => tag.trim())
       .filter(Boolean);
 
+    const optionEntries = collectOptions(sections.options);
+    if (optionEntries.length) {
+      if (optionEntries.length < 2) {
+        throw new Error(`Question "${title}" needs at least two options`);
+      }
+      const correctCount = optionEntries.filter((option) => option.correct).length;
+      if (correctCount !== 1) {
+        throw new Error(
+          `Question "${title}" must mark exactly one option with [x] (found ${correctCount})`
+        );
+      }
+    }
+
     const prefix = `${slugify(title) || "question"}-${questions.length + 1}`;
     const rendered = {
       prompt: promptNodes.length
@@ -150,6 +183,8 @@ export async function parseQuestionFile(markdown) {
       line: block.line,
       difficulty: difficultyMatch ? difficultyMatch[1] : "intermediate",
       tags,
+      options: optionEntries.map((option) => option.text),
+      correctOption: optionEntries.findIndex((option) => option.correct),
       hasShortAnswer: rendered.short.html.trim().length > 0,
       hasDetailedAnswer: rendered.detailed.html.trim().length > 0,
       promptHtml: rendered.prompt?.html ?? "",

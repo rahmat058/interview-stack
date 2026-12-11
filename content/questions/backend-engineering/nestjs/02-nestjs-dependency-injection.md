@@ -7,6 +7,12 @@ lesson: nestjs-dependency-injection
 **Difficulty:** intermediate
 **Tags:** nestjs, dependency-injection
 
+**Options**
+- [x] It reads constructor parameter types and explicit tokens, builds a dependency graph, and instantiates providers in dependency order.
+- [ ] It reads JSON config files and injects dependencies by variable name.
+- [ ] It resolves dependencies lazily on the first method call.
+- [ ] It requires every dependency to be a string token.
+
 **Short answer**
 It reads constructor parameter types and explicit tokens, builds a dependency graph from module metadata, and instantiates providers in dependency order.
 
@@ -29,6 +35,12 @@ If a dependency is missing or circular, bootstrap fails with a resolution error.
 
 **Difficulty:** advanced
 **Tags:** nestjs, scopes, request
+
+**Options**
+- [x] Only when the provider itself must hold data tied to one request; prefer explicit context or `AsyncLocalStorage`.
+- [ ] For every provider that reads the current user, to avoid race conditions.
+- [ ] Whenever a provider logs a request, because logging is request-specific.
+- [ ] Only for controllers, never for services.
 
 **Short answer**
 Only when the provider itself must hold data tied to one request, such as a request-specific client or tenant context. Prefer passing context explicitly or using `AsyncLocalStorage`.
@@ -53,6 +65,12 @@ Most logging and tracing needs are better served by `AsyncLocalStorage`. Most te
 **Difficulty:** intermediate
 **Tags:** nestjs, providers, custom-providers
 
+**Options**
+- [x] `useClass` instantiates a class, `useValue` supplies a ready value, `useFactory` computes it, and `useExisting` aliases another token.
+- [ ] `useClass` supplies a value, `useValue` instantiates a class, `useFactory` aliases a token, and `useExisting` computes a value.
+- [ ] All four create a new instance and ignore the token.
+- [ ] `useFactory` is only for synchronous configuration and cannot inject dependencies.
+
 **Short answer**
 `useClass` instantiates a class, `useValue` provides a ready value, `useFactory` computes it (optionally async), and `useExisting` aliases another token.
 
@@ -75,6 +93,12 @@ Factories can inject dependencies through the `inject` array and can be async, a
 
 **Difficulty:** beginner
 **Tags:** nestjs, testing, dependency-injection
+
+**Options**
+- [x] Build a testing module with the provider under test and mocks for its dependencies, compile it, and resolve the provider from the module.
+- [ ] Instantiate the provider with `new` and pass mocks manually.
+- [ ] Mock the provider under test and assert that the mock was called.
+- [ ] Import the production module without replacing any dependencies.
 
 **Short answer**
 Create a testing module, register the provider under test and a mock for each dependency, compile it, and resolve the provider from the module.

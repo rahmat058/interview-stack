@@ -5,13 +5,73 @@ import { Breadcrumbs, type BreadcrumbItem } from "@/components/ui/breadcrumbs";
 import { Icon } from "@/components/ui/icon";
 import { LessonInteractions } from "@/components/topics/lesson-interactions";
 import type { AuthoredQuestionDoc } from "@/lib/content/lesson-types";
-import { QuestionPractice } from "./question-practice";
+import { QuestionQuiz } from "./question-quiz";
 
 const DIFFICULTY_TONES: Record<string, BadgeTone> = {
   beginner: "success",
   intermediate: "info",
   advanced: "warning",
 };
+
+function ModelAnswer({ question }: { question: AuthoredQuestionDoc }) {
+  return (
+    <div className="space-y-5">
+      {question.promptHtml ? (
+        <div
+          data-content-translate
+          className="lesson-article"
+          dangerouslySetInnerHTML={{ __html: question.promptHtml }}
+        />
+      ) : null}
+
+      {question.shortAnswerHtml ? (
+        <div className="rounded-lg border border-accent/30 bg-accent/5 p-4">
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent">
+            Short answer
+          </p>
+          <div
+            data-content-translate
+            className="lesson-article mt-2"
+            dangerouslySetInnerHTML={{ __html: question.shortAnswerHtml }}
+          />
+        </div>
+      ) : null}
+
+      {question.detailedAnswerHtml ? (
+        <div>
+          <h2 className="text-sm font-semibold text-foreground">Detailed answer</h2>
+          <div
+            data-content-translate
+            className="lesson-article mt-2"
+            dangerouslySetInnerHTML={{ __html: question.detailedAnswerHtml }}
+          />
+        </div>
+      ) : null}
+
+      {question.followUpHtml ? (
+        <div>
+          <h2 className="text-sm font-semibold text-foreground">Follow-up questions</h2>
+          <div
+            data-content-translate
+            className="lesson-article mt-2"
+            dangerouslySetInnerHTML={{ __html: question.followUpHtml }}
+          />
+        </div>
+      ) : null}
+
+      {question.mistakesHtml ? (
+        <div>
+          <h2 className="text-sm font-semibold text-foreground">Common mistakes</h2>
+          <div
+            data-content-translate
+            className="lesson-article mt-2"
+            dangerouslySetInnerHTML={{ __html: question.mistakesHtml }}
+          />
+        </div>
+      ) : null}
+    </div>
+  );
+}
 
 export function QuestionDetail({ question }: { question: AuthoredQuestionDoc }) {
   const crumbs: BreadcrumbItem[] = [
@@ -29,7 +89,7 @@ export function QuestionDetail({ question }: { question: AuthoredQuestionDoc }) 
           <Badge tone={DIFFICULTY_TONES[question.difficulty] ?? "neutral"}>
             {question.difficulty}
           </Badge>
-          <Badge tone="success">Model answer</Badge>
+          <Badge tone="success">MCQ</Badge>
           <Badge tone="neutral">{question.subjectTitle}</Badge>
           {question.tags.map((tag) => (
             <span
@@ -59,81 +119,15 @@ export function QuestionDetail({ question }: { question: AuthoredQuestionDoc }) 
         </div>
       </header>
 
-      <QuestionPractice id={question.id} />
-
-      <section className="overflow-hidden rounded-xl border border-border bg-surface">
-        <details className="group">
-          <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 text-sm font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/70">
-            <Icon name="Eye" className="size-4 text-muted" />
-            Reveal model answer
-            <Icon
-              name="ChevronDown"
-              className="ml-auto size-4 text-muted transition-transform group-open:rotate-180"
-            />
-          </summary>
-
-          <div
-            id="question-model-answer"
-            className="space-y-5 border-t border-border p-4 sm:p-5"
-          >
-            {question.promptHtml ? (
-              <div
-                data-content-translate
-                className="lesson-article"
-                dangerouslySetInnerHTML={{ __html: question.promptHtml }}
-              />
-            ) : null}
-
-            {question.shortAnswerHtml ? (
-              <div className="rounded-lg border border-accent/30 bg-accent/5 p-4">
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent">
-                  Short answer
-                </p>
-                <div
-                  data-content-translate
-                  className="lesson-article mt-2"
-                  dangerouslySetInnerHTML={{ __html: question.shortAnswerHtml }}
-                />
-              </div>
-            ) : null}
-
-            {question.detailedAnswerHtml ? (
-              <div>
-                <h2 className="text-sm font-semibold text-foreground">Detailed answer</h2>
-                <div
-                  data-content-translate
-                  className="lesson-article mt-2"
-                  dangerouslySetInnerHTML={{ __html: question.detailedAnswerHtml }}
-                />
-              </div>
-            ) : null}
-
-            {question.followUpHtml ? (
-              <div>
-                <h2 className="text-sm font-semibold text-foreground">
-                  Follow-up questions
-                </h2>
-                <div
-                  data-content-translate
-                  className="lesson-article mt-2"
-                  dangerouslySetInnerHTML={{ __html: question.followUpHtml }}
-                />
-              </div>
-            ) : null}
-
-            {question.mistakesHtml ? (
-              <div>
-                <h2 className="text-sm font-semibold text-foreground">Common mistakes</h2>
-                <div
-                  data-content-translate
-                  className="lesson-article mt-2"
-                  dangerouslySetInnerHTML={{ __html: question.mistakesHtml }}
-                />
-              </div>
-            ) : null}
-          </div>
-        </details>
-      </section>
+      <QuestionQuiz
+        id={question.id}
+        options={question.options}
+        correctOption={question.correctOption}
+      >
+        <div id="question-model-answer">
+          <ModelAnswer question={question} />
+        </div>
+      </QuestionQuiz>
 
       <LessonInteractions
         articleId="question-model-answer"
@@ -149,7 +143,7 @@ export function QuestionDetail({ question }: { question: AuthoredQuestionDoc }) 
           >
             {question.lessonTitle}
           </Link>{" "}
-          lesson. The model answer is authored; your notes and self-rating stay in this
+          lesson. The model answer is authored; your attempts and progress stay in this
           browser.
         </p>
       </div>

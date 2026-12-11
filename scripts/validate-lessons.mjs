@@ -238,6 +238,15 @@ function main() {
     if (!doc.detailedAnswerHtml?.trim()) {
       fail(`Authored question ${question.slug} has no detailed answer`);
     }
+    if (!Array.isArray(doc.options) || doc.options.length < 2) {
+      fail(`Authored question ${question.slug} needs at least two MCQ options`);
+    } else if (
+      !Number.isInteger(doc.correctOption) ||
+      doc.correctOption < 0 ||
+      doc.correctOption >= doc.options.length
+    ) {
+      fail(`Authored question ${question.slug} has an invalid correct option index`);
+    }
     if (/<script\b/i.test(doc.shortAnswerHtml + doc.detailedAnswerHtml)) {
       fail(`Authored question ${question.slug} contains a script tag`);
     }

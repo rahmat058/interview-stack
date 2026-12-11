@@ -7,6 +7,12 @@ lesson: blocking-vs-non-blocking-io
 **Difficulty:** intermediate
 **Tags:** node, libuv, thread-pool
 
+**Options**
+- [x] File system operations, `dns.lookup`, CPU-heavy crypto, and compression; network I/O uses OS readiness instead.
+- [ ] Every asynchronous API, including network sockets and HTTP requests.
+- [ ] Only network sockets, because files are synchronous.
+- [ ] Only `fetch` and database drivers.
+
 **Short answer**
 File system operations, `dns.lookup`, CPU-heavy crypto such as `pbkdf2`, and compression via `zlib`. Network I/O uses operating-system readiness instead.
 
@@ -30,6 +36,12 @@ Network sockets are registered with epoll, kqueue, or IOCP. The operating system
 **Difficulty:** advanced
 **Tags:** node, thread-pool, latency
 
+**Options**
+- [x] New native work queues behind busy threads; JavaScript stays responsive but file, DNS, crypto, and compression latency rises.
+- [ ] The event loop stops accepting JavaScript callbacks until a thread frees up.
+- [ ] Node.js automatically creates more threads to keep latency flat.
+- [ ] The process crashes immediately when the pool is full.
+
 **Short answer**
 New native work queues behind the busy threads. The event loop remains responsive for JavaScript, but file, DNS, crypto, and compression operations wait, so request latency rises.
 
@@ -52,6 +64,12 @@ The symptom is often misleading: event-loop delay is normal, CPU is moderate, an
 
 **Difficulty:** beginner
 **Tags:** node, async, cpu
+
+**Options**
+- [x] No; `await` yields only while waiting for a promise, and synchronous computation still blocks the main thread.
+- [ ] Yes; any `async` function runs on a worker thread.
+- [ ] Yes; `await` automatically moves computation to libuv's pool.
+- [ ] No, but `Promise.all` makes CPU work parallel.
 
 **Short answer**
 No. `await` only yields while waiting for a promise. If the awaited work is synchronous computation, the main thread is still blocked for its duration.

@@ -7,6 +7,12 @@ lesson: streams-and-buffers
 **Difficulty:** intermediate
 **Tags:** node, streams, backpressure
 
+**Options**
+- [x] A signal that the consumer is slower than the producer; streams pause reads or buffer a bounded amount until the destination catches up.
+- [ ] A way to make every stream write synchronous.
+- [ ] The process of increasing `highWaterMark` until memory is exhausted.
+- [ ] A network protocol that only applies to HTTP responses.
+
 **Short answer**
 Backpressure is the signal that a consumer is slower than a producer. Streams apply it by pausing reads or buffering a bounded amount until the destination catches up.
 
@@ -30,6 +36,12 @@ Without backpressure, a fast producer and slow consumer accumulate data in memor
 **Difficulty:** beginner
 **Tags:** node, streams, errors
 
+**Options**
+- [x] `pipeline()` propagates errors, destroys all stages on failure, and resolves when the destination finishes; `pipe()` does not forward errors reliably.
+- [ ] `pipe()` propagates errors and cleans up all stages; `pipeline()` only forwards data.
+- [ ] They behave identically, but `pipeline()` is only for object-mode streams.
+- [ ] `pipeline()` is synchronous and cannot be awaited.
+
 **Short answer**
 `pipeline()` propagates errors, destroys all stages when one fails, and resolves when the destination finishes. `pipe()` does not forward errors reliably and can leak resources.
 
@@ -52,6 +64,12 @@ The promise version, `stream/promises` `pipeline`, makes the whole chain a singl
 
 **Difficulty:** beginner
 **Tags:** node, buffers, streams
+
+**Options**
+- [x] Buffers hold finite data already in memory; streams process data incrementally and keep memory bounded.
+- [ ] Buffers are for large files; streams are only for small fixed values.
+- [ ] Streams load the entire payload before processing; buffers process chunks.
+- [ ] They are interchangeable; buffers are just a stream implementation.
 
 **Short answer**
 Buffers are for finite binary values already in memory. Streams are for data that should be processed incrementally, especially when it is large or arrives over time.
