@@ -36,6 +36,135 @@ const LANG_ALIASES = {
   md: "markdown",
 };
 
+const CALLOUTS = {
+  note: { style: "note", label: "Note" },
+  info: { style: "info", label: "Info" },
+  tip: { style: "tip", label: "Tip" },
+  hint: { style: "tip", label: "Hint" },
+  important: { style: "important", label: "Important" },
+  warning: { style: "warning", label: "Warning" },
+  caution: { style: "danger", label: "Caution" },
+  danger: { style: "danger", label: "Danger" },
+  error: { style: "danger", label: "Error" },
+};
+
+const CALLOUT_ICONS = {
+  note: '<path d="M15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9Z"/><path d="M15 3v6h6"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+  tip: '<path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/>',
+  important:
+    '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>',
+  warning:
+    '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  danger:
+    '<circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
+};
+
+function calloutIcon(style) {
+  return `<span class="callout-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${CALLOUT_ICONS[style]}</svg></span>`;
+}
+
+function parseCallout(paragraph) {
+  const text = hastToString(paragraph).trimStart();
+  const alert = text.match(/^\[!([A-Za-z]+)\]\s*/);
+  const shorthand = text.match(
+    /^(Hint|Note|Info|Tip|Warning|Caution|Danger|Error|Important)\s*:\s*/i
+  );
+  const candidate = alert
+    ? { meta: CALLOUTS[alert[1].toLowerCase()], length: alert[0].length }
+    : shorthand
+      ? { meta: CALLOUTS[shorthand[1].toLowerCase()], length: shorthand[0].length }
+      : null;
+  return candidate?.meta ? candidate : null;
+}
+
+function stripLeadingText(node, count) {
+  let remaining = count;
+  while (remaining > 0 && node.children.length) {
+    const child = node.children[0];
+    if (child.type === "text") {
+      if (child.value.length <= remaining) {
+        remaining -= child.value.length;
+        node.children.shift();
+      } else {
+        child.value = child.value.slice(remaining);
+        remaining = 0;
+      }
+      continue;
+    }
+    if (child.type === "element") {
+      const length = hastToString(child).length;
+      if (length <= remaining) {
+        remaining -= length;
+        node.children.shift();
+        continue;
+      }
+      stripLeadingText(child, remaining);
+      remaining = 0;
+      continue;
+    }
+    break;
+  }
+
+  if (node.children[0]?.type === "text") {
+    node.children[0].value = node.children[0].value.replace(/^\s+/, "");
+  }
+  node.children = node.children.filter(
+    (child) => !(child.type === "text" && child.value.length === 0)
+  );
+}
+
+function rehypeCallouts() {
+  return () => (tree) => {
+    visit(tree, "element", (node, index, parent) => {
+      if (!parent || index === undefined) return;
+      if (node.tagName !== "blockquote") return;
+
+      const first = node.children.find(
+        (child) => child.type === "element" && child.tagName === "p"
+      );
+      if (!first) return;
+
+      const callout = parseCallout(first);
+      if (!callout) return;
+
+      stripLeadingText(first, callout.length);
+      const firstIndex = node.children.indexOf(first);
+      const body = node.children.slice(
+        first.children.length ? firstIndex : firstIndex + 1
+      );
+      const style = callout.meta.style;
+
+      parent.children[index] = {
+        type: "element",
+        tagName: "aside",
+        properties: {
+          className: ["callout", `callout-${style}`],
+          role: "note",
+          ariaLabel: callout.meta.label,
+        },
+        children: [
+          { type: "raw", value: calloutIcon(style) },
+          {
+            type: "element",
+            tagName: "div",
+            properties: { className: ["callout-body"] },
+            children: [
+              {
+                type: "element",
+                tagName: "p",
+                properties: { className: ["callout-title"] },
+                children: [{ type: "text", value: callout.meta.label }],
+              },
+              ...body,
+            ],
+          },
+        ],
+      };
+    });
+  };
+}
+
 let highlighterPromise;
 
 function getHighlighter() {
@@ -228,6 +357,7 @@ async function renderTree(tree, options = {}) {
     .use(remarkMermaid(state))
     .use(remarkRehype)
     .use(rehypeMermaid(state))
+    .use(rehypeCallouts())
     .use(rehypeHeadings(state))
     .use(rehypeCodeBlocks(state))
     .use(rehypeStringify, { allowDangerousHtml: true });

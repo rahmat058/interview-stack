@@ -88,6 +88,7 @@ file read
 
 The file read can land before the timer if it completes quickly, because the poll phase may run before timers in that tick. The ordering between `timer` and `file read` is timing-dependent; the stable part is that `sync`, `nextTick`, and `promise` run first.
 
+> [!WARNING]
 > Do not build production behavior around `setTimeout(fn, 0)` versus `setImmediate` races. Use explicit sequencing, queues, or promises when order matters.
 
 ## Starving the loop

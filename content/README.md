@@ -78,6 +78,19 @@ Body conventions:
 - Use GitHub-flavored Markdown: lists, tables, blockquotes, task lists.
 - Raw HTML is dropped. Use Markdown and fenced code instead.
 
+### Callouts
+
+Wrap a note in a blockquote and start it with a GitHub-style alert marker. It renders as a colored card with an icon and a title.
+
+```md
+> [!WARNING]
+> Never rebase a shared branch. Merge `main` instead.
+```
+
+Supported types: `NOTE`, `INFO`, `TIP` / `HINT`, `IMPORTANT`, `WARNING`, `CAUTION` / `DANGER` / `ERROR`.
+
+A blockquote that starts with a plain label also works: `> Hint: …`, `> Note: …`, `> Warning: …`, `> Info: …`, `> Tip: …`, and so on. Plain blockquotes without a label keep the default quote style.
+
 ### Code fences
 
 Shiki highlights these languages: `javascript`, `typescript`, `jsx`, `tsx`, `json`, `bash`, `http`, `sql`, `lua`, `yaml`, `diff`, `css`, `html`, `markdown`. Aliases such as `js`, `ts`, `sh`, and `yml` work. Unknown languages render as plain code.

@@ -100,6 +100,7 @@ Two details matter in production:
 1. The file read is submitted to libuv and does not block the main thread.
 2. The promise callback is a microtask, so it runs before libuv gets another turn, even if the file read is already complete.
 
+> [!NOTE]
 > The exact ordering of the I/O callback and the timer can vary with timing. The stable rule is that all microtasks drain before the next event-loop phase.
 
 ## Runtime facts you can inspect

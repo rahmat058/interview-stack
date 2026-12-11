@@ -62,6 +62,9 @@ gitGraph
 - **Merge** preserves history and creates a merge commit. Safe for shared branches.
 - **Rebase** replays your commits on top of another branch, producing a linear history. Never rebase a branch someone else is working from.
 
+> [!TIP]
+> Rebase only branches you own. If a shared branch needs updating, merge `main` instead of force-pushing.
+
 ```bash title="Keep a feature branch current"
 git fetch origin
 git rebase origin/main
