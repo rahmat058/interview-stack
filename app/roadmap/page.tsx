@@ -62,9 +62,9 @@ const PHASES: {
     status: "In progress",
     tone: "accent",
     items: [
-      "53 guided lessons across all seven curriculum tracks.",
+      "85 guided lessons across all seven curriculum tracks.",
       "Frontend, software engineering core, full-stack toolkit, and must-know lessons authored.",
-      "System design routes render complete LLD/HLD reference solutions.",
+      "System design routes render complete LLD/HLD and production-scenario solutions.",
       "Add prerequisites, curated learning paths, and timed practice sets.",
       "Author question sets for the remaining lessons.",
     ],

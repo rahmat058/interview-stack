@@ -52,6 +52,12 @@
         "title": "Low-Level Design",
         "description": "Class and data models, concurrency, framework code, and tests in Express and NestJS.",
         "order": 2
+      },
+      {
+        "id": "scenarios",
+        "title": "Production Scenarios",
+        "description": "Diagnose a symptom, find the root cause, apply the fix, and prevent recurrence.",
+        "order": 3
       }
     ]
   },

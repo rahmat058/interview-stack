@@ -16,7 +16,6 @@ import {
 } from "@/lib/content";
 import { getLessonByTopicSlug, loadLessonDoc } from "@/lib/content/lessons";
 import { cn } from "@/lib/utils/cn";
-import { truncate } from "@/lib/utils/format";
 
 export function generateStaticParams() {
   return getDesignEntries().map((entry) => ({ slug: entry.slug }));
@@ -39,12 +38,13 @@ export async function generateMetadata({
       : entry.item.designType === "lld"
         ? "Low-level design"
         : "High-level design";
-  const description =
-    entry.item.kind === "scenario" && entry.item.fix
-      ? truncate(entry.item.fix, 155)
-      : lesson
-        ? `Complete reference solution for ${entry.item.label}: requirements, architecture, data models, code, diagrams, bottlenecks, and trade-offs.`
-        : `Structured ${typeLabel} canvas for ${entry.item.label}: requirements, architecture, bottlenecks, and trade-offs.`;
+  const description = lesson
+    ? entry.item.kind === "scenario"
+      ? `Complete production-scenario solution for ${entry.item.label}: symptom, diagnosis, root cause, fix, prevention, code, and diagrams.`
+      : `Complete reference solution for ${entry.item.label}: requirements, architecture, data models, code, diagrams, bottlenecks, and trade-offs.`
+    : entry.item.kind === "scenario" && entry.item.fix
+      ? `Structured production-scenario canvas for ${entry.item.label}: ${entry.item.fix}.`
+      : `Structured ${typeLabel} canvas for ${entry.item.label}: requirements, architecture, bottlenecks, and trade-offs.`;
 
   return {
     title: entry.item.label,

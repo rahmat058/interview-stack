@@ -108,7 +108,7 @@ export function DesignCatalog({
       {
         key: "scenario",
         label: "Production scenarios",
-        description: "Diagnose a symptom and write the immediate and durable fix.",
+        description: "Complete production-scenario solutions: symptom, diagnosis, root cause, fix, and prevention.",
         entries: scenarios,
       },
     ],
