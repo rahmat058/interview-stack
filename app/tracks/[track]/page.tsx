@@ -3,10 +3,13 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { SectionCard } from "@/components/tracks/section-card";
 import { TrackHeader } from "@/components/tracks/track-header";
+import { LessonHub } from "@/components/topics/lesson-hub";
 import { ButtonLink } from "@/components/ui/button";
 import { ContentSkeleton } from "@/components/ui/content-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { getTrack, getTracks, getTrackTopics, getTrackSections } from "@/lib/content";
+import { getLessonTracksForCatalogTrack } from "@/lib/content/lessons";
+import { getAuthoredQuestionCount } from "@/lib/content/questions";
 
 export function generateStaticParams() {
   return getTracks().map((track) => ({ track: track.slug }));
@@ -58,6 +61,17 @@ async function TrackContent({
 
   const topicSlugs = getTrackTopics(track);
   const sections = getTrackSections(track);
+  const lessonTracks = getLessonTracksForCatalogTrack(track.slug);
+  const questionCounts = Object.fromEntries(
+    lessonTracks.flatMap((lessonTrack) =>
+      lessonTrack.subjects.flatMap((subject) =>
+        subject.lessons.map((lesson) => [
+          lesson.key,
+          getAuthoredQuestionCount(lesson.key),
+        ])
+      )
+    )
+  );
 
   return (
     <div className="space-y-8">
@@ -68,8 +82,12 @@ async function TrackContent({
         imported from{" "}
         <span className="font-mono text-[11px]">content/catalog/{track.sourceFile}</span>. Topics
         with an authored lesson open the guided lesson; the rest keep a study sheet with prompts
-        and local notes.
+        and local notes. Guided lessons below are filtered to this track.
       </div>
+
+      {lessonTracks.length ? (
+        <LessonHub tracks={lessonTracks} questionCounts={questionCounts} />
+      ) : null}
 
       {sections.length ? (
         <div className="space-y-3">

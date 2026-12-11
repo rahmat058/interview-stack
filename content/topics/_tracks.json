@@ -26,5 +26,49 @@
         "order": 3
       }
     ]
+  },
+  {
+    "id": "system-design",
+    "title": "System Design",
+    "description": "HLD and LLD walkthroughs with capacity math, data models, diagrams, and working code.",
+    "icon": "Network",
+    "accent": "sky",
+    "order": 2,
+    "subjects": [
+      {
+        "id": "hld",
+        "title": "High-Level Design",
+        "description": "Requirements, APIs, capacity, architecture, scaling, and trade-offs.",
+        "order": 1
+      },
+      {
+        "id": "lld",
+        "title": "Low-Level Design",
+        "description": "Class and data models, concurrency, framework code, and tests in Express and NestJS.",
+        "order": 2
+      }
+    ]
+  },
+  {
+    "id": "databases",
+    "title": "Databases",
+    "description": "PostgreSQL and MongoDB modeling, indexing, transactions, and production access patterns with Node.js.",
+    "icon": "Database",
+    "accent": "orange",
+    "order": 3,
+    "subjects": [
+      {
+        "id": "postgresql",
+        "title": "PostgreSQL",
+        "description": "Relational modeling, indexes, query plans, and transactions.",
+        "order": 1
+      },
+      {
+        "id": "mongodb",
+        "title": "MongoDB",
+        "description": "Documents, embedding vs referencing, aggregation, and indexes.",
+        "order": 2
+      }
+    ]
   }
 ]

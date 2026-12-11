@@ -91,9 +91,9 @@ export function ContentStatus({
 
       <div className="border-t border-border px-4 py-3 text-xs leading-5 text-muted">
         <span className="font-medium text-muted-strong">Why this matters:</span> authored lessons
-        cover the backend seed path; every other canonical topic keeps a study sheet with prompts
-        and local notes. Coverage grows by adding Markdown, not by changing routes or the progress
-        model.{" "}
+        cover backend, system design, and databases; every other canonical topic keeps a study
+        sheet with prompts and local notes. Coverage grows by adding Markdown, not by changing
+        routes or the progress model.{" "}
         <Link href="/roadmap" className="text-accent hover:underline">
           See the content workflow
         </Link>

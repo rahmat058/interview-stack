@@ -47,8 +47,8 @@ const PHASES: {
   },
   {
     title: "Phase 2 · Authored lessons and guided practice",
-    status: "This build",
-    tone: "accent",
+    status: "Done",
+    tone: "success",
     items: [
       "12 Node.js, Express, and NestJS lessons with code and diagrams.",
       "Shiki-highlighted Markdown, TOC/scroll-spy, and an animated lesson tree.",
@@ -59,12 +59,14 @@ const PHASES: {
   },
   {
     title: "Phase 3 · Remaining curriculum tracks",
-    status: "Next",
-    tone: "info",
+    status: "In progress",
+    tone: "accent",
     items: [
-      "Author lessons for frontend, system design, databases, and CS fundamentals.",
-      "Add prerequisites and curated learning paths across subjects.",
-      "Practice mode with timed question sets and spaced repetition.",
+      "14 system design (HLD/LLD) and database lessons with Express/NestJS and PostgreSQL/MongoDB examples.",
+      "Track pages surface their guided lessons through lesson catalog tags.",
+      "System design canvases link to authored reference lessons where they exist.",
+      "Author lessons for frontend and CS fundamentals.",
+      "Add prerequisites, curated learning paths, and timed practice sets.",
     ],
   },
   {

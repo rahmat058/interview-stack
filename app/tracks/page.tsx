@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { TrackCard } from "@/components/tracks/track-card";
 import { PageHeader } from "@/components/ui/page-header";
 import { getStats, getTracks, getTrackTopics } from "@/lib/content";
+import { getLessonsForCatalogTrack } from "@/lib/content/lessons";
 import { formatNumber } from "@/lib/utils/format";
 
 export const metadata: Metadata = {
@@ -14,6 +15,9 @@ export const metadata: Metadata = {
 export default function TracksPage() {
   const tracks = getTracks();
   const stats = getStats();
+  const lessonCounts = Object.fromEntries(
+    tracks.map((track) => [track.slug, getLessonsForCatalogTrack(track.slug).length])
+  );
 
   return (
     <div className="space-y-8">
@@ -29,7 +33,12 @@ export default function TracksPage() {
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {tracks.map((track) => (
-          <TrackCard key={track.slug} track={track} topicSlugs={getTrackTopics(track)} />
+          <TrackCard
+            key={track.slug}
+            track={track}
+            topicSlugs={getTrackTopics(track)}
+            lessonCount={lessonCounts[track.slug]}
+          />
         ))}
       </div>
     </div>

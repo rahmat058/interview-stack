@@ -35,8 +35,8 @@ export function LessonHub({
             Guided lessons
           </h2>
           <p className="mt-1 max-w-2xl text-sm leading-6 text-muted">
-            Authored, topic-wise lessons with runnable Node.js, Express, and NestJS code,
-            diagrams, and a worked question set.
+            Authored, topic-wise lessons with runnable code, diagrams, and worked examples
+            across backend, system design, and databases.
           </p>
         </div>
         <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">

@@ -10,7 +10,7 @@ import { formatNumber } from "@/lib/utils/format";
 export const metadata: Metadata = {
   title: "Topics & lessons",
   description:
-    "Guided Node.js, Express, and NestJS lessons with code and diagrams, plus the full canonical engineering interview topic library.",
+    "Guided backend, system design, and database lessons with code and diagrams, plus the full canonical engineering interview topic library.",
   alternates: { canonical: "/topics" },
 };
 
@@ -55,8 +55,9 @@ export default function TopicsPage() {
         <span className="font-medium text-muted-strong">
           Lessons are authored; outlines are prompts.
         </span>{" "}
-        Guided lessons include explanations, runnable examples, diagrams, and a worked question
-        set. Canonical outline topics keep the structured study sheet and local notes.
+        Guided lessons include explanations, runnable examples, and diagrams, with a worked
+        question set where one is authored. Canonical outline topics keep the structured study
+        sheet and local notes.
       </div>
 
       <LessonHub tracks={lessonTracks} questionCounts={questionCounts} />

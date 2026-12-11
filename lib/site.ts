@@ -43,7 +43,7 @@ export const NAV_SECTIONS: NavSection[] = [
         href: "/topics",
         label: "Topics",
         icon: "BookOpen",
-        description: "Every canonical topic and study prompt.",
+        description: "Guided lessons and every canonical topic.",
       },
       {
         href: "/questions",

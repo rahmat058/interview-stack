@@ -296,6 +296,7 @@ async function main() {
         summary: lesson.summary,
         difficulty: lesson.difficulty,
         tags: lesson.tags,
+        catalogTracks: lesson.catalogTracks,
         readTimeMinutes: lesson.readTimeMinutes,
         sourceFile: lesson.sourceFile,
         headingCount: lesson.headings.length,

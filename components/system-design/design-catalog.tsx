@@ -25,7 +25,15 @@ function isStarted(
   );
 }
 
-function DesignCard({ entry, started }: { entry: DesignEntry; started: boolean }) {
+function DesignCard({
+  entry,
+  started,
+  hasLesson,
+}: {
+  entry: DesignEntry;
+  started: boolean;
+  hasLesson: boolean;
+}) {
   const sections = getDesignSections(entry.item);
   const isScenario = entry.item.kind === "scenario";
 
@@ -35,9 +43,12 @@ function DesignCard({ entry, started }: { entry: DesignEntry; started: boolean }
       className="group flex flex-col rounded-xl border border-border bg-surface p-4 transition-colors hover:border-border-strong hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70"
     >
       <div className="flex items-center justify-between gap-2">
-        <Badge tone={isScenario ? "danger" : "accent"}>
-          {isScenario ? "Scenario" : entry.item.designType?.toUpperCase()}
-        </Badge>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <Badge tone={isScenario ? "danger" : "accent"}>
+            {isScenario ? "Scenario" : entry.item.designType?.toUpperCase()}
+          </Badge>
+          {hasLesson ? <Badge tone="success">Guided lesson</Badge> : null}
+        </div>
         {started ? <Badge tone="success">Started</Badge> : null}
       </div>
 
@@ -68,9 +79,11 @@ function DesignCard({ entry, started }: { entry: DesignEntry; started: boolean }
 export function DesignCatalog({
   designs,
   scenarios,
+  lessonSlugs,
 }: {
   designs: DesignEntry[];
   scenarios: DesignEntry[];
+  lessonSlugs: Record<string, string>;
 }) {
   const [query, setQuery] = useState("");
   const [typeFilter, setTypeFilter] = useState("all");
@@ -185,6 +198,7 @@ export function DesignCatalog({
                   key={entry.slug}
                   entry={entry}
                   started={isStarted(entry, progress.designs)}
+                  hasLesson={Boolean(lessonSlugs[entry.slug])}
                 />
               ))}
             </div>

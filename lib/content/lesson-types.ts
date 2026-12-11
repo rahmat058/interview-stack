@@ -55,6 +55,7 @@ export interface LessonManifestLesson {
   summary: string;
   difficulty: LessonDifficulty;
   tags: string[];
+  catalogTracks: string[];
   readTimeMinutes: number;
   sourceFile: string;
   headingCount: number;

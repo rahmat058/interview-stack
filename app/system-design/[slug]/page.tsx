@@ -12,6 +12,7 @@ import {
   getDesignBySlug,
   getDesignEntries,
 } from "@/lib/content";
+import { getLessonByTopicSlug } from "@/lib/content/lessons";
 import { cn } from "@/lib/utils/cn";
 import { truncate } from "@/lib/utils/format";
 
@@ -29,6 +30,7 @@ export async function generateMetadata({
 
   if (!entry) return { title: "Design not found" };
 
+  const lesson = getLessonByTopicSlug(entry.item.topicSlug);
   const typeLabel =
     entry.item.kind === "scenario"
       ? "Production scenario"
@@ -38,7 +40,9 @@ export async function generateMetadata({
   const description =
     entry.item.kind === "scenario" && entry.item.fix
       ? truncate(entry.item.fix, 155)
-      : `Structured ${typeLabel} canvas for ${entry.item.label}: requirements, architecture, bottlenecks, and trade-offs.`;
+      : lesson
+        ? `Structured ${typeLabel} canvas for ${entry.item.label}, with an authored guided lesson covering code, data models, and diagrams.`
+        : `Structured ${typeLabel} canvas for ${entry.item.label}: requirements, architecture, bottlenecks, and trade-offs.`;
 
   return {
     title: entry.item.label,
@@ -77,6 +81,7 @@ async function DesignContent({
   const { item, track, section } = entry;
   const accent = accentStyle(track.accent);
   const isScenario = item.kind === "scenario";
+  const lesson = getLessonByTopicSlug(item.topicSlug);
   const typeLabel = isScenario
     ? "Production scenario"
     : item.designType === "lld"
@@ -103,7 +108,16 @@ async function DesignContent({
 
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <Badge tone={isScenario ? "danger" : "accent"}>{typeLabel}</Badge>
-            <Badge tone="muted">Reference solution pending</Badge>
+            {lesson ? (
+              <>
+                <Badge tone="success">Guided lesson available</Badge>
+                <Badge tone="muted">
+                  {lesson.difficulty} · {lesson.readTimeMinutes} min
+                </Badge>
+              </>
+            ) : (
+              <Badge tone="muted">Reference solution pending</Badge>
+            )}
           </div>
 
           <div className="mt-3 flex items-start gap-3">
@@ -137,6 +151,12 @@ async function DesignContent({
           ) : null}
 
           <div className="mt-4 flex flex-wrap gap-2">
+            {lesson ? (
+              <ButtonLink href={`/topics/${lesson.slug}`} size="sm">
+                Read the guided lesson
+                <Icon name="ArrowRight" className="size-3.5" />
+              </ButtonLink>
+            ) : null}
             <ButtonLink href="/system-design" variant="secondary" size="sm">
               <Icon name="ArrowLeft" className="size-3.5" />
               Back to lab

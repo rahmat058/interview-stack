@@ -71,6 +71,9 @@ function main() {
   if (!Array.isArray(tracksConfig)) fail("content/topics/_tracks.json must be an array");
 
   const topicSlugs = new Set((curriculum?.topics ?? []).map((topic) => topic.slug));
+  const catalogTrackSlugs = new Set(
+    (curriculum?.tracks ?? []).map((track) => track.slug)
+  );
   const lessonSlugs = new Set();
   const lessonUrlSlugs = new Set();
   const lessonTopics = new Set();
@@ -98,6 +101,11 @@ function main() {
     }
     if (!lesson.sourceFile || !hasFile(path.join(ROOT, lesson.sourceFile))) {
       fail(`Lesson ${lesson.key} source file missing: ${lesson.sourceFile}`);
+    }
+    for (const catalogTrack of lesson.catalogTracks ?? []) {
+      if (!catalogTrackSlugs.has(catalogTrack)) {
+        fail(`Lesson ${lesson.key} references unknown catalog track ${catalogTrack}`);
+      }
     }
     if (lessonSlugs.has(lesson.key)) fail(`Duplicate lesson key ${lesson.key}`);
     lessonSlugs.add(lesson.key);

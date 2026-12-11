@@ -70,6 +70,37 @@ export function getLessonsForTrack(trackId: string): LessonManifestLesson[] {
   return getLessonTrack(trackId)?.subjects.flatMap((subject) => subject.lessons) ?? [];
 }
 
+export function getLessonsForCatalogTrack(
+  catalogTrackSlug: string
+): LessonManifestLesson[] {
+  return lessons.filter((lesson) =>
+    (lesson.catalogTracks ?? []).includes(catalogTrackSlug)
+  );
+}
+
+export function getLessonTracksForCatalogTrack(
+  catalogTrackSlug: string
+): LessonManifestTrack[] {
+  const result: LessonManifestTrack[] = [];
+
+  for (const track of lessonTracks) {
+    const subjects = track.subjects
+      .map((subject) => ({
+        ...subject,
+        lessons: subject.lessons.filter((lesson) =>
+          (lesson.catalogTracks ?? []).includes(catalogTrackSlug)
+        ),
+      }))
+      .filter((subject) => subject.lessons.length > 0);
+
+    if (subjects.length) {
+      result.push({ ...track, subjects });
+    }
+  }
+
+  return result;
+}
+
 export async function loadLessonDoc(key: string): Promise<LessonDoc | undefined> {
   const loader = LESSON_LOADERS[key];
   if (!loader) return undefined;

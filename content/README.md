@@ -51,13 +51,18 @@ title: The event loop, microtasks, and timer ordering
 summary: How Node.js turns one JavaScript thread into ordered phases.
 difficulty: intermediate          # beginner | intermediate | advanced
 topic: what-is-the-event-loop     # optional canonical topic slug
-catalogTracks: [nodejs-javascript] # optional cross-links
+catalogTracks: [nodejs-javascript] # optional catalog tracks that surface the lesson on /tracks/[track]
 tags: [node, event-loop, async]
 prerequisites: []                 # optional lesson file slugs
 objectives:
   - Name the phases of a Node.js event-loop tick
 ---
 ```
+
+`catalogTracks` is how a lesson appears in the "Guided lessons" section of a
+catalog track page. Use the catalog track slug(s) from `content/curriculum.json`
+— for example `backend-system-design`, `nodejs-javascript`, or
+`senior-frontend-databases`. A lesson can belong to more than one catalog track.
 
 URL rules:
 
@@ -75,7 +80,7 @@ Body conventions:
 
 ### Code fences
 
-Shiki highlights these languages: `javascript`, `typescript`, `jsx`, `tsx`, `json`, `bash`, `http`, `sql`, `yaml`, `diff`, `css`, `html`, `markdown`. Aliases such as `js`, `ts`, `sh`, and `yml` work. Unknown languages render as plain code.
+Shiki highlights these languages: `javascript`, `typescript`, `jsx`, `tsx`, `json`, `bash`, `http`, `sql`, `lua`, `yaml`, `diff`, `css`, `html`, `markdown`. Aliases such as `js`, `ts`, `sh`, and `yml` work. Unknown languages render as plain code.
 
 Add a title when it helps:
 

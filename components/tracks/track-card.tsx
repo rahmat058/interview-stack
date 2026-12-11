@@ -7,7 +7,15 @@ import type { Track } from "@/lib/content/types";
 import { cn } from "@/lib/utils/cn";
 import { formatNumber } from "@/lib/utils/format";
 
-export function TrackCard({ track, topicSlugs }: { track: Track; topicSlugs: string[] }) {
+export function TrackCard({
+  track,
+  topicSlugs,
+  lessonCount = 0,
+}: {
+  track: Track;
+  topicSlugs: string[];
+  lessonCount?: number;
+}) {
   const accent = accentStyle(track.accent);
   const questionCount = track.stats.questions + track.stats.challenges;
   const designCount = track.stats.designs + track.stats.scenarios;
@@ -49,6 +57,9 @@ export function TrackCard({ track, topicSlugs }: { track: Track; topicSlugs: str
 
       <div className="relative flex flex-wrap gap-1.5">
         <Badge tone="neutral">{formatNumber(track.stats.items)} items</Badge>
+        {lessonCount ? (
+          <Badge tone="success">{formatNumber(lessonCount)} guided lessons</Badge>
+        ) : null}
         {questionCount ? <Badge tone="info">{questionCount} questions</Badge> : null}
         {designCount ? <Badge tone="accent">{designCount} designs</Badge> : null}
         {track.stats.commands ? (

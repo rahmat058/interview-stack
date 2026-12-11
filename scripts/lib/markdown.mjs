@@ -18,6 +18,7 @@ const LANGS = [
   "bash",
   "http",
   "sql",
+  "lua",
   "yaml",
   "diff",
   "css",
