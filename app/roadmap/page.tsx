@@ -62,11 +62,11 @@ const PHASES: {
     status: "In progress",
     tone: "accent",
     items: [
-      "14 system design (HLD/LLD) and database lessons with Express/NestJS and PostgreSQL/MongoDB examples.",
-      "Track pages surface their guided lessons through lesson catalog tags.",
+      "53 guided lessons across all seven curriculum tracks.",
+      "Frontend, software engineering core, full-stack toolkit, and must-know lessons authored.",
       "System design canvases link to authored reference lessons where they exist.",
-      "Author lessons for frontend and CS fundamentals.",
       "Add prerequisites, curated learning paths, and timed practice sets.",
+      "Author question sets for the remaining lessons.",
     ],
   },
   {

@@ -10,7 +10,7 @@ import { formatNumber } from "@/lib/utils/format";
 export const metadata: Metadata = {
   title: "Topics & lessons",
   description:
-    "Guided backend, system design, and database lessons with code and diagrams, plus the full canonical engineering interview topic library.",
+    "Guided lessons across all seven curriculum tracks — backend, frontend, system design, databases, software engineering core, full-stack, and must-know topics — plus the full canonical engineering interview topic library.",
   alternates: { canonical: "/topics" },
 };
 

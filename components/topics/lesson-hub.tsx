@@ -36,7 +36,7 @@ export function LessonHub({
           </h2>
           <p className="mt-1 max-w-2xl text-sm leading-6 text-muted">
             Authored, topic-wise lessons with runnable code, diagrams, and worked examples
-            across backend, system design, and databases.
+            across every curriculum track.
           </p>
         </div>
         <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">

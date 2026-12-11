@@ -24,6 +24,12 @@
         "title": "NestJS",
         "description": "Modules, dependency injection, and the request pipeline.",
         "order": 3
+      },
+      {
+        "id": "javascript",
+        "title": "JavaScript",
+        "description": "Language fundamentals, closures, promises, and async patterns.",
+        "order": 4
       }
     ]
   },
@@ -68,6 +74,184 @@
         "title": "MongoDB",
         "description": "Documents, embedding vs referencing, aggregation, and indexes.",
         "order": 2
+      }
+    ]
+  },
+  {
+    "id": "frontend-engineering",
+    "title": "Frontend Engineering",
+    "description": "Rendering, performance, state, networking, security, accessibility, and frontend architecture.",
+    "icon": "Layout",
+    "accent": "sky",
+    "order": 4,
+    "subjects": [
+      {
+        "id": "rendering",
+        "title": "Rendering",
+        "description": "CSR, SSR, SSG, ISR, hydration, and the browser rendering pipeline.",
+        "order": 1
+      },
+      {
+        "id": "performance",
+        "title": "Performance",
+        "description": "Core Web Vitals, bundle size, images, fonts, and runtime budgets.",
+        "order": 2
+      },
+      {
+        "id": "state-management",
+        "title": "State Management",
+        "description": "Client and server state, stores, selectors, and optimistic updates.",
+        "order": 3
+      },
+      {
+        "id": "networking",
+        "title": "Networking",
+        "description": "HTTP caching, pagination, real-time transport, and resilient requests.",
+        "order": 4
+      },
+      {
+        "id": "caching",
+        "title": "Caching",
+        "description": "Browser storage, service workers, PWA, and offline-first data.",
+        "order": 5
+      },
+      {
+        "id": "architecture",
+        "title": "Architecture",
+        "description": "Component design, design systems, feature modules, and monorepos.",
+        "order": 6
+      },
+      {
+        "id": "security",
+        "title": "Security",
+        "description": "XSS, CSRF, CSP, token storage, and supply-chain safety.",
+        "order": 7
+      },
+      {
+        "id": "accessibility",
+        "title": "Accessibility",
+        "description": "Semantic HTML, keyboard navigation, WCAG, and internationalization.",
+        "order": 8
+      },
+      {
+        "id": "observability",
+        "title": "Observability",
+        "description": "Testing, error tracking, RUM, analytics, and release safety.",
+        "order": 9
+      }
+    ]
+  },
+  {
+    "id": "software-engineering-core",
+    "title": "Software Engineering Core",
+    "description": "System design, DSA, SQL, APIs, microservices, networking, and Linux.",
+    "icon": "Layers",
+    "accent": "emerald",
+    "order": 5,
+    "subjects": [
+      {
+        "id": "system-design",
+        "title": "System Design",
+        "description": "Scaling, caching, consistency, queues, and idempotency.",
+        "order": 1
+      },
+      {
+        "id": "dsa",
+        "title": "DSA",
+        "description": "Core data structures, algorithms, and interview patterns.",
+        "order": 2
+      },
+      {
+        "id": "sql",
+        "title": "SQL",
+        "description": "Joins, aggregates, CTEs, windows, and schema operations.",
+        "order": 3
+      },
+      {
+        "id": "apis",
+        "title": "APIs",
+        "description": "REST, HTTP, auth, pagination, and contracts.",
+        "order": 4
+      },
+      {
+        "id": "microservices",
+        "title": "Microservices",
+        "description": "Boundaries, events, sagas, CQRS, and resilience.",
+        "order": 5
+      },
+      {
+        "id": "networks",
+        "title": "Computer Networks",
+        "description": "OSI, TCP/IP, DNS, TLS, and routing.",
+        "order": 6
+      },
+      {
+        "id": "linux",
+        "title": "Linux",
+        "description": "Filesystem, permissions, processes, and shell operations.",
+        "order": 7
+      }
+    ]
+  },
+  {
+    "id": "full-stack-toolkit",
+    "title": "Full-Stack Toolkit",
+    "description": "The practical backend, React, Git, and Linux workflows full-stack interviews expect.",
+    "icon": "Wrench",
+    "accent": "rose",
+    "order": 6,
+    "subjects": [
+      {
+        "id": "backend-concepts",
+        "title": "Backend Concepts",
+        "description": "HTTP, data, auth, caching, jobs, and deployment.",
+        "order": 1
+      },
+      {
+        "id": "react-concepts",
+        "title": "React Concepts",
+        "description": "Components, hooks, routing, forms, and data fetching.",
+        "order": 2
+      },
+      {
+        "id": "git",
+        "title": "Git",
+        "description": "Branching, merging, remotes, and team workflow.",
+        "order": 3
+      },
+      {
+        "id": "linux-commands",
+        "title": "Linux Commands",
+        "description": "Daily commands for files, processes, and services.",
+        "order": 4
+      }
+    ]
+  },
+  {
+    "id": "must-know-checklist",
+    "title": "Must-Know Checklist",
+    "description": "The backend fundamentals interviewers keep coming back to: CAP, tooling, SOLID, and production patterns.",
+    "icon": "ListChecks",
+    "accent": "blue",
+    "order": 7,
+    "subjects": [
+      {
+        "id": "cap-theorem",
+        "title": "CAP Theorem",
+        "description": "Consistency, availability, partitions, and PACELC.",
+        "order": 1
+      },
+      {
+        "id": "need-to-know",
+        "title": "Need to Know",
+        "description": "The backend tools and platforms interviewers expect.",
+        "order": 2
+      },
+      {
+        "id": "must-learn",
+        "title": "Must Learn",
+        "description": "SOLID, patterns, TDD, concurrency, messaging, and security.",
+        "order": 3
       }
     ]
   }

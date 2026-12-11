@@ -28,7 +28,7 @@ export default function TracksPage() {
           stats.sections
         )} sections, and ${formatNumber(
           stats.items
-        )} outline items. Pick a track, work through the study prompts, and track confidence locally.`}
+        )} outline items, with guided lessons surfaced on each track page. Pick a track, work through the study prompts, and track confidence locally.`}
       />
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
