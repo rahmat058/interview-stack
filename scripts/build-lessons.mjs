@@ -8,7 +8,7 @@ const ROOT = process.cwd();
 const TOPICS_DIR = path.join(ROOT, "content", "topics");
 const OUTPUT_DIR = path.join(ROOT, "content", "generated", "lessons");
 const CACHE_PATH = path.join(ROOT, "content", "generated", ".cache.json");
-const PIPELINE_VERSION = 1;
+const PIPELINE_VERSION = 2;
 
 function lessonSlugFromFile(filePath) {
   return path

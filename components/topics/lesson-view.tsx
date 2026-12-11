@@ -7,7 +7,6 @@ import type {
 import { LessonFooterNav } from "./lesson-footer-nav";
 import { LessonHeader } from "./lesson-header";
 import { LessonInteractions } from "./lesson-interactions";
-import { LessonNotes } from "./lesson-notes";
 import { LessonPractice } from "./lesson-practice";
 import { LessonSidebar } from "./lesson-sidebar";
 import { LessonToc } from "./lesson-toc";
@@ -80,7 +79,6 @@ export function LessonView({
           <LessonInteractions articleId="lesson-article" diagrams={lesson.diagrams} />
 
           <div className="mt-10 space-y-6">
-            <LessonNotes slug={lesson.slug} />
             <LessonPractice questions={questions} />
             <LessonFooterNav prev={lesson.prev} next={lesson.next} />
           </div>

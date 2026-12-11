@@ -376,15 +376,15 @@ summary::-webkit-details-marker {
   display: flex;
   gap: 0.75rem;
   padding: 0.85rem 1rem;
-  border: 1px solid color-mix(in srgb, var(--callout-color) 32%, transparent);
+  border: 1px solid color-mix(in srgb, var(--callout-color) 38%, transparent);
   border-left: 3px solid var(--callout-color);
   border-radius: 0.75rem;
-  background: color-mix(in srgb, var(--callout-color) 8%, var(--surface));
+  background: color-mix(in srgb, var(--callout-color) 10%, var(--surface));
   color: var(--muted-strong);
 }
 
 .lesson-article .callout-note {
-  --callout-color: var(--muted-strong);
+  --callout-color: var(--track-violet);
 }
 
 .lesson-article .callout-info {
@@ -396,7 +396,7 @@ summary::-webkit-details-marker {
 }
 
 .lesson-article .callout-important {
-  --callout-color: var(--track-violet);
+  --callout-color: var(--track-orange);
 }
 
 .lesson-article .callout-warning {
@@ -475,10 +475,17 @@ summary::-webkit-details-marker {
   color: inherit;
 }
 
-.lesson-article table {
-  display: block;
-  width: 100%;
+.lesson-article .table-scroll {
   overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+.lesson-article table {
+  display: table;
+  width: 100%;
+  min-width: 30rem;
   border-collapse: collapse;
   font-size: 0.85rem;
   line-height: 1.6;
@@ -486,16 +493,40 @@ summary::-webkit-details-marker {
 
 .lesson-article th,
 .lesson-article td {
-  border: 1px solid var(--border);
-  padding: 0.5rem 0.625rem;
+  border-bottom: 1px solid var(--border);
+  padding: 0.6rem 0.75rem;
   text-align: left;
   vertical-align: top;
 }
 
+.lesson-article th + th,
+.lesson-article td + td {
+  border-left: 1px solid var(--border);
+}
+
+.lesson-article thead {
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface-2));
+}
+
 .lesson-article th {
-  background: var(--surface-2);
-  color: var(--foreground);
+  color: var(--accent);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
   font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.lesson-article tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--muted) 5%, transparent);
+}
+
+.lesson-article tbody tr:hover {
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.lesson-article tbody tr:last-child td {
+  border-bottom: 0;
 }
 
 .lesson-article .heading-anchor {

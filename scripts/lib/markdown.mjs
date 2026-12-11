@@ -265,6 +265,23 @@ function rehypeMermaid(state) {
   };
 }
 
+function rehypeTables() {
+  return () => (tree) => {
+    visit(tree, "element", (node, index, parent) => {
+      if (!parent || index === undefined) return;
+      if (node.tagName !== "table") return;
+      const className = parent.properties?.className;
+      if (Array.isArray(className) && className.includes("table-scroll")) return;
+      parent.children[index] = {
+        type: "element",
+        tagName: "div",
+        properties: { className: ["table-scroll"] },
+        children: [node],
+      };
+    });
+  };
+}
+
 function rehypeHeadings(state) {
   return () => (tree) => {
     const used = new Set();
@@ -358,6 +375,7 @@ async function renderTree(tree, options = {}) {
     .use(remarkRehype)
     .use(rehypeMermaid(state))
     .use(rehypeCallouts())
+    .use(rehypeTables())
     .use(rehypeHeadings(state))
     .use(rehypeCodeBlocks(state))
     .use(rehypeStringify, { allowDangerousHtml: true });
