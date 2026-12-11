@@ -4,10 +4,29 @@ import { Icon } from "@/components/ui/icon";
 import { getSectionHref } from "@/lib/content";
 import { ANSWER_FRAMEWORK } from "@/lib/content/study-framework";
 import type { ItemContext, Topic } from "@/lib/content/types";
+import { LessonInteractions } from "./lesson-interactions";
 
 function uniqueStrings(values: (string | undefined)[]): string[] {
   return [...new Set(values.filter((value): value is string => Boolean(value)))];
 }
+
+function mermaidLabel(value: string): string {
+  return value
+    .replace(/&/g, "and")
+    .replace(/["\[\]{}();#|<>]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 60);
+}
+
+const KIND_LABELS: Record<string, string> = {
+  concept: "concept",
+  question: "interview question",
+  challenge: "challenge",
+  design: "design problem",
+  scenario: "production scenario",
+  command: "command",
+};
 
 export function TopicStudyBrief({
   topic,
@@ -27,19 +46,43 @@ export function TopicStudyBrief({
   const children = uniqueStrings(
     occurrences.flatMap(({ item }) => item.children.map((child) => child.label))
   );
+  const kind = KIND_LABELS[topic.kinds[0] ?? "concept"] ?? "topic";
+  const summary = topic.summary?.trim();
+  const description =
+    summary && summary !== topic.title && summary.length >= 24 && !summary.endsWith("?")
+      ? summary
+      : `${topic.title} is a ${kind} in ${contexts.join(", ") || "the outline"}. A strong answer defines it, explains why it exists, gives a concrete example, and names the trade-offs.`;
+  const example = commands.length
+    ? `Run \`${commands[0]}\` in a safe environment. Show the before state, the exact command, the after state, and the risk of running it against production.`
+    : symptoms.length || fixes.length
+      ? `A production example for ${topic.title}: ${symptoms[0] ?? "the system shows the symptom"}. ${
+          fixes[0] ? `The fix is ${fixes[0]}.` : "Walk through the diagnosis and the fix."
+        }`
+      : `Use a small ${contexts[0] ?? "service"} scenario: describe the before state, the decision that changes because of ${topic.title}, and the after state you would measure.`;
 
-  const summary =
-    topic.summary ||
-    `Study guide for ${topic.title}, drawn from ${occurrences.length} source ${
-      occurrences.length === 1 ? "context" : "contexts"
-    }${contexts.length ? ` in ${contexts.join(", ")}` : ""}. Use the questions below to build a definition, a concrete example, and the trade-offs.`;
+  const connectionTitles = [...related.map((item) => item.title), ...children].slice(0, 4);
+  const diagramCode = [
+    "flowchart LR",
+    `  Track["${mermaidLabel(trackTitles[0] ?? "Curriculum")}"] --> Section["${mermaidLabel(
+      contexts[0] ?? "Topic"
+    )}"]`,
+    `  Section --> Topic["${mermaidLabel(topic.title)}"]`,
+    ...connectionTitles.map(
+      (title, index) => `  Topic --> R${index + 1}["${mermaidLabel(title)}"]`
+    ),
+  ].join("\n");
+  const diagramId = `topic-map-${topic.slug}`;
+  const articleId = `topic-guide-${topic.slug}`;
+  const diagramCaption = `Where ${topic.title} sits and what it connects to.`;
 
   return (
-    <section className="overflow-hidden rounded-xl border border-border bg-surface">
+    <section id={articleId} className="overflow-hidden rounded-xl border border-border bg-surface">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <div>
           <h2 className="text-sm font-semibold text-foreground">Study guide</h2>
-          <p className="mt-0.5 text-xs leading-5 text-muted">{summary}</p>
+          <p className="mt-0.5 text-xs leading-5 text-muted">
+            Generated from the outline context and {topic.prompts.length} study prompts.
+          </p>
         </div>
         <Badge tone="info">
           Generated · {topic.prompts.length} {topic.prompts.length === 1 ? "answer" : "answers"}
@@ -47,6 +90,48 @@ export function TopicStudyBrief({
       </div>
 
       <div className="space-y-5 px-4 py-5 text-sm leading-6 text-muted">
+        <div>
+          <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-strong">
+            Description
+          </h3>
+          <p className="mt-2">{description}</p>
+        </div>
+
+        <div>
+          <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-strong">
+            Example
+          </h3>
+          <p className="mt-2">{example}</p>
+        </div>
+
+        <div>
+          <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-strong">
+            Diagram
+          </h3>
+          <div className="lesson-article mt-2">
+            <figure
+              data-mermaid-id={diagramId}
+              className="mermaid-block"
+              aria-label={`Topic map for ${topic.title}`}
+            >
+              <div className="mermaid-render">
+                <pre className="mermaid-fallback">{diagramCode}</pre>
+              </div>
+              <figcaption>{diagramCaption}</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div>
+          <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-strong">
+            Trade-offs and bottlenecks
+          </h3>
+          <p className="mt-2">
+            State the benefits of {topic.title}, the cost or bottleneck it creates, the
+            mitigation, and the metric you would watch.
+          </p>
+        </div>
+
         {prompts.length ? (
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-strong">
@@ -173,10 +258,14 @@ export function TopicStudyBrief({
 
         <p className="flex items-start gap-2 rounded-lg border border-border bg-surface-2/40 px-3 py-2 text-xs leading-5">
           <Icon name="Info" className="mt-0.5 size-3.5 shrink-0 text-accent" />
-          The questions and solutions are below. Write your answer first, then compare it with
-          the exact solution or the study-brief answer outline.
+          Open a question in the study sheet below to reveal its answer.
         </p>
       </div>
+
+      <LessonInteractions
+        articleId={articleId}
+        diagrams={[{ id: diagramId, code: diagramCode, caption: diagramCaption }]}
+      />
     </section>
   );
 }

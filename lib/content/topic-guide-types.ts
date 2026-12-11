@@ -10,6 +10,9 @@ export interface TopicGuideDoc {
   html: string;
   diagrams: LessonDiagram[];
   solutions: Record<string, string>;
+  lesson?: string;
+  lessonAnchor?: string;
+  lessonLabel?: string;
   sourceFile: string;
 }
 

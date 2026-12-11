@@ -1,6 +1,9 @@
 ---
 topic: 3nf
 title: 3NF
+lesson: relational-modeling-and-schema-design
+lessonAnchor: normalization-and-when-to-denormalize
+lessonLabel: Normalization and when to denormalize
 summary: Third normal form removes transitive dependencies so non-key columns depend only on the key, not on other non-key columns.
 solutions:
   - question: "What is 3NF, in one or two sentences?"

@@ -121,6 +121,9 @@ async function main() {
       html: markdown.html,
       diagrams: markdown.diagrams,
       solutions,
+      lesson: parsed.data.lesson ? String(parsed.data.lesson) : undefined,
+      lessonAnchor: parsed.data.lessonAnchor ? String(parsed.data.lessonAnchor) : undefined,
+      lessonLabel: parsed.data.lessonLabel ? String(parsed.data.lessonLabel) : undefined,
       sourceFile: toPosixPath(path.relative(ROOT, filePath)),
     };
 

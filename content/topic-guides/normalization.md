@@ -1,6 +1,9 @@
 ---
 topic: normalization
 title: Normalization
+lesson: relational-modeling-and-schema-design
+lessonAnchor: normalization-and-when-to-denormalize
+lessonLabel: Normalization and when to denormalize
 summary: Why relational schemas split data into related tables, how 1NF through 3NF get there, and when denormalization is the right trade.
 solutions:
   - question: "What is Normalization, in one or two sentences?"

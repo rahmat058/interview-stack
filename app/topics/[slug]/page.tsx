@@ -143,11 +143,24 @@ function StudySheetView({
     ...getTopicSolutions(topic, occurrences),
     ...(guide?.solutions ?? {}),
   };
+  const lessonLink = guide?.lesson
+    ? {
+        href: `/topics/${guide.lesson}${
+          guide.lessonAnchor ? `#${guide.lessonAnchor}` : ""
+        }`,
+        label: guide.lessonLabel ? `Lesson: ${guide.lessonLabel}` : "Open the guided lesson",
+      }
+    : context
+      ? {
+          href: `/tracks/${context.track.slug}#${context.section.anchor}`,
+          label: `Open ${context.section.title} in ${context.track.title}`,
+        }
+      : undefined;
 
   return (
     <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_18rem]">
       <div className="min-w-0 space-y-6">
-        <TopicHeader topic={topic} context={context} />
+        <TopicHeader topic={topic} context={context} lessonLink={lessonLink} />
         {guide ? (
           <TopicGuide guide={guide} />
         ) : (

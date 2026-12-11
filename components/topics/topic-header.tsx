@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Breadcrumbs, type BreadcrumbItem } from "@/components/ui/breadcrumbs";
 import { ButtonLink } from "@/components/ui/button";
@@ -12,9 +13,11 @@ import { TopicControls } from "./topic-controls";
 export function TopicHeader({
   topic,
   context,
+  lessonLink,
 }: {
   topic: Topic;
   context?: ItemContext;
+  lessonLink?: { href: string; label: string };
 }) {
   const primaryKind = topic.kinds[0] ?? "concept";
   const track = context?.track;
@@ -67,6 +70,17 @@ export function TopicHeader({
         <h1 className="mt-3 max-w-3xl text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
           {topic.title}
         </h1>
+
+        {lessonLink ? (
+          <Link
+            href={lessonLink.href}
+            className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-medium text-accent transition-colors hover:border-accent/50 hover:bg-accent/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70"
+          >
+            <Icon name="BookOpen" className="size-3.5" />
+            {lessonLink.label}
+            <Icon name="ArrowRight" className="size-3" />
+          </Link>
+        ) : null}
 
         {primaryKind === "challenge" && topic.summary ? (
           <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-strong">{topic.summary}</p>

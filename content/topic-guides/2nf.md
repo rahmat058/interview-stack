@@ -1,6 +1,9 @@
 ---
 topic: 2nf
 title: 2NF
+lesson: relational-modeling-and-schema-design
+lessonAnchor: normalization-and-when-to-denormalize
+lessonLabel: Normalization and when to denormalize
 summary: Second normal form is 1NF plus no partial dependency, so every non-key column depends on the whole composite key.
 solutions:
   - question: "What is 2NF, in one or two sentences?"

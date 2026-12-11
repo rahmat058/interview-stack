@@ -1,6 +1,9 @@
 ---
 topic: 1nf
 title: 1NF
+lesson: relational-modeling-and-schema-design
+lessonAnchor: normalization-and-when-to-denormalize
+lessonLabel: Normalization and when to denormalize
 summary: First normal form means every column holds a single atomic value and every row is unique, with no repeating groups.
 solutions:
   - question: "What is 1NF, in one or two sentences?"
