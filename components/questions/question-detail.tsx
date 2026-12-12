@@ -4,7 +4,9 @@ import { Badge, type BadgeTone } from "@/components/ui/badge";
 import { Breadcrumbs, type BreadcrumbItem } from "@/components/ui/breadcrumbs";
 import { Icon } from "@/components/ui/icon";
 import { LessonInteractions } from "@/components/topics/lesson-interactions";
+import { getTrack } from "@/lib/content";
 import type { AuthoredQuestionDoc } from "@/lib/content/lesson-types";
+import { getQuestionTrackSlug } from "@/lib/content/question-catalog";
 import { cn } from "@/lib/utils/cn";
 import { QuestionQuiz } from "./question-quiz";
 
@@ -117,8 +119,18 @@ function ModelAnswer({ question }: { question: AuthoredQuestionDoc }) {
 }
 
 export function QuestionDetail({ question }: { question: AuthoredQuestionDoc }) {
+  const trackSlug = getQuestionTrackSlug(question);
+  const track = trackSlug ? getTrack(trackSlug) : undefined;
   const crumbs: BreadcrumbItem[] = [
     { label: "Questions", href: "/questions" },
+    ...(trackSlug
+      ? [
+          {
+            label: track?.title ?? question.trackTitle,
+            href: `/questions/track/${trackSlug}`,
+          },
+        ]
+      : []),
     { label: question.lessonTitle, href: `/topics/${question.lessonUrlSlug}` },
     { label: question.title },
   ];

@@ -102,7 +102,9 @@ See [`content/README.md`](content/README.md) for the lesson and question authori
 | `/topics/track/[track]` | Table of contents for one track: guided lessons, the canonical topic table, and the curriculum outline |
 | `/topics/library` | Full canonical topic directory with track/kind filters |
 | `/topics/[slug]` | Authored lesson (when available) or the canonical study sheet |
-| `/questions` | Guided practice and the outline bank, both rendered with the shared MCQ component |
+| `/questions` | Track cards; pick a track to open its question table of contents |
+| `/questions/track/[track]` | Table of contents for one track: guided MCQs and the outline bank, with per-question status |
+| `/questions/library` | Searchable and filterable guided + outline question bank |
 | `/questions/[slug]` | Question detail with revealable model answer, follow-ups, and common mistakes |
 | `/system-design` · `/system-design/[slug]` | LLD/HLD/scenario catalogue and structured canvas |
 | `/commands` | Git/Linux/Docker/Kubernetes cheatsheets |

@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/topics",
     "/topics/library",
     "/questions",
+    "/questions/library",
     "/system-design",
     "/commands",
     "/progress",
@@ -27,6 +28,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const topicTrackRoutes = getTracks().map((track) => ({
     url: `${base}/topics/track/${track.slug}`,
+    lastModified,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  const questionTrackRoutes = getTracks().map((track) => ({
+    url: `${base}/questions/track/${track.slug}`,
     lastModified,
     changeFrequency: "monthly" as const,
     priority: 0.7,
@@ -65,6 +73,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticRoutes,
     ...topicTrackRoutes,
+    ...questionTrackRoutes,
     ...topicRoutes,
     ...lessonRoutes,
     ...designRoutes,

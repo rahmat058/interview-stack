@@ -55,7 +55,7 @@ export function buildCatalogSearchEntries(curriculum) {
             type: "question",
             title: item.label,
             subtitle: `${track.title} · ${section.title}`,
-            href: `/questions#${item.anchor}`,
+            href: `/questions/library#${item.anchor}`,
             keywords: `${item.label} ${item.prompt ?? ""} ${track.title} ${section.title}`.toLowerCase(),
           });
         }

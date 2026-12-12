@@ -246,7 +246,7 @@ export function getItemHref(item: Item): string {
     return `/commands#${item.anchor}`;
   }
   if (item.kind === "question" || item.kind === "challenge") {
-    return `/questions#${item.anchor}`;
+    return `/questions/library#${item.anchor}`;
   }
   return getTopicHref(item.topicSlug);
 }

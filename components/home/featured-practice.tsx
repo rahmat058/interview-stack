@@ -98,13 +98,13 @@ export function FeaturedPractice({
           title="Question bank"
           description="Interview questions and senior challenges with self-answer space, attempt counts, and self-ratings."
           badge={`${stats.questions} Qs · ${stats.challenges} challenges`}
-          href="/questions"
+          href="/questions/library"
           linkLabel="Open the bank"
         >
           {questions.slice(0, 3).map((question) => (
             <Link
               key={question.item.id}
-              href={`/questions#${question.item.anchor}`}
+              href={`/questions/library#${question.item.anchor}`}
               className="group block rounded-md px-2 py-1.5 text-xs transition-colors hover:bg-surface-2"
             >
               <span className="line-clamp-1 text-muted-strong group-hover:text-foreground">

@@ -48,7 +48,7 @@ export default function ProgressPage() {
   const questionLookup = Object.fromEntries(
     getQuestions().map(({ item }) => [
       item.id,
-      { title: item.label, href: `/questions#${item.anchor}` },
+      { title: item.label, href: `/questions/library#${item.anchor}` },
     ])
   );
   for (const question of getAuthoredQuestions()) {

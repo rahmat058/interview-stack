@@ -32,7 +32,7 @@ export function TopicHeader({
       : undefined;
   const practiceHref =
     item && (item.kind === "question" || item.kind === "challenge")
-      ? `/questions#${item.anchor}`
+      ? `/questions/library#${item.anchor}`
       : undefined;
 
   const crumbs: BreadcrumbItem[] = [{ label: "Topics", href: "/topics" }];

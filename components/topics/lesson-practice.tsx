@@ -28,7 +28,7 @@ export function LessonPractice({
             </p>
           </div>
           <Link
-            href="/questions"
+            href="/questions/library"
             className="inline-flex items-center gap-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70"
           >
             Question bank
