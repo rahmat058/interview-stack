@@ -43,6 +43,15 @@ Function declarations are hoisted with their body; function expressions and arro
 
 A closure is a function plus the lexical environment it captured. Closures power private state, factories, and callbacks.
 
+```mermaid title="Closure environment"
+flowchart LR
+  Call["createCounter() call"] --> Env["Lexical environment: count"]
+  Env --> Inc["increment() closes over count"]
+  Env --> Cur["current() closes over count"]
+  Inc --> Mut["count is mutated"]
+  Mut --> Cur
+```
+
 ```js title="closures.js"
 function createCounter() {
   let count = 0;

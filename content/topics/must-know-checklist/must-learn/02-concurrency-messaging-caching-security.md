@@ -56,6 +56,15 @@ Streaming processes data in chunks so memory stays bounded. Messaging decouples 
 - **Ordering** — only guaranteed within a partition; design for out-of-order events.
 - **Dead-letter queue** — capture poison messages for inspection.
 
+```mermaid title="Producer, queue, consumer"
+flowchart LR
+  Producer --> Queue[[Queue]]
+  Queue --> Consumer1["Consumer 1"]
+  Queue --> Consumer2["Consumer 2"]
+  Consumer1 -->|failure| DLQ[[Dead-letter queue]]
+  Consumer2 -->|ack| Done["Processed"]
+```
+
 ## Caching
 
 Cache the expensive, tolerate staleness, and bound the size. Choose a strategy:

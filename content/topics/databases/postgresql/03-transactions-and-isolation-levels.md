@@ -49,6 +49,18 @@ PostgreSQL implements `READ UNCOMMITTED` as `READ COMMITTED`. Its `REPEATABLE RE
 
 The lost update is the one that bites application code most often.
 
+```mermaid title="Concurrent transaction conflict"
+sequenceDiagram
+  participant A as Tx A
+  participant B as Tx B
+  participant DB as PostgreSQL
+  A->>DB: BEGIN; SELECT balance = 100
+  B->>DB: BEGIN; SELECT balance = 100
+  A->>DB: UPDATE balance = 80; COMMIT
+  B->>DB: UPDATE balance = 70; COMMIT
+  DB-->>B: Lost update unless locked or serialized
+```
+
 ## MVCC and row locks
 
 PostgreSQL uses multi-version concurrency control. Writers create new row versions; readers see a consistent snapshot without blocking writers. Old versions are cleaned up by `VACUUM`.

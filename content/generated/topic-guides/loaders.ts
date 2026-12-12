@@ -5,7 +5,9 @@ export const TOPIC_GUIDE_LOADERS: Record<string, () => Promise<TopicGuideDoc>> =
   "1nf": () => import("./1nf.json").then((module) => module.default as unknown as TopicGuideDoc),
   "2nf": () => import("./2nf.json").then((module) => module.default as unknown as TopicGuideDoc),
   "3nf": () => import("./3nf.json").then((module) => module.default as unknown as TopicGuideDoc),
+  "caching": () => import("./caching.json").then((module) => module.default as unknown as TopicGuideDoc),
   "csr-vs-ssr": () => import("./csr-vs-ssr.json").then((module) => module.default as unknown as TopicGuideDoc),
   "idempotency": () => import("./idempotency.json").then((module) => module.default as unknown as TopicGuideDoc),
   "normalization": () => import("./normalization.json").then((module) => module.default as unknown as TopicGuideDoc),
+  "rate-limiting": () => import("./rate-limiting.json").then((module) => module.default as unknown as TopicGuideDoc),
 };

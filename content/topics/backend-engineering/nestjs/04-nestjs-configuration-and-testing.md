@@ -93,6 +93,15 @@ Rules that prevent most configuration bugs:
 
 The Nest testing module creates a real injector, so constructor injection and scopes are exercised.
 
+```mermaid title="Testing module wiring"
+flowchart LR
+  Test["Test.createTestingModule"] --> Module["Testing module"]
+  Module --> Provider["OrdersService"]
+  Module --> Repo["OrdersRepository (mock)"]
+  Repo --> Stub["jest.fn() stubs"]
+  Provider --> Assert["Assert calls and results"]
+```
+
 ```ts title="orders.service.spec.ts"
 import { Test } from "@nestjs/testing";
 import { OrdersService } from "./orders.service.js";

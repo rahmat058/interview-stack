@@ -53,6 +53,19 @@ A user document:
 
 The question in an interview is not "which is better." It is "which shape fits these access patterns and invariants."
 
+```mermaid title="Row versus document shape"
+flowchart LR
+  subgraph Relational
+    O[(orders)] --> OI[(order_items)]
+    O --> C[(customers)]
+    OI --> P[(products)]
+  end
+  subgraph Document
+    D["order document"] --> Lines["items[] embedded"]
+    D --> Cust["customer snapshot"]
+  end
+```
+
 ## Schema design and validation
 
 ```ts title="express/user.model.ts"

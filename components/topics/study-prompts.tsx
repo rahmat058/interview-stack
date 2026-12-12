@@ -70,14 +70,9 @@ export function StudyPrompts({
               </summary>
 
               <div className="px-4 pb-4 sm:pl-12">
-                <div className="border-t border-border/70 pt-3">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-strong">
-                    {isBn ? "উত্তর" : "Answer"}
-                  </p>
-                  <p className="mt-1.5 whitespace-pre-line text-sm leading-6 text-foreground">
-                    {prompt.answer ?? (isBn ? "এখনও কোনো উত্তর নেই।" : "No answer yet.")}
-                  </p>
-                </div>
+                <p className="whitespace-pre-line border-t border-border/70 pt-3 text-sm leading-6 text-foreground">
+                  {prompt.answer ?? (isBn ? "এখনও কোনো উত্তর নেই।" : "No answer yet.")}
+                </p>
               </div>
             </details>
           </li>

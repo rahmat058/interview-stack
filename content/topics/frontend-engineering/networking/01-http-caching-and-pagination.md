@@ -48,6 +48,15 @@ HTTP/1.1 304 Not Modified
 - An `ETag` lets the server answer `304` when nothing changed.
 - Use `no-store` for sensitive data; use `private` for per-user responses.
 
+```mermaid title="Cache revalidation flow"
+flowchart LR
+  Browser["Browser"] -->|cached and fresh| Use["Use cache"]
+  Browser -->|stale| Reval["Revalidate with ETag"]
+  Reval -->|304| Use
+  Reval -->|200| Replace["Replace cache entry"]
+  Replace --> Use
+```
+
 ## Pagination and infinite scroll
 
 - **Offset pagination** is simple but drifts when rows change.

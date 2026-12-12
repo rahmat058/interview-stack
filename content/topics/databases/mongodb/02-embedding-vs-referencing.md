@@ -34,6 +34,15 @@ The choice is driven by how the data is read and updated, not by a normalization
 
 An order with a handful of line items is a classic embed. A user's order history is a classic reference: orders grow without bound and are queried on their own.
 
+```mermaid title="Embedding versus referencing"
+flowchart LR
+  Order["Order document"] --> Items["items[] embedded"]
+  Order --> UserRef["customerId reference"]
+  UserRef --> User["User document"]
+  Items --> ProductRef["productId reference"]
+  ProductRef --> Product["Product document"]
+```
+
 ## Embedding example
 
 ```ts title="mongo/order.model.ts"
