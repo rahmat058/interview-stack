@@ -6,25 +6,25 @@ const STEPS = [
     icon: "Layers",
     title: "Pick a track",
     description:
-      "Start from one of seven source tracks. Every section is a real outline, not a generated lesson.",
+      "Seven cards, each with its lessons, topics, and local progress. Every track opens a table of contents.",
     href: "/topics",
     link: "Browse tracks",
   },
   {
-    icon: "Lightbulb",
-    title: "Work the prompts",
+    icon: "List",
+    title: "Open the table of contents",
     description:
-      "Each topic becomes a study sheet: define it, explain internals, compare trade-offs, and describe production use.",
-    href: "/topics/library",
-    link: "Open topic library",
+      "One table lists the guided lessons and canonical topics for that track, with level, time, and status.",
+    href: "/topics/track/software-engineering-core",
+    link: "See a track TOC",
   },
   {
-    icon: "Network",
-    title: "Design out loud",
+    icon: "Lightbulb",
+    title: "Read and practise",
     description:
-      "Use the LLD, HLD, and scenario canvases to structure requirements, bottlenecks, failure modes, and trade-offs.",
-    href: "/system-design",
-    link: "Open the lab",
+      "Guided lessons add code and diagrams; every canonical topic keeps a study sheet and a matching MCQ.",
+    href: "/topics/library",
+    link: "Open topic library",
   },
   {
     icon: "BarChart3",

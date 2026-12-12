@@ -4,7 +4,13 @@ import { Stat } from "@/components/ui/stat";
 import type { CurriculumStats } from "@/lib/content/types";
 import { formatNumber } from "@/lib/utils/format";
 
-export function HomeHero({ stats }: { stats: CurriculumStats }) {
+export function HomeHero({
+  stats,
+  lessonCount,
+}: {
+  stats: CurriculumStats;
+  lessonCount: number;
+}) {
   return (
     <section className="relative overflow-hidden rounded-2xl border border-border bg-surface">
       <div className="hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
@@ -22,14 +28,15 @@ export function HomeHero({ stats }: { stats: CurriculumStats }) {
         <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
           A structured workspace built from your own engineering outlines:{" "}
           {formatNumber(stats.tracks)} tracks, {formatNumber(stats.topics)} canonical topics,{" "}
-          {formatNumber(stats.questions + stats.challenges)} questions,{" "}
-          {formatNumber(stats.designs + stats.scenarios)} design problems, and{" "}
-          {formatNumber(stats.commands)} commands. Study prompts and local progress are ready now.
+          {formatNumber(lessonCount)} guided lessons,{" "}
+          {formatNumber(stats.questions + stats.challenges)} questions, and{" "}
+          {formatNumber(stats.designs + stats.scenarios)} design problems. Each track opens a
+          table of contents, and progress stays in this browser.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-2">
           <ButtonLink href="/topics" size="lg">
-            Open the library
+            Pick a track
             <Icon name="ArrowRight" className="size-4" />
           </ButtonLink>
           <ButtonLink href="/topics/track/software-engineering-core" variant="secondary" size="lg">
@@ -57,8 +64,9 @@ export function HomeHero({ stats }: { stats: CurriculumStats }) {
             className="border-border/70 bg-background/40"
           />
           <Stat
-            label="Outline items"
-            value={formatNumber(stats.items)}
+            label="Guided lessons"
+            value={formatNumber(lessonCount)}
+            hint="Code and diagrams"
             className="border-border/70 bg-background/40"
           />
           <Stat
