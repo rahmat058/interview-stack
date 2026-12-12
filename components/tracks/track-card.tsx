@@ -11,10 +11,14 @@ export function TrackCard({
   track,
   topicSlugs,
   lessonCount = 0,
+  topicCount,
+  href,
 }: {
   track: Track;
   topicSlugs: string[];
   lessonCount?: number;
+  topicCount?: number;
+  href?: string;
 }) {
   const accent = accentStyle(track.accent);
   const questionCount = track.stats.questions + track.stats.challenges;
@@ -22,7 +26,7 @@ export function TrackCard({
 
   return (
     <Link
-      href={`/tracks/${track.slug}`}
+      href={href ?? `/tracks/${track.slug}`}
       className={cn(
         "group relative flex flex-col gap-4 overflow-hidden rounded-xl border border-border bg-surface p-5 transition-colors hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70",
         accent.root
@@ -57,6 +61,9 @@ export function TrackCard({
 
       <div className="relative flex flex-wrap gap-1.5">
         <Badge tone="neutral">{formatNumber(track.stats.items)} items</Badge>
+        {typeof topicCount === "number" ? (
+          <Badge tone="accent">{formatNumber(topicCount)} topics</Badge>
+        ) : null}
         {lessonCount ? (
           <Badge tone="success">{formatNumber(lessonCount)} guided lessons</Badge>
         ) : null}
