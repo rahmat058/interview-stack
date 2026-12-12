@@ -118,8 +118,8 @@ export function TrackToc({
                 className={cn(
                   "inline-flex h-9 items-center justify-center gap-2 rounded-md px-3 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70",
                   active
-                    ? "bg-surface text-foreground shadow-sm"
-                    : "text-muted hover:text-foreground"
+                    ? "bg-accent/10 text-foreground"
+                    : "text-muted hover:bg-surface-2 hover:text-foreground"
                 )}
               >
                 <Icon name={item.icon} className="size-3.5" />
