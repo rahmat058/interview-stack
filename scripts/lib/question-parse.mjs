@@ -246,6 +246,7 @@ export async function parseQuestionFile(markdown) {
       hasShortAnswer: true,
       hasDetailedAnswer: true,
       answerText: rendered.short.plainText,
+      detailedText: rendered.detailed.plainText,
       promptHtml: rendered.prompt?.html ?? "",
       shortAnswerHtml: rendered.short.html,
       detailedAnswerHtml: rendered.detailed.html,

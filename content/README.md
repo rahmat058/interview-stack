@@ -223,6 +223,40 @@ Rules enforced by `scripts/build-questions.mjs` and `scripts/lib/question-parse.
 
 `content/outline-mcqs.mjs` is legacy: the build prefers a migrated catalog question and falls back to the legacy map only for topics that have not been migrated yet. Delete the legacy map once every topic has a markdown question.
 
+## Topic study guides
+
+`content/topic-guides/<topic-slug>.md` replaces the generated study brief on `/topics/<slug>` with an authored guide. Frontmatter:
+
+```yaml
+---
+topic: idempotency
+title: Idempotency
+summary: One line shown in the header.
+codeTabs:
+  title: The same guard in both frameworks
+  tabs:
+    - label: Express
+      language: ts
+      code: |
+        export function idempotency(store: IdempotencyStore) {
+          // ...
+        }
+    - label: NestJS
+      language: ts
+      code: |
+        @Injectable()
+        export class IdempotencyInterceptor implements NestInterceptor {}
+solutions:
+  - question: "What is Idempotency, in one or two sentences?"
+    answer: "..."
+---
+```
+
+- Every `##` heading becomes a TOC entry.
+- `codeTabs` renders a tabbed, Shiki-highlighted panel with copy buttons. Use it for framework comparisons: Express/NestJS on the backend, React/Next.js on the frontend. At least two tabs are required.
+- `solutions`, when present, must cover every study prompt exactly; the build fails otherwise.
+- Without a guide, the page falls back to the generated brief, which now prefers authored answers or the catalog MCQ answer for the description, mechanism, and example.
+
 ## Coverage gate
 
 ```bash

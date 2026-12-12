@@ -25,8 +25,14 @@ import {
   getLessonTrack,
   loadLessonDoc,
 } from "@/lib/content/lessons";
-import { getAuthoredQuestionsForLesson } from "@/lib/content/questions";
-import { getAuthoredAnswers } from "@/lib/content/authored-answers";
+import {
+  getAuthoredQuestionsForLesson,
+  getQuestionForTopic,
+} from "@/lib/content/questions";
+import {
+  getAuthoredAnswerSet,
+  getAuthoredAnswers,
+} from "@/lib/content/authored-answers";
 import { getTopicSolutions } from "@/lib/content/study-framework";
 import { loadTopicGuide } from "@/lib/content/topic-guides";
 import type { TopicGuideDoc } from "@/lib/content/topic-guide-types";
@@ -141,6 +147,20 @@ function StudySheetView({
   const neighbors = getTopicNeighbors(topic);
   const context = occurrences[0];
   const authoredAnswers = getAuthoredAnswers(topic.slug, topic.prompts);
+  const answerSet = getAuthoredAnswerSet(topic.slug);
+  const catalogQuestion = getQuestionForTopic(topic.slug);
+  const briefAuthored = answerSet
+    ? {
+        description: answerSet.short,
+        mechanism: answerSet.deep,
+        example: answerSet.production,
+      }
+    : catalogQuestion
+      ? {
+          description: catalogQuestion.answerText,
+          mechanism: catalogQuestion.detailedText,
+        }
+      : undefined;
   const solutionsEn = {
     ...getTopicSolutions(topic, occurrences, "en"),
     ...(guide?.solutions ?? {}),
@@ -208,6 +228,7 @@ function StudySheetView({
             topic={briefTopic}
             occurrences={briefOccurrences}
             related={briefRelated}
+            authored={briefAuthored}
           />
         )}
         <StudyPrompts topic={promptTopic} solutions={solutionsEn} solutionsBn={solutionsBn} />

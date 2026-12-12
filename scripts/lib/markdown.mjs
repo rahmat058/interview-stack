@@ -401,3 +401,22 @@ export async function renderMarkdown(markdown, options = {}) {
 export async function renderNodes(nodes, options = {}) {
   return renderTree({ type: "root", children: nodes ?? [] }, options);
 }
+
+export async function highlightCode(code, language = "text") {
+  const highlighter = await getHighlighter();
+  const resolvedLanguage = LANG_ALIASES[language] ?? language;
+  const loaded = highlighter.getLoadedLanguages();
+  let highlighted;
+  try {
+    highlighted = loaded.includes(resolvedLanguage)
+      ? highlighter.codeToHtml(String(code), {
+          lang: resolvedLanguage,
+          themes: THEMES,
+          defaultColor: false,
+        })
+      : `<pre class="shiki plain"><code>${escapeHtml(code)}</code></pre>`;
+  } catch {
+    highlighted = `<pre class="shiki plain"><code>${escapeHtml(code)}</code></pre>`;
+  }
+  return `<div class="code-block" data-language="${escapeAttribute(language)}">${highlighted}<button type="button" class="code-copy" aria-label="Copy code">Copy</button></div>`;
+}

@@ -70,12 +70,11 @@ export function StudyPrompts({
               </summary>
 
               <div className="px-4 pb-4 sm:pl-12">
-                <div className="rounded-lg border border-border bg-surface-2/40 px-3 py-3">
-                  <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-strong">
-                    <Icon name="Lightbulb" className="size-3.5 text-accent" />
+                <div className="border-t border-border/70 pt-3">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-strong">
                     {isBn ? "উত্তর" : "Answer"}
                   </p>
-                  <p className="mt-2 text-sm leading-6 text-foreground">
+                  <p className="mt-1.5 whitespace-pre-line text-sm leading-6 text-foreground">
                     {prompt.answer ?? (isBn ? "এখনও কোনো উত্তর নেই।" : "No answer yet.")}
                   </p>
                 </div>

@@ -1,6 +1,7 @@
 import { ContentText } from "@/components/i18n/content-text";
 import { Icon } from "@/components/ui/icon";
 import type { TopicGuideDoc } from "@/lib/content/topic-guide-types";
+import { CodeTabs } from "./code-tabs";
 import { LessonInteractions } from "./lesson-interactions";
 
 export function TopicGuide({ guide }: { guide: TopicGuideDoc }) {
@@ -34,12 +35,10 @@ export function TopicGuide({ guide }: { guide: TopicGuideDoc }) {
         </div>
       </div>
 
-      <div
-        id={articleId}
-        data-content-translate
-        className="lesson-article px-4 py-5 sm:px-6"
-        dangerouslySetInnerHTML={{ __html: guide.html }}
-      />
+      <div id={articleId} className="lesson-article px-4 py-5 sm:px-6">
+        <div data-content-translate dangerouslySetInnerHTML={{ __html: guide.html }} />
+        {guide.codeTabs?.tabs?.length ? <CodeTabs codeTabs={guide.codeTabs} /> : null}
+      </div>
       <LessonInteractions articleId={articleId} diagrams={guide.diagrams} />
     </section>
   );

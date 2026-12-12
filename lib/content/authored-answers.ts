@@ -649,6 +649,12 @@ const ANSWERS: Record<string, PromptAnswers> = {
   },
 };
 
+export function getAuthoredAnswerSet(
+  topicSlug: string
+): PromptAnswers | undefined {
+  return ANSWERS[topicSlug];
+}
+
 export function getAuthoredAnswers(
   topicSlug: string,
   prompts: StudyPrompt[]

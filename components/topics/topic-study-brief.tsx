@@ -74,10 +74,16 @@ export function TopicStudyBrief({
   topic,
   occurrences,
   related,
+  authored,
 }: {
   topic: StudyBriefTopic;
   occurrences: StudyBriefOccurrence[];
   related: StudyBriefRelated[];
+  authored?: {
+    description?: string;
+    mechanism?: string;
+    example?: string;
+  };
 }) {
   const { i18n } = useTranslation();
   const hydrated = useHydrated();
@@ -98,13 +104,17 @@ export function TopicStudyBrief({
     summary!.length >= 24 &&
     !summary!.endsWith("?");
 
-  const description = hasSummary
-    ? summary!
-    : isBn
-      ? `${topic.title} হলো ${contexts.join(", ") || "outline"}-এর একটি ${kind}। একটি strong answer-এ definition, কেন এটি আছে, একটি concrete example এবং trade-offs থাকা উচিত।`
-      : `${topic.title} is a ${kind} in ${contexts.join(", ") || "the outline"}. A strong answer defines it, explains why it exists, gives a concrete example, and names the trade-offs.`;
+  const description =
+    authored?.description ||
+    (hasSummary
+      ? summary!
+      : isBn
+        ? `${topic.title} হলো ${contexts.join(", ") || "outline"}-এর একটি ${kind}। একটি strong answer-এ definition, কেন এটি আছে, একটি concrete example এবং trade-offs থাকা উচিত।`
+        : `${topic.title} is a ${kind} in ${contexts.join(", ") || "the outline"}. A strong answer defines it, explains why it exists, gives a concrete example, and names the trade-offs.`);
 
-  const example = commands.length
+  const mechanism = authored?.mechanism;
+
+  const example = authored?.example || (commands.length
     ? isBn
       ? `\`${commands[0]}\` safe environment-এ run করুন। before state, exact command, after state এবং production-এ risk—দেখান।`
       : `Run \`${commands[0]}\` in a safe environment. Show the before state, the exact command, the after state, and the risk of running it against production.`
@@ -118,7 +128,7 @@ export function TopicStudyBrief({
           }`
       : isBn
         ? `একটি ছোট ${contexts[0] ?? "service"} scenario নিন: before state, ${topic.title}-এর কারণে কোন decision বদলায়, এবং after state-এ কী measure করবেন—দেখান।`
-        : `Use a small ${contexts[0] ?? "service"} scenario: describe the before state, the decision that changes because of ${topic.title}, and the after state you would measure.`;
+        : `Use a small ${contexts[0] ?? "service"} scenario: describe the before state, the decision that changes because of ${topic.title}, and the after state you would measure.`);
 
   const connectionTitles = [...related.map((item) => item.title), ...children].slice(0, 4);
   const diagramCode = [
@@ -170,11 +180,20 @@ export function TopicStudyBrief({
           <p className="mt-2">{description}</p>
         </div>
 
+        {mechanism ? (
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-strong">
+              {isBn ? "কীভাবে কাজ করে" : "How it works"}
+            </h3>
+            <p className="mt-2 whitespace-pre-line">{mechanism}</p>
+          </div>
+        ) : null}
+
         <div>
           <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-strong">
             {isBn ? "উদাহরণ" : "Example"}
           </h3>
-          <p className="mt-2">{example}</p>
+          <p className="mt-2 whitespace-pre-line">{example}</p>
         </div>
 
         <div>

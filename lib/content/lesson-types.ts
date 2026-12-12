@@ -100,6 +100,7 @@ export interface AuthoredQuestionManifestEntry {
   difficulty: LessonDifficulty;
   tags: string[];
   answerText?: string;
+  detailedText?: string;
   optionCount: number;
   lessonKey: string;
   lessonSlug: string;

@@ -559,6 +559,20 @@ summary::-webkit-details-marker {
   margin-top: 1rem;
 }
 
+.code-tabs .code-block {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.code-tabs .code-block + .code-block {
+  margin-top: 0;
+}
+
+.code-tabs [role="tabpanel"][hidden] {
+  display: none;
+}
+
 .lesson-article .shiki {
   margin: 0;
   padding: 0.95rem 1rem;

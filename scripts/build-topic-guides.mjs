@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { readJson, toPosixPath, walkFiles, writeIfChanged } from "./lib/fs.mjs";
-import { renderMarkdown } from "./lib/markdown.mjs";
+import { highlightCode, renderMarkdown } from "./lib/markdown.mjs";
 
 const ROOT = process.cwd();
 const GUIDES_DIR = path.join(ROOT, "content", "topic-guides");
@@ -111,6 +111,40 @@ async function main() {
       }
     }
 
+    let codeTabs;
+    if (parsed.data.codeTabs !== undefined) {
+      const source = parsed.data.codeTabs;
+      if (!source || typeof source !== "object" || !Array.isArray(source.tabs)) {
+        throw new Error(`Guide "${slug}" codeTabs must be an object with a tabs array`);
+      }
+      if (source.tabs.length < 2) {
+        throw new Error(`Guide "${slug}" codeTabs needs at least two tabs`);
+      }
+      const tabs = [];
+      const seenLabels = new Set();
+      for (const tab of source.tabs) {
+        const label = String(tab?.label ?? "").trim();
+        const code = String(tab?.code ?? "");
+        const language = String(tab?.language ?? "ts").trim() || "ts";
+        if (!label || !code.trim()) {
+          throw new Error(`Guide "${slug}" has a code tab without a label or code`);
+        }
+        if (seenLabels.has(label)) {
+          throw new Error(`Guide "${slug}" has duplicate code tab label "${label}"`);
+        }
+        seenLabels.add(label);
+        tabs.push({
+          label,
+          language,
+          html: await highlightCode(code.replace(/\s+$/, ""), language),
+        });
+      }
+      codeTabs = {
+        title: source.title ? String(source.title) : undefined,
+        tabs,
+      };
+    }
+
     const doc = {
       schemaVersion: PIPELINE_VERSION,
       slug,
@@ -120,6 +154,7 @@ async function main() {
       headings: markdown.headings,
       html: markdown.html,
       diagrams: markdown.diagrams,
+      codeTabs,
       solutions,
       lesson: parsed.data.lesson ? String(parsed.data.lesson) : undefined,
       lessonAnchor: parsed.data.lessonAnchor ? String(parsed.data.lessonAnchor) : undefined,
@@ -145,6 +180,7 @@ async function main() {
       sourceFile: guide.sourceFile,
       headingCount: guide.headings.length,
       hasDiagrams: guide.diagrams.length > 0,
+      hasCodeTabs: Boolean(guide.codeTabs),
       solutionCount: Object.keys(guide.solutions).length,
     })),
   };

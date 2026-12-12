@@ -1,5 +1,16 @@
 import type { LessonDiagram, LessonHeading } from "./lesson-types";
 
+export interface TopicGuideCodeTab {
+  label: string;
+  language: string;
+  html: string;
+}
+
+export interface TopicGuideCodeTabs {
+  title?: string;
+  tabs: TopicGuideCodeTab[];
+}
+
 export interface TopicGuideDoc {
   schemaVersion: 1;
   slug: string;
@@ -9,6 +20,7 @@ export interface TopicGuideDoc {
   headings: LessonHeading[];
   html: string;
   diagrams: LessonDiagram[];
+  codeTabs?: TopicGuideCodeTabs;
   solutions: Record<string, string>;
   lesson?: string;
   lessonAnchor?: string;
