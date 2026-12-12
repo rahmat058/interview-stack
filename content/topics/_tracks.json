@@ -64,7 +64,7 @@
   {
     "id": "databases",
     "title": "Databases",
-    "description": "PostgreSQL and MongoDB modeling, indexing, transactions, and production access patterns with Node.js.",
+    "description": "PostgreSQL, MongoDB, and Redis modeling, indexing, caching, transactions, and production access patterns with Node.js.",
     "icon": "Database",
     "accent": "orange",
     "order": 3,
@@ -80,6 +80,12 @@
         "title": "MongoDB",
         "description": "Documents, embedding vs referencing, aggregation, and indexes.",
         "order": 2
+      },
+      {
+        "id": "redis",
+        "title": "Redis",
+        "description": "Caching, data structures, persistence, replication, clustering, and production operations.",
+        "order": 3
       }
     ]
   },

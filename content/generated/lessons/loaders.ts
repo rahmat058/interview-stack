@@ -62,6 +62,7 @@ export const LESSON_LOADERS: Record<string, () => Promise<LessonDoc>> = {
   "databases/mongodb/documents-collections-and-schema-design": () => import("./databases/mongodb/documents-collections-and-schema-design.json").then((module) => module.default as unknown as LessonDoc),
   "databases/mongodb/embedding-vs-referencing": () => import("./databases/mongodb/embedding-vs-referencing.json").then((module) => module.default as unknown as LessonDoc),
   "databases/mongodb/aggregation-pipeline-and-indexes": () => import("./databases/mongodb/aggregation-pipeline-and-indexes.json").then((module) => module.default as unknown as LessonDoc),
+  "databases/redis/redis": () => import("./databases/redis/redis.json").then((module) => module.default as unknown as LessonDoc),
   "frontend-engineering/rendering/rendering-strategies": () => import("./frontend-engineering/rendering/rendering-strategies.json").then((module) => module.default as unknown as LessonDoc),
   "frontend-engineering/performance/core-web-vitals": () => import("./frontend-engineering/performance/core-web-vitals.json").then((module) => module.default as unknown as LessonDoc),
   "frontend-engineering/state-management/client-and-server-state": () => import("./frontend-engineering/state-management/client-and-server-state.json").then((module) => module.default as unknown as LessonDoc),
