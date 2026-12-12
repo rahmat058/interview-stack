@@ -80,6 +80,7 @@ export const LESSON_LOADERS: Record<string, () => Promise<LessonDoc>> = {
   "software-engineering-core/networks/networking-fundamentals": () => import("./software-engineering-core/networks/networking-fundamentals.json").then((module) => module.default as unknown as LessonDoc),
   "software-engineering-core/linux/linux-for-engineers": () => import("./software-engineering-core/linux/linux-for-engineers.json").then((module) => module.default as unknown as LessonDoc),
   "full-stack-toolkit/backend-concepts/fullstack-backend-concepts": () => import("./full-stack-toolkit/backend-concepts/fullstack-backend-concepts.json").then((module) => module.default as unknown as LessonDoc),
+  "full-stack-toolkit/backend-concepts/nginx-in-production": () => import("./full-stack-toolkit/backend-concepts/nginx-in-production.json").then((module) => module.default as unknown as LessonDoc),
   "full-stack-toolkit/react-concepts/react-essentials": () => import("./full-stack-toolkit/react-concepts/react-essentials.json").then((module) => module.default as unknown as LessonDoc),
   "full-stack-toolkit/git/git-workflow": () => import("./full-stack-toolkit/git/git-workflow.json").then((module) => module.default as unknown as LessonDoc),
   "full-stack-toolkit/linux-commands/linux-command-line": () => import("./full-stack-toolkit/linux-commands/linux-command-line.json").then((module) => module.default as unknown as LessonDoc),

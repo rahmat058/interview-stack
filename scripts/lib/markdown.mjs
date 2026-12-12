@@ -183,10 +183,18 @@ function escapeAttribute(value) {
   return escapeHtml(value).replace(/"/g, "&quot;");
 }
 
-function parseFenceTitle(meta) {
+function parseFenceAttribute(meta, name) {
   if (!meta) return undefined;
-  const match = String(meta).match(/title\s*=\s*(?:"([^"]+)"|'([^']+)'|(\S+))/i);
+  const pattern = new RegExp(
+    `${name}\\s*=\\s*(?:"([^"]+)"|'([^']+)'|(\\S+))`,
+    "i"
+  );
+  const match = String(meta).match(pattern);
   return match ? (match[1] ?? match[2] ?? match[3]) : undefined;
+}
+
+function parseFenceTitle(meta) {
+  return parseFenceAttribute(meta, "title");
 }
 
 function remarkMermaid(state) {
@@ -205,6 +213,157 @@ function remarkMermaid(state) {
         },
       };
     });
+  };
+}
+
+function remarkCodeTabs() {
+  return () => (tree) => {
+    visit(tree, "code", (node) => {
+      const group = parseFenceAttribute(node.meta, "group");
+      if (!group) return;
+
+      const label =
+        parseFenceAttribute(node.meta, "tab") ?? node.lang ?? "Code";
+      const groupTitle = parseFenceAttribute(node.meta, "groupTitle");
+
+      node.data = {
+        ...(node.data ?? {}),
+        hProperties: {
+          ...(node.data?.hProperties ?? {}),
+          "data-code-tab-group": group,
+          "data-code-tab-label": label,
+          ...(groupTitle ? { "data-code-tab-group-title": groupTitle } : {}),
+        },
+      };
+    });
+  };
+}
+
+function codeTabMeta(node) {
+  if (node?.type !== "element" || node.tagName !== "pre") return null;
+  const code = node.children.find(
+    (child) => child.type === "element" && child.tagName === "code"
+  );
+  if (!code) return null;
+
+  const properties = code.properties ?? {};
+  const group =
+    properties["data-code-tab-group"] ?? properties.dataCodeTabGroup;
+  if (!group) return null;
+
+  const label =
+    properties["data-code-tab-label"] ?? properties.dataCodeTabLabel ?? "Code";
+  const title =
+    properties["data-code-tab-group-title"] ??
+    properties.dataCodeTabGroupTitle;
+
+  return {
+    group: String(group),
+    label: String(label),
+    title: title ? String(title) : undefined,
+  };
+}
+
+function makeCodeTabs(preNodes, meta, state) {
+  state.codeTabCounter += 1;
+  const base = `code-tabs-${state.codeTabCounter}`;
+  const title = meta.title ?? "Code examples";
+
+  const tabs = preNodes.map((pre, index) => ({
+    pre,
+    label: codeTabMeta(pre)?.label ?? "Code",
+    id: `${base}-tab-${index}`,
+    panelId: `${base}-panel-${index}`,
+  }));
+
+  return {
+    type: "element",
+    tagName: "div",
+    properties: { className: ["code-tabs"], "data-code-tabs": "" },
+    children: [
+      {
+        type: "element",
+        tagName: "div",
+        properties: {
+          className: ["code-tabs-list"],
+          role: "tablist",
+          ariaLabel: title,
+        },
+        children: tabs.map((tab, index) => ({
+          type: "element",
+          tagName: "button",
+          properties: {
+            type: "button",
+            role: "tab",
+            id: tab.id,
+            className: ["code-tabs-tab"],
+            ariaControls: tab.panelId,
+            ariaSelected: index === 0 ? "true" : "false",
+            tabIndex: index === 0 ? 0 : -1,
+          },
+          children: [{ type: "text", value: tab.label }],
+        })),
+      },
+      ...tabs.map((tab, index) => ({
+        type: "element",
+        tagName: "div",
+        properties: {
+          role: "tabpanel",
+          id: tab.panelId,
+          className: ["code-tabs-panel"],
+          ariaLabelledBy: tab.id,
+          ...(index === 0 ? {} : { hidden: true }),
+        },
+        children: [tab.pre],
+      })),
+    ],
+  };
+}
+
+function rehypeCodeTabs(state) {
+  return () => (tree) => {
+    const walk = (parent) => {
+      if (!Array.isArray(parent.children)) return;
+      const next = [];
+
+      for (let index = 0; index < parent.children.length; index += 1) {
+        const child = parent.children[index];
+        const meta = codeTabMeta(child);
+
+        if (meta) {
+          const group = [child];
+          let cursor = index + 1;
+
+          while (cursor < parent.children.length) {
+            const candidate = parent.children[cursor];
+
+            if (candidate.type === "text" && !candidate.value.trim()) {
+              cursor += 1;
+              continue;
+            }
+
+            const nextMeta = codeTabMeta(candidate);
+            if (!nextMeta || nextMeta.group !== meta.group) break;
+
+            group.push(candidate);
+            cursor += 1;
+          }
+
+          if (group.length > 1) {
+            next.push(makeCodeTabs(group, meta, state));
+            index = cursor - 1;
+            continue;
+          }
+        }
+
+        if (child.children) walk(child);
+        next.push(child);
+      }
+
+      parent.children = next;
+    };
+
+    walk(tree);
   };
 }
 
@@ -364,6 +523,7 @@ async function renderTree(tree, options = {}) {
     headings: [],
     diagrams: [],
     counter: 0,
+    codeTabCounter: 0,
     diagramPrefix: options.diagramPrefix ?? "",
     highlighter: await getHighlighter(),
   };
@@ -372,8 +532,10 @@ async function renderTree(tree, options = {}) {
     .use(remarkParse)
     .use(remarkGfm)
     .use(remarkMermaid(state))
+    .use(remarkCodeTabs())
     .use(remarkRehype)
     .use(rehypeMermaid(state))
+    .use(rehypeCodeTabs(state))
     .use(rehypeCallouts())
     .use(rehypeTables())
     .use(rehypeHeadings(state))

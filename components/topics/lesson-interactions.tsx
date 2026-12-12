@@ -102,6 +102,81 @@ export function LessonInteractions({
   }, [articleId]);
 
   useEffect(() => {
+    const article = document.getElementById(articleId);
+    if (!article) return;
+
+    const activate = (tab: HTMLElement) => {
+      const tablist = tab.closest<HTMLElement>('[role="tablist"]');
+      const container = tablist?.parentElement;
+      if (!tablist || !container) return;
+
+      const tabs = [...tablist.querySelectorAll<HTMLElement>('[role="tab"]')];
+      const panels = [
+        ...container.querySelectorAll<HTMLElement>('[role="tabpanel"]'),
+      ];
+      const activeIndex = tabs.indexOf(tab);
+      if (activeIndex === -1) return;
+
+      tabs.forEach((item, index) => {
+        item.setAttribute(
+          "aria-selected",
+          index === activeIndex ? "true" : "false"
+        );
+        item.tabIndex = index === activeIndex ? 0 : -1;
+      });
+
+      panels.forEach((panel, index) => {
+        if (index === activeIndex) panel.removeAttribute("hidden");
+        else panel.setAttribute("hidden", "");
+      });
+    };
+
+    const onClick = (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null;
+      const tab = target?.closest<HTMLElement>('[role="tab"]');
+      if (!tab || !article.contains(tab)) return;
+      activate(tab);
+    };
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
+        return;
+      }
+
+      const target = event.target as HTMLElement | null;
+      const tab = target?.closest<HTMLElement>('[role="tab"]');
+      if (!tab || !article.contains(tab)) return;
+
+      const tablist = tab.closest<HTMLElement>('[role="tablist"]');
+      if (!tablist) return;
+
+      const tabs = [...tablist.querySelectorAll<HTMLElement>('[role="tab"]')];
+      const current = tabs.indexOf(tab);
+      if (current === -1) return;
+
+      event.preventDefault();
+      const next =
+        event.key === "ArrowRight"
+          ? (current + 1) % tabs.length
+          : event.key === "ArrowLeft"
+            ? (current - 1 + tabs.length) % tabs.length
+            : event.key === "Home"
+              ? 0
+              : tabs.length - 1;
+
+      tabs[next]?.focus();
+      if (tabs[next]) activate(tabs[next]);
+    };
+
+    article.addEventListener("click", onClick);
+    article.addEventListener("keydown", onKeyDown);
+    return () => {
+      article.removeEventListener("click", onClick);
+      article.removeEventListener("keydown", onKeyDown);
+    };
+  }, [articleId]);
+
+  useEffect(() => {
     if (!diagrams.length) return;
     const article = document.getElementById(articleId);
     if (!article) return;
