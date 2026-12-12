@@ -26,7 +26,7 @@ export function TrackCard({
 
   return (
     <Link
-      href={href ?? `/tracks/${track.slug}`}
+      href={href ?? `/topics/track/${track.slug}`}
       className={cn(
         "group relative flex flex-col gap-4 overflow-hidden rounded-xl border border-border bg-surface p-5 transition-colors hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70",
         accent.root

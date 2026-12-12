@@ -252,5 +252,5 @@ export function getItemHref(item: Item): string {
 }
 
 export function getSectionHref(trackSlug: string, anchor: string): string {
-  return `/tracks/${trackSlug}#${anchor}`;
+  return `/topics/track/${trackSlug}#${anchor}`;
 }

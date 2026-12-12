@@ -36,11 +36,11 @@ export function TopicHeader({
       : undefined;
 
   const crumbs: BreadcrumbItem[] = [{ label: "Topics", href: "/topics" }];
-  if (track) crumbs.push({ label: track.title, href: `/tracks/${track.slug}` });
+  if (track) crumbs.push({ label: track.title, href: `/topics/track/${track.slug}` });
   if (track && section) {
     crumbs.push({
       label: section.title,
-      href: `/tracks/${track.slug}#${section.anchor}`,
+      href: `/topics/track/${track.slug}#${section.anchor}`,
     });
   }
   crumbs.push({ label: topic.title });

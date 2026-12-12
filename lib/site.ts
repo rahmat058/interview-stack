@@ -34,12 +34,6 @@ export const NAV_SECTIONS: NavSection[] = [
         match: "exact",
       },
       {
-        href: "/tracks",
-        label: "Tracks",
-        icon: "Layers",
-        description: "Seven structured curriculum tracks.",
-      },
-      {
         href: "/topics",
         label: "Topics",
         icon: "BookOpen",

@@ -28,11 +28,11 @@ export function HomeHero({ stats }: { stats: CurriculumStats }) {
         </p>
 
         <div className="mt-6 flex flex-wrap gap-2">
-          <ButtonLink href="/tracks" size="lg">
+          <ButtonLink href="/topics" size="lg">
             Open the library
             <Icon name="ArrowRight" className="size-4" />
           </ButtonLink>
-          <ButtonLink href="/tracks/software-engineering-core" variant="secondary" size="lg">
+          <ButtonLink href="/topics/track/software-engineering-core" variant="secondary" size="lg">
             Start with Core
           </ButtonLink>
           <ButtonLink href="/progress" variant="ghost" size="lg">

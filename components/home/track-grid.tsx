@@ -15,7 +15,7 @@ export function TrackGrid({ tracks }: { tracks: Track[] }) {
           </p>
         </div>
         <Link
-          href="/tracks"
+          href="/topics"
           className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-accent hover:underline"
         >
           All tracks

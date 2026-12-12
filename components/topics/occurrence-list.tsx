@@ -27,14 +27,14 @@ export function OccurrenceList({ occurrences }: { occurrences: ItemContext[] }) 
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <Link
-                      href={`/tracks/${track.slug}`}
+                      href={`/topics/track/${track.slug}`}
                       className="text-sm font-medium text-foreground transition-colors hover:text-accent"
                     >
                       {track.title}
                     </Link>
                     <Icon name="ChevronRight" className="size-3 text-border-strong" />
                     <Link
-                      href={`/tracks/${track.slug}#${section.anchor}`}
+                      href={`/topics/track/${track.slug}#${section.anchor}`}
                       className="text-xs text-muted transition-colors hover:text-foreground"
                     >
                       {section.title}
@@ -48,7 +48,7 @@ export function OccurrenceList({ occurrences }: { occurrences: ItemContext[] }) 
                   </p>
                 </div>
                 <ButtonLink
-                  href={`/tracks/${track.slug}#${section.anchor}`}
+                  href={`/topics/track/${track.slug}#${section.anchor}`}
                   variant="ghost"
                   size="sm"
                   className="hidden shrink-0 sm:inline-flex"

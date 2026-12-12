@@ -141,7 +141,7 @@ export default function RoadmapPage() {
             </p>
           </div>
           <Link
-            href="/tracks"
+            href="/topics"
             className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline"
           >
             Open tracks
@@ -166,7 +166,7 @@ export default function RoadmapPage() {
                   <tr key={source.file}>
                     <td className="px-4 py-3">
                       <Link
-                        href={`/tracks/${source.trackSlug}`}
+                        href={`/topics/track/${source.trackSlug}`}
                         className="font-medium text-foreground hover:text-accent"
                       >
                         {track?.title ?? source.trackSlug}

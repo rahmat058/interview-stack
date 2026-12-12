@@ -56,8 +56,9 @@ export function SectionCard({
 
   return (
     <details
+      id={section.anchor}
       open={defaultOpen ? true : undefined}
-      className="group rounded-xl border border-border bg-surface"
+      className="group scroll-mt-24 rounded-xl border border-border bg-surface"
     >
       <summary className="flex cursor-pointer list-none items-start gap-3 px-4 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70">
         <span className="flex size-8 shrink-0 items-center justify-center rounded-md border border-border bg-surface-2 text-muted">

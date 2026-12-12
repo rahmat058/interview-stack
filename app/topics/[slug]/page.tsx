@@ -212,7 +212,7 @@ function StudySheetView({
       }
     : context
       ? {
-          href: `/tracks/${context.track.slug}#${context.section.anchor}`,
+          href: `/topics/track/${context.track.slug}#${context.section.anchor}`,
           label: `Open ${context.section.title} in ${context.track.title}`,
         }
       : undefined;

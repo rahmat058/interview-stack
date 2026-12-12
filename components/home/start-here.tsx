@@ -7,7 +7,7 @@ const STEPS = [
     title: "Pick a track",
     description:
       "Start from one of seven source tracks. Every section is a real outline, not a generated lesson.",
-    href: "/tracks",
+    href: "/topics",
     link: "Browse tracks",
   },
   {
@@ -15,8 +15,8 @@ const STEPS = [
     title: "Work the prompts",
     description:
       "Each topic becomes a study sheet: define it, explain internals, compare trade-offs, and describe production use.",
-    href: "/topics",
-    link: "Open topics",
+    href: "/topics/library",
+    link: "Open topic library",
   },
   {
     icon: "Network",

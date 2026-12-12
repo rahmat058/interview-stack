@@ -50,7 +50,7 @@ type Profile =
   | "design";
 
 function sectionHref(trackSlug: string, anchor: string): string {
-  return `/tracks/${trackSlug}#${anchor}`;
+  return `/topics/track/${trackSlug}#${anchor}`;
 }
 
 const ANSWER_FRAMEWORK_BN = [

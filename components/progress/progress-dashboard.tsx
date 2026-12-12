@@ -159,7 +159,7 @@ export function ProgressDashboard({
                 <div className="flex items-center gap-2">
                   <Icon name={track.icon} className={cn("size-4", accent.text)} />
                   <Link
-                    href={`/tracks/${track.slug}`}
+                    href={`/topics/track/${track.slug}`}
                     className="text-sm font-medium text-foreground transition-colors hover:text-accent"
                   >
                     {track.title}

@@ -167,7 +167,7 @@ async function DesignContent({
               Back to system design
             </ButtonLink>
             <ButtonLink
-              href={`/tracks/${track.slug}#${section.anchor}`}
+              href={`/topics/track/${track.slug}#${section.anchor}`}
               variant="ghost"
               size="sm"
             >

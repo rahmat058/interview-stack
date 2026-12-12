@@ -14,17 +14,15 @@ import { cn } from "@/lib/utils/cn";
 const QUICK_ENTRIES: SearchEntry[] = NAV_ITEMS.map((item) => ({
   id: `quick:${item.href}`,
   type:
-    item.href === "/tracks"
-      ? "track"
-      : item.href === "/topics"
-        ? "topic"
-        : item.href === "/questions"
-          ? "question"
-          : item.href === "/system-design"
-            ? "design"
-            : item.href === "/commands"
-              ? "command"
-              : "page",
+    item.href === "/topics"
+      ? "topic"
+      : item.href === "/questions"
+        ? "question"
+        : item.href === "/system-design"
+          ? "design"
+          : item.href === "/commands"
+            ? "command"
+            : "page",
   title: item.label,
   subtitle: item.description,
   href: item.href,

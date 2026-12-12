@@ -12,16 +12,13 @@ export default function NotFound() {
         This page is not in the stack.
       </h1>
       <p className="mt-3 max-w-md text-sm leading-6 text-muted">
-        The topic, track, or design problem may have moved. Try the library, the track list, or
-        search the full index.
+        The topic, track, or design problem may have moved. Try the topic library, the design
+        lab, or search the full index.
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-2">
         <ButtonLink href="/topics">
           Browse topics
           <Icon name="ArrowRight" className="size-4" />
-        </ButtonLink>
-        <ButtonLink href="/tracks" variant="secondary">
-          Open tracks
         </ButtonLink>
         <ButtonLink href="/system-design" variant="ghost">
           Design lab

@@ -98,8 +98,9 @@ See [`content/README.md`](content/README.md) for the lesson and question authori
 | Route | Purpose |
 | --- | --- |
 | `/` | Overview, real counts, tracks, practice surfaces, content status |
-| `/tracks` · `/tracks/[track]` | Track catalogue and section/item browser |
-| `/topics` | Guided lesson hub plus the searchable canonical topic library |
+| `/topics` | Track cards; pick a track to open its table of contents |
+| `/topics/track/[track]` | Table of contents for one track: guided lessons, the canonical topic table, and the curriculum outline |
+| `/topics/library` | Full canonical topic directory with track/kind filters |
 | `/topics/[slug]` | Authored lesson (when available) or the canonical study sheet |
 | `/questions` | Guided practice and the outline bank, both rendered with the shared MCQ component |
 | `/questions/[slug]` | Question detail with revealable model answer, follow-ups, and common mistakes |
@@ -108,6 +109,8 @@ See [`content/README.md`](content/README.md) for the lesson and question authori
 | `/progress` | Local dashboard, export/import/reset |
 | `/search` | Full-page search over the same index as the ⌘K palette |
 | `/roadmap` | Content status, authoring workflow, and deferred phases |
+
+`/tracks` and `/tracks/[track]` are retired; `next.config.ts` redirects them to `/topics` and `/topics/track/[track]` so old links keep working.
 
 The ⌘K / Ctrl+K palette is mounted globally in the app shell.
 

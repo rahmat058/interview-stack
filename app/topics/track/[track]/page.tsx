@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProgressMeter } from "@/components/progress/progress-meter";
+import { SectionCard } from "@/components/tracks/section-card";
 import { TrackToc, type TocLesson, type TocTopic } from "@/components/topics/track-toc";
 import { Badge } from "@/components/ui/badge";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
@@ -141,6 +142,31 @@ export default async function TopicTrackPage({
       </header>
 
       <TrackToc lessons={lessons} topics={topics} />
+
+      {track.sections.length ? (
+        <section className="space-y-3">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <h2 className="text-lg font-semibold tracking-tight text-foreground">
+                Curriculum outline
+              </h2>
+              <p className="mt-1 max-w-2xl text-sm leading-6 text-muted">
+                Every source section and item for this track. Items open their topic study
+                sheet, question, design canvas, or command sheet.
+              </p>
+            </div>
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+              {track.sections.length} sections
+            </span>
+          </div>
+
+          <div className="space-y-3">
+            {track.sections.map((section) => (
+              <SectionCard key={section.id} section={section} />
+            ))}
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }
