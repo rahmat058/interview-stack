@@ -156,7 +156,7 @@
   {
     "id": "software-engineering-core",
     "title": "Software Engineering Core",
-    "description": "System design, DSA, SQL, APIs, microservices, networking, and Linux.",
+    "description": "System design, DSA, SQL, APIs, microservices, networking, Linux, and Kafka.",
     "icon": "Layers",
     "accent": "emerald",
     "order": 5,
@@ -202,6 +202,12 @@
         "title": "Linux",
         "description": "Filesystem, permissions, processes, and shell operations.",
         "order": 7
+      },
+      {
+        "id": "kafka",
+        "title": "Kafka",
+        "description": "Event streaming, topics, partitions, consumer groups, delivery guarantees, and RabbitMQ comparison.",
+        "order": 8
       }
     ]
   },

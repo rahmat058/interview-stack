@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-12T17:19:02.698Z",
+  "generatedAt": "2026-12-12T17:32:17.188Z",
   "totals": {
     "catalogMcq": "20 / 655",
     "lessonCoverage": "0 / 655",
-    "lessonBanks": "15 / 88",
+    "lessonBanks": "16 / 89",
     "commandSheets": "0 / 111",
     "topicAnswers": "0 / 110",
-    "styleClean": "3 / 88"
+    "styleClean": "4 / 89"
   },
   "tracks": [
     {
@@ -46,7 +46,7 @@
       "covered": 0
     }
   ],
-  "lessonsWithBanks": 15,
+  "lessonsWithBanks": 16,
   "styleGapCount": 85,
   "missingCatalog": [
     {
