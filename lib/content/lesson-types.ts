@@ -1,5 +1,7 @@
 export type LessonDifficulty = "beginner" | "intermediate" | "advanced";
 
+export type QuestionScope = "lesson" | "catalog";
+
 export interface LessonHeading {
   id: string;
   text: string;
@@ -90,9 +92,14 @@ export interface LessonManifest {
 export interface AuthoredQuestionManifestEntry {
   id: string;
   slug: string;
+  scope?: QuestionScope;
+  topicSlug?: string | null;
+  topicTitle?: string | null;
+  sectionSlug?: string | null;
   title: string;
   difficulty: LessonDifficulty;
   tags: string[];
+  answerText?: string;
   optionCount: number;
   lessonKey: string;
   lessonSlug: string;

@@ -12,8 +12,9 @@
     "content:lessons": "node scripts/build-lessons.mjs && node scripts/build-questions.mjs",
     "content:guides": "node scripts/build-topic-guides.mjs",
     "content:search": "node scripts/build-search.mjs",
-    "content:build": "npm run content:catalog && npm run content:lessons && npm run content:guides && npm run content:search",
-    "content:check": "node scripts/validate-content.mjs && node scripts/validate-lessons.mjs && node scripts/validate-topic-guides.mjs"
+    "content:build": "npm run content:catalog && npm run content:lessons && npm run content:catalog && npm run content:guides && npm run content:search",
+    "content:check": "node scripts/validate-content.mjs && node scripts/validate-lessons.mjs && node scripts/validate-topic-guides.mjs && node scripts/validate-coverage.mjs",
+    "content:coverage": "node scripts/validate-coverage.mjs"
   },
   "dependencies": {
     "i18next": "^27.2.11",

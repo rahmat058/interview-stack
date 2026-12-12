@@ -210,7 +210,17 @@ function main() {
     }
     questionSlugs.add(question.slug);
 
-    if (!lessonSlugs.has(question.lessonKey)) {
+    const isCatalog = question.scope === "catalog";
+    if (isCatalog) {
+      if (!question.topicSlug || !topicSlugs.has(question.topicSlug)) {
+        fail(
+          `Catalog question ${question.id} references unknown canonical topic ${question.topicSlug}`
+        );
+      }
+      if (!question.lessonKey?.startsWith("catalog/")) {
+        fail(`Catalog question ${question.id} has an invalid lessonKey ${question.lessonKey}`);
+      }
+    } else if (!lessonSlugs.has(question.lessonKey)) {
       fail(`Authored question ${question.id} references unknown lesson ${question.lessonKey}`);
     }
     if (!question.title) fail(`Authored question ${question.slug} has no title`);

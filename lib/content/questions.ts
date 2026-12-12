@@ -34,6 +34,27 @@ export function getAuthoredQuestionCount(lessonKey: string): number {
   return manifest.countsByLesson[lessonKey] ?? 0;
 }
 
+const catalogQuestionByTopic = new Map(
+  manifest.entries
+    .filter((question) => question.scope === "catalog" && question.topicSlug)
+    .map((question) => [question.topicSlug as string, question])
+);
+
+export function getCatalogQuestions(): AuthoredQuestionManifestEntry[] {
+  return manifest.entries.filter((question) => question.scope === "catalog");
+}
+
+export function getQuestionForTopic(
+  topicSlug: string
+): AuthoredQuestionManifestEntry | undefined {
+  return catalogQuestionByTopic.get(topicSlug);
+}
+
+export function getQuestionCountsByScope(): { lesson: number; catalog: number } {
+  const catalog = getCatalogQuestions().length;
+  return { lesson: manifest.entries.length - catalog, catalog };
+}
+
 export async function loadAuthoredQuestion(
   slug: string
 ): Promise<AuthoredQuestionDoc | undefined> {

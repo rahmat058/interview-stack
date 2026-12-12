@@ -4,6 +4,14 @@ import { unified } from "unified";
 import { renderNodes } from "./markdown.mjs";
 import { slugify, stripInlineMarkdown, uniqueSlug } from "./slug.mjs";
 
+const OPTION_COUNT = 4;
+const MAX_OPTION_LENGTH = 180;
+const FORBIDDEN_OPTION_PATTERNS = [
+  /^all of the above\b/i,
+  /^none of the above\b/i,
+  /^both [a-d] and [a-d]\b/i,
+];
+
 function nodeText(node) {
   if (!node) return "";
   if (typeof node.value === "string") return node.value;
@@ -47,7 +55,13 @@ function metadataFromParagraph(node) {
     if (child.type !== "strong") return;
     const head = nodeText(child).trim().toLowerCase();
     const key =
-      head === "difficulty:" ? "difficulty" : head === "tags:" ? "tags" : null;
+      head === "difficulty:"
+        ? "difficulty"
+        : head === "tags:"
+          ? "tags"
+          : head === "topic:"
+            ? "topic"
+            : null;
     if (!key) return;
 
     let value = "";
@@ -139,23 +153,53 @@ export async function parseQuestionFile(markdown) {
       }
     }
 
-    const difficultyMatch = String(metadata.difficulty ?? "").toLowerCase().match(
-      /\b(beginner|intermediate|advanced)\b/
-    );
+    const difficultySource = String(metadata.difficulty ?? "");
+    const difficultyMatch = difficultySource
+      .toLowerCase()
+      .match(/\b(beginner|intermediate|advanced)\b/);
+    if (!difficultyMatch) {
+      throw new Error(
+        `Question "${title}" needs a difficulty of beginner, intermediate, or advanced`
+      );
+    }
+
     const tags = String(metadata.tags ?? "")
       .split(",")
       .map((tag) => tag.trim())
       .filter(Boolean);
+    if (!tags.length) {
+      throw new Error(`Question "${title}" needs at least one tag`);
+    }
+
+    const topicSlug = String(metadata.topic ?? "").trim() || null;
 
     const optionEntries = collectOptions(sections.options);
-    if (optionEntries.length) {
-      if (optionEntries.length < 2) {
-        throw new Error(`Question "${title}" needs at least two options`);
-      }
-      const correctCount = optionEntries.filter((option) => option.correct).length;
-      if (correctCount !== 1) {
+    if (optionEntries.length !== OPTION_COUNT) {
+      throw new Error(
+        `Question "${title}" needs exactly ${OPTION_COUNT} options (found ${optionEntries.length})`
+      );
+    }
+    const correctCount = optionEntries.filter((option) => option.correct).length;
+    if (correctCount !== 1) {
+      throw new Error(
+        `Question "${title}" must mark exactly one option with [x] (found ${correctCount})`
+      );
+    }
+    const normalizedOptions = optionEntries.map((option) =>
+      option.text.replace(/\s+/g, " ").trim().toLowerCase()
+    );
+    if (new Set(normalizedOptions).size !== normalizedOptions.length) {
+      throw new Error(`Question "${title}" has duplicate option text`);
+    }
+    for (const option of optionEntries) {
+      if (option.text.length > MAX_OPTION_LENGTH) {
         throw new Error(
-          `Question "${title}" must mark exactly one option with [x] (found ${correctCount})`
+          `Question "${title}" has an option longer than ${MAX_OPTION_LENGTH} characters`
+        );
+      }
+      if (FORBIDDEN_OPTION_PATTERNS.some((pattern) => pattern.test(option.text))) {
+        throw new Error(
+          `Question "${title}" uses a forbidden option ("All/None of the above")`
         );
       }
     }
@@ -177,16 +221,31 @@ export async function parseQuestionFile(markdown) {
       }),
     };
 
+    if (!rendered.short.html.trim()) {
+      throw new Error(`Question "${title}" needs a Short answer section`);
+    }
+    if (!rendered.detailed.html.trim()) {
+      throw new Error(`Question "${title}" needs a Detailed answer section`);
+    }
+    if (!rendered.followUps.html.trim()) {
+      throw new Error(`Question "${title}" needs a Follow-up questions section`);
+    }
+    if (!rendered.mistakes.html.trim()) {
+      throw new Error(`Question "${title}" needs a Common mistakes section`);
+    }
+
     questions.push({
       title,
       slugBase: slugify(title) || "question",
       line: block.line,
-      difficulty: difficultyMatch ? difficultyMatch[1] : "intermediate",
+      topicSlug,
+      difficulty: difficultyMatch[1],
       tags,
       options: optionEntries.map((option) => option.text),
       correctOption: optionEntries.findIndex((option) => option.correct),
-      hasShortAnswer: rendered.short.html.trim().length > 0,
-      hasDetailedAnswer: rendered.detailed.html.trim().length > 0,
+      hasShortAnswer: true,
+      hasDetailedAnswer: true,
+      answerText: rendered.short.plainText,
       promptHtml: rendered.prompt?.html ?? "",
       shortAnswerHtml: rendered.short.html,
       detailedAnswerHtml: rendered.detailed.html,

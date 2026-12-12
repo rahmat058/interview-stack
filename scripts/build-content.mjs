@@ -12,6 +12,41 @@ const ROOT = process.cwd();
 const TOPICS_DIR = path.join(ROOT, "content", "catalog");
 const CONTENT_DIR = path.join(ROOT, "content");
 const ANSWERS_DIR = path.join(CONTENT_DIR, "answers");
+const QUESTION_MANIFEST = path.join(
+  CONTENT_DIR,
+  "generated",
+  "questions",
+  "manifest.json"
+);
+
+function loadCatalogQuestions() {
+  if (!fs.existsSync(QUESTION_MANIFEST)) return new Map();
+  let manifest;
+  try {
+    manifest = JSON.parse(fs.readFileSync(QUESTION_MANIFEST, "utf8"));
+  } catch {
+    return new Map();
+  }
+  const byTopic = new Map();
+  for (const entry of manifest.entries ?? []) {
+    if (entry.scope !== "catalog" || !entry.topicSlug) continue;
+    const docPath = path.join(
+      CONTENT_DIR,
+      "generated",
+      "questions",
+      entry.lessonKey,
+      `${entry.slug}.json`
+    );
+    if (!fs.existsSync(docPath)) continue;
+    const doc = JSON.parse(fs.readFileSync(docPath, "utf8"));
+    byTopic.set(entry.topicSlug, {
+      options: doc.options,
+      correctOption: doc.correctOption,
+      answer: entry.answerText ?? doc.answerText ?? "",
+    });
+  }
+  return byTopic;
+}
 
 const KIND_PRIORITY = [
   "design",
@@ -804,10 +839,20 @@ function main() {
     finalizeTrack(track, topicRegistry, designRegistry);
   }
 
+  const catalogQuestions = loadCatalogQuestions();
   for (const track of tracks) {
     for (const section of allSections(track)) {
       for (const item of flattenItems(section)) {
         if (item.kind !== "question" && item.kind !== "challenge") continue;
+
+        const migrated = catalogQuestions.get(item.topicSlug);
+        if (migrated) {
+          item.options = migrated.options;
+          item.correctOption = migrated.correctOption;
+          item.answer = migrated.answer;
+          continue;
+        }
+
         const mcq = OUTLINE_MCQS[item.label];
         if (!mcq) {
           throw new Error(

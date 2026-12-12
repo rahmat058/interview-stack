@@ -7,7 +7,29 @@ import { parseQuestionFile } from "./lib/question-parse.mjs";
 const ROOT = process.cwd();
 const QUESTIONS_DIR = path.join(ROOT, "content", "questions");
 const LESSON_MANIFEST = path.join(ROOT, "content", "generated", "lessons", "manifest.json");
+const CURRICULUM_PATH = path.join(ROOT, "content", "curriculum.json");
 const OUTPUT_DIR = path.join(ROOT, "content", "generated", "questions");
+
+function loadCurriculum() {
+  if (!fs.existsSync(CURRICULUM_PATH)) {
+    throw new Error("content/curriculum.json missing. Run node scripts/build-content.mjs first.");
+  }
+  const curriculum = JSON.parse(fs.readFileSync(CURRICULUM_PATH, "utf8"));
+  const topics = new Map();
+  for (const topic of curriculum.topics ?? []) {
+    topics.set(topic.slug, topic);
+  }
+  const tracks = new Map();
+  for (const track of curriculum.tracks ?? []) {
+    const sections = new Map();
+    for (const section of track.sections ?? []) {
+      sections.set(section.slug, section);
+      for (const child of section.children ?? []) sections.set(child.slug, child);
+    }
+    tracks.set(track.slug, { ...track, sections });
+  }
+  return { topics, tracks };
+}
 
 function hashString(value) {
   let hash = 0;
@@ -80,33 +102,87 @@ async function main() {
     }
   }
 
+  const { topics, tracks } = loadCurriculum();
+  const catalogTopicFiles = new Map();
+
   const files = walkFiles(QUESTIONS_DIR, (file) => file.endsWith(".md"));
   const entries = [];
   const writtenFiles = new Set();
   const loaderEntries = [];
   const usedSlugs = new Map();
   const countsByLesson = {};
+  const countsByTopic = {};
+  const countsByScope = { lesson: 0, catalog: 0 };
   const warnings = [];
 
   for (const filePath of files) {
     const relative = toPosixPath(path.relative(QUESTIONS_DIR, filePath));
     const parts = relative.split("/");
-    if (parts.length < 3) {
-      throw new Error(`Question file must live at content/questions/<track>/<subject>/<lesson>.md: ${relative}`);
-    }
-    const [trackId, subjectId] = parts;
-    const lessonSlug = path.basename(filePath, ".md").replace(/^\d+[-_]/, "");
-    const lessonKey = `${trackId}/${subjectId}/${lessonSlug}`;
-    const lesson = lessonsByKey.get(lessonKey);
-    if (!lesson) {
-      throw new Error(`Question file ${relative} references unknown lesson ${lessonKey}`);
+    const isCatalog = parts[0] === "catalog";
+
+    let context;
+    if (isCatalog) {
+      if (parts.length !== 3) {
+        throw new Error(
+          `Catalog question file must live at content/questions/catalog/<track>/<section>.md: ${relative}`
+        );
+      }
+      const trackId = parts[1];
+      const sectionSlug = path.basename(filePath, ".md");
+      const track = tracks.get(trackId);
+      if (!track) {
+        throw new Error(`Catalog question file ${relative} references unknown track ${trackId}`);
+      }
+      const section = track.sections.get(sectionSlug);
+      if (!section) {
+        throw new Error(
+          `Catalog question file ${relative} references unknown section ${sectionSlug} in track ${trackId}`
+        );
+      }
+      context = {
+        scope: "catalog",
+        trackId,
+        trackTitle: track.title,
+        subjectId: sectionSlug,
+        subjectTitle: section.title,
+        lessonKey: `catalog/${trackId}/${sectionSlug}`,
+        lessonSlug: sectionSlug,
+      };
+    } else {
+      if (parts.length < 3) {
+        throw new Error(
+          `Question file must live at content/questions/<track>/<subject>/<lesson>.md: ${relative}`
+        );
+      }
+      const [trackId, subjectId] = parts;
+      const lessonSlug = path.basename(filePath, ".md").replace(/^\d+[-_]/, "");
+      const lessonKey = `${trackId}/${subjectId}/${lessonSlug}`;
+      const lesson = lessonsByKey.get(lessonKey);
+      if (!lesson) {
+        throw new Error(`Question file ${relative} references unknown lesson ${lessonKey}`);
+      }
+      context = {
+        scope: "lesson",
+        trackId,
+        trackTitle: lesson.trackTitle,
+        subjectId,
+        subjectTitle: lesson.subjectTitle,
+        lessonKey,
+        lessonSlug,
+        lessonUrlSlug: lesson.slug,
+        lessonTitle: lesson.title,
+      };
     }
 
     const raw = fs.readFileSync(filePath, "utf8");
     const parsed = matter(raw);
-    if (parsed.data.lesson && String(parsed.data.lesson) !== lessonSlug) {
+    if (
+      context.scope === "lesson" &&
+      parsed.data.lesson &&
+      String(parsed.data.lesson) !== context.lessonSlug
+    ) {
       throw new Error(
-        `Question file ${relative} frontmatter lesson "${parsed.data.lesson}" does not match filename "${lessonSlug}"`
+        `Question file ${relative} frontmatter lesson "${parsed.data.lesson}" does not match filename "${context.lessonSlug}"`
       );
     }
 
@@ -119,7 +195,56 @@ async function main() {
     }
 
     for (const question of questions) {
-      const urlSlug = `${lessonSlug}-${question.slug}`;
+      let urlSlug;
+      let id;
+      let topicSlug = null;
+      let topicTitle = null;
+      let lessonUrlSlug = context.lessonUrlSlug;
+      let lessonTitle = context.lessonTitle;
+
+      if (context.scope === "catalog") {
+        topicSlug = question.topicSlug;
+        if (!topicSlug) {
+          throw new Error(
+            `Catalog question "${question.title}" in ${relative} needs a **Topic:** metadata line`
+          );
+        }
+        const topic = topics.get(topicSlug);
+        if (!topic) {
+          throw new Error(
+            `Catalog question "${question.title}" in ${relative} references unknown topic "${topicSlug}"`
+          );
+        }
+        const ownerTracks = [
+          ...new Set(topic.appearsIn.map((appearance) => appearance.trackSlug)),
+        ];
+        if (!ownerTracks.includes(context.trackId)) {
+          throw new Error(
+            `Catalog question "${question.title}" is filed under ${context.trackId} but topic "${topicSlug}" only appears in: ${ownerTracks.join(", ")}`
+          );
+        }
+        if (catalogTopicFiles.has(topicSlug)) {
+          throw new Error(
+            `Duplicate catalog MCQ for topic "${topicSlug}" in ${relative} and ${catalogTopicFiles.get(topicSlug)}`
+          );
+        }
+        catalogTopicFiles.set(topicSlug, relative);
+        topicTitle = topic.title;
+        lessonUrlSlug = topicSlug;
+        lessonTitle = topic.title;
+        urlSlug = topicSlug;
+        id = `q:catalog/${context.trackId}/${context.lessonSlug}/${topicSlug}`;
+        countsByTopic[topicSlug] = 1;
+      } else {
+        if (question.topicSlug) {
+          throw new Error(
+            `Lesson question "${question.title}" in ${relative} must not declare **Topic:**; the file path provides the binding`
+          );
+        }
+        urlSlug = `${context.lessonSlug}-${question.slug}`;
+        id = `q:${context.trackId}/${context.subjectId}/${context.lessonSlug}/${question.slug}`;
+      }
+
       if (usedSlugs.has(urlSlug)) {
         throw new Error(
           `Duplicate question URL slug "${urlSlug}" in ${relative} and ${usedSlugs.get(urlSlug)}`
@@ -127,27 +252,26 @@ async function main() {
       }
       usedSlugs.set(urlSlug, relative);
 
-      const id = `q:${trackId}/${subjectId}/${lessonSlug}/${question.slug}`;
-      const rotated = rotateOptions(
-        question.options,
-        question.correctOption,
-        urlSlug
-      );
+      const rotated = rotateOptions(question.options, question.correctOption, urlSlug);
       const doc = {
         schemaVersion: 1,
         id,
         slug: urlSlug,
-        lessonKey,
-        lessonSlug,
-        lessonUrlSlug: lesson.slug,
-        lessonTitle: lesson.title,
-        track: trackId,
-        trackTitle: lesson.trackTitle,
-        subject: subjectId,
-        subjectTitle: lesson.subjectTitle,
+        scope: context.scope,
+        topicSlug,
+        topicTitle,
+        lessonKey: context.lessonKey,
+        lessonSlug: context.lessonSlug,
+        lessonUrlSlug,
+        lessonTitle,
+        track: context.trackId,
+        trackTitle: context.trackTitle,
+        subject: context.subjectId,
+        subjectTitle: context.subjectTitle,
         title: question.title,
         difficulty: question.difficulty,
         tags: question.tags,
+        answerText: question.answerText,
         options: rotated.options,
         correctOption: rotated.correctOption,
         optionCount: rotated.options.length,
@@ -164,7 +288,7 @@ async function main() {
       };
 
       const outputRelative = toPosixPath(
-        path.join(lessonKey, `${urlSlug}.json`)
+        path.join(context.lessonKey, `${urlSlug}.json`)
       );
       const outputPath = path.join(OUTPUT_DIR, outputRelative);
       writtenFiles.add(outputPath);
@@ -174,22 +298,28 @@ async function main() {
       entries.push({
         id,
         slug: urlSlug,
+        scope: context.scope,
+        topicSlug,
+        topicTitle,
+        sectionSlug: context.scope === "catalog" ? context.lessonSlug : null,
         title: question.title,
         difficulty: question.difficulty,
         tags: question.tags,
+        answerText: question.answerText,
         optionCount: rotated.options.length,
-        lessonKey,
-        lessonSlug,
-        lessonUrlSlug: lesson.slug,
-        lessonTitle: lesson.title,
-        track: trackId,
-        trackTitle: lesson.trackTitle,
-        subject: subjectId,
-        subjectTitle: lesson.subjectTitle,
+        lessonKey: context.lessonKey,
+        lessonSlug: context.lessonSlug,
+        lessonUrlSlug,
+        lessonTitle,
+        track: context.trackId,
+        trackTitle: context.trackTitle,
+        subject: context.subjectId,
+        subjectTitle: context.subjectTitle,
         sourceFile: toPosixPath(path.relative(ROOT, filePath)),
         hasDiagrams: question.diagrams.length > 0,
       });
-      countsByLesson[lessonKey] = (countsByLesson[lessonKey] ?? 0) + 1;
+      countsByLesson[context.lessonKey] = (countsByLesson[context.lessonKey] ?? 0) + 1;
+      countsByScope[context.scope] += 1;
     }
   }
 
@@ -202,12 +332,16 @@ async function main() {
       schemaVersion: 1,
       entries,
       countsByLesson,
+      countsByTopic,
+      countsByScope,
     })
   );
 
   console.log("Interview Stack question build");
   console.log("------------------------------");
-  console.log(`TOTAL: ${entries.length} authored questions across ${Object.keys(countsByLesson).length} lessons`);
+  console.log(
+    `TOTAL: ${entries.length} questions — ${countsByScope.lesson} lesson-scoped (${Object.keys(countsByLesson).length} lessons), ${countsByScope.catalog} catalog-scoped (${Object.keys(countsByTopic).length} topics)`
+  );
   console.log(`${wroteManifest ? "Wrote" : "Unchanged"} content/generated/questions/manifest.json`);
   console.log(`${wroteLoaders ? "Wrote" : "Unchanged"} content/generated/questions/loaders.ts`);
   if (warnings.length) {

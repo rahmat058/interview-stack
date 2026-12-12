@@ -175,9 +175,62 @@ Rules:
 - Question ids are namespaced as `q:<track>/<subject>/<lesson>/<question-slug>` for progress storage.
 - Question detail URLs are `/questions/<lesson-slug>-<question-slug>` and must be globally unique.
 
-## Outline question MCQs
+## Catalog question files
 
-`content/outline-mcqs.mjs` maps each outline question label to four options, a `correctOption` index, and a short exact `answer`. Every question and challenge item in the catalog must have an entry; the catalog build fails if one is missing. Options are rotated deterministically at build time.
+Every catalog item gets exactly one MCQ, authored in the same markdown format as lesson questions. Files live at:
+
+```text
+content/questions/catalog/<catalog-track>/<section-slug>.md
+```
+
+Each `##` block binds to a canonical topic with a `Topic:` metadata line:
+
+```md
+## What does a load balancer actually do with a request?
+
+**Difficulty:** intermediate
+**Tags:** load-balancing, availability, http
+**Topic:** load-balancing
+
+**Options**
+- [x] It picks a healthy backend, then forwards or proxies the request.
+- [ ] It encrypts the request body so the backend cannot read it.
+- [ ] It executes the application code before forwarding.
+- [ ] It replaces the database by caching responses permanently.
+
+**Short answer**
+One or two sentences.
+
+**Detailed answer**
+Mechanism, trade-off, and failure mode in 3–6 sentences.
+
+**Follow-up questions**
+1. Why do sticky sessions complicate horizontal scaling?
+
+**Common mistakes**
+- Assuming the load balancer is transparent to clients.
+```
+
+Rules enforced by `scripts/build-questions.mjs` and `scripts/lib/question-parse.mjs`:
+
+- exactly four options, all distinct, each at most 180 characters
+- exactly one `[x]`; no "All/None of the above" options
+- `Difficulty` and `Tags` required
+- `Short answer`, `Detailed answer`, `Follow-up questions`, and `Common mistakes` required
+- `Topic` is required in catalog scope and forbidden in lesson scope
+- one catalog MCQ per canonical topic; duplicate topics fail the build
+- catalog question URLs are `/questions/<topic-slug>` and must not collide with another question slug
+
+`content/outline-mcqs.mjs` is legacy: the build prefers a migrated catalog question and falls back to the legacy map only for topics that have not been migrated yet. Delete the legacy map once every topic has a markdown question.
+
+## Coverage gate
+
+```bash
+pnpm content:coverage            # report: catalog MCQs, lesson coverage, command sheets, answers, style
+pnpm content:coverage -- --enforce   # fail when anything is incomplete
+```
+
+`content:check` runs the report in warn mode until every batch lands, then `--enforce` becomes the default. Until then, unresolved gaps are listed explicitly — treat the report as the content backlog.
 
 ## Build and validation
 
