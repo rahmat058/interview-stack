@@ -35,8 +35,8 @@ export function CodeTabs({ codeTabs }: { codeTabs: TopicGuideCodeTabs }) {
               className={cn(
                 "rounded-md px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70",
                 index === active
-                  ? "bg-surface-2 text-foreground shadow-sm"
-                  : "text-muted hover:text-foreground"
+                  ? "bg-accent/10 text-foreground"
+                  : "text-muted hover:bg-surface-2 hover:text-foreground"
               )}
             >
               {tab.label}

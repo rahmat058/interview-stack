@@ -85,6 +85,7 @@ export const LESSON_LOADERS: Record<string, () => Promise<LessonDoc>> = {
   "full-stack-toolkit/react-concepts/react-essentials": () => import("./full-stack-toolkit/react-concepts/react-essentials.json").then((module) => module.default as unknown as LessonDoc),
   "full-stack-toolkit/git/git-workflow": () => import("./full-stack-toolkit/git/git-workflow.json").then((module) => module.default as unknown as LessonDoc),
   "full-stack-toolkit/linux-commands/linux-command-line": () => import("./full-stack-toolkit/linux-commands/linux-command-line.json").then((module) => module.default as unknown as LessonDoc),
+  "full-stack-toolkit/docker/docker": () => import("./full-stack-toolkit/docker/docker.json").then((module) => module.default as unknown as LessonDoc),
   "must-know-checklist/cap-theorem/cap-theorem": () => import("./must-know-checklist/cap-theorem/cap-theorem.json").then((module) => module.default as unknown as LessonDoc),
   "must-know-checklist/need-to-know/backend-tooling-stack": () => import("./must-know-checklist/need-to-know/backend-tooling-stack.json").then((module) => module.default as unknown as LessonDoc),
   "must-know-checklist/must-learn/solid-and-design-patterns": () => import("./must-know-checklist/must-learn/solid-and-design-patterns.json").then((module) => module.default as unknown as LessonDoc),

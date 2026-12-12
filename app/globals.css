@@ -599,13 +599,13 @@ summary::-webkit-details-marker {
 }
 
 .lesson-article .code-tabs-tab:hover {
+  background: var(--surface-2);
   color: var(--foreground);
 }
 
 .lesson-article .code-tabs-tab[aria-selected="true"] {
-  background: var(--surface-2);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
   color: var(--foreground);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
 }
 
 .lesson-article .code-tabs-tab:focus-visible {

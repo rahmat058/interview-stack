@@ -208,7 +208,7 @@
   {
     "id": "full-stack-toolkit",
     "title": "Full-Stack Toolkit",
-    "description": "The practical backend, React, Git, and Linux workflows full-stack interviews expect.",
+    "description": "The practical backend, React, Git, Linux, and Docker workflows full-stack interviews expect.",
     "icon": "Wrench",
     "accent": "rose",
     "order": 6,
@@ -236,6 +236,12 @@
         "title": "Linux Commands",
         "description": "Daily commands for files, processes, and services.",
         "order": 4
+      },
+      {
+        "id": "docker",
+        "title": "Docker",
+        "description": "Images, containers, Compose, networking, volumes, security, and production delivery.",
+        "order": 5
       }
     ]
   },
