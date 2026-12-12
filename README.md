@@ -6,10 +6,10 @@ A content-first engineering interview workspace built from the outlines in `cont
 
 ## What is in this build
 
-- **7 outline tracks** from 7 source markdown files: software engineering core, frontend, backend/system design, Node.js/JavaScript, full-stack toolkit, must-know checklist, and senior frontend/databases.
+- **7 outline tracks · 35 subjects** from 7 source markdown files: software engineering core, frontend, backend/system design, Node.js/JavaScript, full-stack toolkit, must-know checklist, and senior frontend/databases.
 - **41 sections · 721 outline items · 655 canonical topics.**
-- **85 authored lessons** across all 7 tracks, with syntax-highlighted code, Mermaid diagrams, trade-offs, production notes, TOC/scroll-spy, and an animated lesson tree.
-- **63 authored MCQs** — 43 lesson-scoped and 20 catalog-scoped — all using one markdown contract with four options, a model answer, senior follow-ups, and common mistakes.
+- **89 authored lessons** across all 7 tracks — including Redis, Docker, and Kafka — with tabbed code examples, syntax-highlighted snippets, Mermaid diagrams, production scenarios, bottlenecks, trade-offs, metrics, TOC/scroll-spy, and an animated lesson tree.
+- **87 authored MCQs** — 67 lesson-scoped and 20 catalog-scoped — all using one markdown contract with four options, a model answer, senior follow-ups, and common mistakes.
 - **82 outline questions + 8 challenges** rendered in the same MCQ pattern, with self-answer space and self-ratings.
 - **20 LLD/HLD design canvases + 20 production-scenario canvases.**
 - **111 Git/Linux/Docker/Kubernetes commands** with hints, copy buttons, and risk flags.
@@ -28,7 +28,7 @@ The build enforces exactly four distinct options, one `[x]`, required difficulty
 
 ### Coverage status
 
-`pnpm content:coverage` prints the exact backlog: catalog MCQs, lesson coverage, lesson question banks, command sheets, topic answers, and lessons missing diagrams/callouts. Today it reports **20 / 655** catalog MCQs; the report is the authoritative content plan. Run with `-- --enforce` to fail when coverage is incomplete.
+`pnpm content:coverage` prints the exact backlog: catalog MCQs, lesson coverage, lesson question banks, command sheets, topic answers, and lessons missing diagrams/callouts. All **89 / 89 lessons** currently pass the style checks (diagram plus INFO/WARNING callouts); the remaining gap is the legacy catalog MCQ migration, currently **20 / 655**. Run with `-- --enforce` to fail when coverage is incomplete.
 
 ## Stack
 
@@ -81,7 +81,7 @@ content/topic-guides/*.md       →  content/generated/topic-guides/**
 ```
 
 - `scripts/build-content.mjs` keeps the original outline parser (BOM/CRLF handling, escaped headings, nested lists, title fixes) and emits the canonical curriculum. It prefers a migrated catalog MCQ and falls back to `content/outline-mcqs.mjs` per topic.
-- `scripts/build-lessons.mjs` renders authored Markdown at build time: Shiki code, heading IDs/TOC, and Mermaid figure placeholders. Each lesson becomes its own JSON document plus a generated loader map.
+- `scripts/build-lessons.mjs` renders authored Markdown at build time: Shiki code, heading IDs/TOC, Mermaid figure placeholders, and grouped code-tab panels from fence metadata. Each lesson becomes its own JSON document plus a generated loader map.
 - `scripts/build-questions.mjs` parses both question scopes, binds catalog questions to canonical topics, rotates option order deterministically, and writes one JSON document per question.
 - `scripts/build-search.mjs` merges catalog, lesson, guide, and question entries.
 - `scripts/validate-lessons.mjs` fails the build on unknown topic mappings, slug collisions, missing answers, broken TOC ids, or missing search entries.
@@ -159,6 +159,6 @@ The default is `http://localhost:3000`.
 - Mock interview sessions and AI evaluation
 - Spaced repetition
 
-The 85 lessons cover all 7 tracks. Catalog MCQ migration is in progress: add a markdown question under `content/questions/catalog/<track>/<section>.md`, run `pnpm content:build`, and the coverage report updates. The blocking rules (four options, one correct, required answers, topic binding, unique slugs) are already enforced; full coverage is tracked by `pnpm content:coverage` and flips to blocking with `-- --enforce`.
+The 89 lessons cover all 7 tracks and 35 subjects, including the Redis, Docker, and Kafka additions. Catalog MCQ migration is still in progress: add a markdown question under `content/questions/catalog/<track>/<section>.md`, run `pnpm content:build`, and the coverage report updates. The blocking rules (four options, one correct, required answers, topic binding, unique slugs) are already enforced; full coverage is tracked by `pnpm content:coverage` and flips to blocking with `-- --enforce`.
 
 See `/roadmap` for the current status and the phase plan.

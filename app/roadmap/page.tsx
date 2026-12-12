@@ -50,9 +50,9 @@ const PHASES: {
     status: "Done",
     tone: "success",
     items: [
-      "12 Node.js, Express, and NestJS lessons with code and diagrams.",
+      "12 Node.js, Express, and NestJS lessons with production examples, tabbed code, and diagrams.",
       "Shiki-highlighted Markdown, TOC/scroll-spy, and an animated lesson tree.",
-      "43 authored questions with model answers and senior follow-ups.",
+      "Authored lesson questions with model answers and senior follow-ups.",
       "Topic-wise question grouping and lesson-linked practice.",
       "Search, sitemap, and progress integration for lessons and authored questions.",
     ],
@@ -62,7 +62,7 @@ const PHASES: {
     status: "In progress",
     tone: "accent",
     items: [
-      "85 guided lessons across all seven curriculum tracks.",
+      "Guided lessons across all seven curriculum tracks, with production examples, tabbed code, and diagrams.",
       "Frontend, software engineering core, full-stack toolkit, and must-know lessons authored.",
       "System design routes render complete LLD/HLD and production-scenario solutions.",
       "Every canonical topic page has a study sheet with answer text and a guide layer: lesson, authored reference, or generated study guide.",
@@ -295,7 +295,7 @@ export default function RoadmapPage() {
             "Mock interview sessions",
             "AI evaluation",
             "Spaced repetition",
-            "Lessons for remaining tracks",
+            "Question sets for remaining lessons",
             "Analytics",
           ].map((item) => (
             <Badge key={item} tone="neutral">

@@ -11,7 +11,7 @@ export function TrackGrid({ tracks }: { tracks: Track[] }) {
         <div>
           <h2 className="text-xl font-semibold tracking-tight text-foreground">Pick a track</h2>
           <p className="mt-1 text-sm text-muted">
-            Seven tracks, each with a table of contents for its guided lessons and canonical
+            {tracks.length} tracks, each with a table of contents for its guided lessons and canonical
             topics, plus a local progress bar.
           </p>
         </div>

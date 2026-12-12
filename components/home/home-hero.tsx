@@ -66,7 +66,7 @@ export function HomeHero({
           <Stat
             label="Guided lessons"
             value={formatNumber(lessonCount)}
-            hint="Code and diagrams"
+            hint="Tabbed code and diagrams"
             className="border-border/70 bg-background/40"
           />
           <Stat

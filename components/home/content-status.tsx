@@ -44,7 +44,7 @@ export function ContentStatus({
         <div>
           <h2 className="text-sm font-semibold text-foreground">What is real right now</h2>
           <p className="mt-0.5 text-xs text-muted">
-            Authored lessons with code and diagrams, plus the outline library and local tools.
+            Authored lessons with tabbed code and diagrams, plus the outline library and local tools.
           </p>
         </div>
         <Link

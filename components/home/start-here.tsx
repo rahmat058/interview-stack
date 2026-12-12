@@ -22,7 +22,7 @@ const STEPS = [
     icon: "Lightbulb",
     title: "Read and practise",
     description:
-      "Guided lessons add code and diagrams; every canonical topic keeps a study sheet and a matching MCQ.",
+      "Guided lessons add tabbed code and diagrams; every canonical topic keeps a study sheet and a matching MCQ.",
     href: "/topics/library",
     link: "Open topic library",
   },

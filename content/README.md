@@ -1,14 +1,15 @@
 # Content authoring
 
-There are three content surfaces:
+There are four content surfaces:
 
 | Directory | Purpose | Output |
 | --- | --- | --- |
 | `content/catalog/` | Seven outline source files parsed by the legacy outline parser | `content/curriculum.json` |
 | `content/topics/` | Authored, topic-wise lessons | `content/generated/lessons/**` |
 | `content/questions/` | Authored question sets grouped by lesson | `content/generated/questions/**` |
+| `content/topic-guides/` | Authored study guides for selected canonical topics | `content/generated/topic-guides/**` |
 
-The search index is produced from all three by `scripts/build-search.mjs`.
+The search index is produced from all four by `scripts/build-search.mjs`.
 
 ## Lesson tracks and subjects
 
@@ -35,7 +36,7 @@ The search index is produced from all three by `scripts/build-search.mjs`.
 ]
 ```
 
-Add a subject here before creating its directory.
+Add a subject here before creating its directory. Current additions include Redis under Databases, Docker under Full-Stack Toolkit, and Kafka under Software Engineering Core.
 
 ## Lesson files
 
@@ -105,6 +106,34 @@ const app = express();
 
 Every code block gets a copy button automatically.
 
+### Tabbed code groups
+
+Group adjacent code fences into one tabbed panel with `tab` and `group` metadata. The first fence in the group carries `groupTitle`; every fence uses the same `group` id:
+
+````md
+```ts tab="Express" group="api" groupTitle="The same guard in both frameworks"
+export function idempotency(store: IdempotencyStore) {
+  // ...
+}
+```
+
+```ts tab="NestJS" group="api"
+@Injectable()
+export class IdempotencyInterceptor implements NestInterceptor {}
+```
+````
+
+Rules:
+
+- The fences must be adjacent with no prose between them. A blank line between fences is fine; a paragraph or list is not.
+- A group needs at least two tabs. A single fence with `tab=` stays a plain code block.
+- Use one unique `group` id per panel. Label each tab with `tab="..."`.
+- `title="..."` can appear before or after `tab`; metadata order does not matter.
+- Do not put Mermaid blocks inside a tab group.
+- Tab groups work in lessons, questions, and topic guide bodies. The topic-guide frontmatter `codeTabs` panel remains available for a single guide-level comparison.
+
+Use framework variants for framework lessons (Express/NestJS), database variants for data lessons (PostgreSQL/MongoDB), React/Next.js for frontend lessons, and honest variants such as Naive/Production or CLI/Config for conceptual topics.
+
 ### Mermaid diagrams
 
 Use a `mermaid` fence. The caption comes from the `title` meta:
@@ -121,7 +150,7 @@ sequenceDiagram
 - Diagrams render only in the browser and re-render when the theme changes. If rendering fails, the source remains visible.
 - Avoid D3/HTML interactions; `securityLevel` is `strict`.
 
-Recommended body shape: Overview, Why it matters, How it works, Diagram, Code example, Production notes, Trade-offs, Common mistakes, Key takeaways, Next.
+Recommended body shape: Overview with a real production scenario, What the topic does / does not do, How it works, a tailored diagram, Implementation (tabbed variants), Production notes or Operations, Bottlenecks, Trade-offs, Common mistakes, Metrics or signals to verify, Key takeaways, Next. Add at least one `INFO` and one `WARNING` callout.
 
 ## Question files
 
@@ -253,7 +282,7 @@ solutions:
 ```
 
 - Every `##` heading becomes a TOC entry.
-- `codeTabs` renders a tabbed, Shiki-highlighted panel with copy buttons. Use it for framework comparisons: Express/NestJS on the backend, React/Next.js on the frontend. At least two tabs are required.
+- `codeTabs` renders a tabbed, Shiki-highlighted panel with copy buttons. Use it for framework comparisons: Express/NestJS on the backend, React/Next.js on the frontend. At least two tabs are required. Body fences can also use the `tab`/`group` syntax above; use `codeTabs` when the guide needs one comparison panel rendered after the article.
 - `solutions`, when present, must cover every study prompt exactly; the build fails otherwise.
 - Without a guide, the page falls back to the generated brief, which now prefers authored answers or the catalog MCQ answer for the description, mechanism, and example.
 
@@ -264,7 +293,7 @@ pnpm content:coverage            # report: catalog MCQs, lesson coverage, comman
 pnpm content:coverage -- --enforce   # fail when anything is incomplete
 ```
 
-`content:check` runs the report in warn mode until every batch lands, then `--enforce` becomes the default. Until then, unresolved gaps are listed explicitly — treat the report as the content backlog.
+`content:check` runs the report in warn mode until every batch lands, then `--enforce` becomes the default. Lesson style checks are currently clean: **89 / 89** lessons have a diagram plus INFO and WARNING callouts. The remaining backlog is the legacy catalog MCQ migration, answer sheets, and command sheets — treat the report as the content plan.
 
 ## Build and validation
 
