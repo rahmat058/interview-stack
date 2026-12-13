@@ -54,26 +54,34 @@ export default function VibeCodingPage() {
         <div aria-hidden className="hero-glow absolute inset-0" />
         <div className="relative grid gap-6 p-5 sm:p-7 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:items-center">
           <div>
-            <Badge tone="accent">
+            <Badge tone="accent" className="text-xs">
               <Icon name="Sparkles" className="size-3" />
               Vibe coding rulebook
             </Badge>
 
-            <h1 className="mt-3 max-w-2xl text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            <h1 className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
               Vibe Coding Documentation Playbook
             </h1>
 
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
+            <p className="mt-3 max-w-2xl text-base leading-7 text-muted">
               {PLAYBOOK_STEPS.length} copy-ready prompts that turn a rough idea into a
               spec-driven build. Fill the first prompt, then feed each generated document into
               the next one until the agent has a complete path from product to production.
             </p>
 
             <div className="mt-4 flex flex-wrap gap-1.5">
-              <Badge tone="accent">{PLAYBOOK_STEPS.length} prompts</Badge>
-              <Badge tone="info">{PLAYBOOK_PHASES.length} stages</Badge>
-              <Badge tone="success">Copy-ready</Badge>
-              <Badge tone="warning">Agent-first</Badge>
+              <Badge tone="accent" className="text-xs">
+                {PLAYBOOK_STEPS.length} prompts
+              </Badge>
+              <Badge tone="info" className="text-xs">
+                {PLAYBOOK_PHASES.length} stages
+              </Badge>
+              <Badge tone="success" className="text-xs">
+                Copy-ready
+              </Badge>
+              <Badge tone="warning" className="text-xs">
+                Agent-first
+              </Badge>
             </div>
 
             <div className="mt-5 flex flex-wrap items-center gap-2">
@@ -92,13 +100,13 @@ export default function VibeCodingPage() {
 
           <div className="rounded-xl border border-border bg-background/60 p-3">
             <div className="flex items-center justify-between gap-2">
-              <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+              <p className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
                 <Icon name="FolderTree" className="size-3.5 text-accent" />
                 Output structure
               </p>
               <CopyButton value={DOCS_TREE} label="Copy tree" compact />
             </div>
-            <pre className="mt-2 overflow-x-auto rounded-lg border border-border bg-surface-2/60 p-3 font-mono text-[10.5px] leading-5 text-muted-strong">
+            <pre className="mt-2 overflow-x-auto rounded-lg border border-border bg-surface-2/60 p-3 font-mono text-[11.5px] leading-5 text-muted-strong">
               {DOCS_TREE}
             </pre>
           </div>
@@ -123,14 +131,14 @@ export default function VibeCodingPage() {
                 <span className="flex size-7 items-center justify-center rounded-md border accent-border accent-bg accent-text">
                   <Icon name={phase.icon} className="size-3.5" />
                 </span>
-                <p className="text-sm font-semibold text-foreground">{phase.label}</p>
-                <Badge tone={phase.tone} className="ml-auto">
+                <p className="text-base font-semibold text-foreground">{phase.label}</p>
+                <Badge tone={phase.tone} className="ml-auto text-xs">
                   {count}
                 </Badge>
               </div>
-              <p className="mt-2 text-xs font-medium text-muted-strong">{phase.title}</p>
-              <p className="mt-1 text-[11px] leading-5 text-muted">{phase.description}</p>
-              <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+              <p className="mt-2 text-sm font-medium text-muted-strong">{phase.title}</p>
+              <p className="mt-1 text-[13px] leading-5 text-muted">{phase.description}</p>
+              <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
                 Step {String(firstStep).padStart(2, "0")} –{" "}
                 {String(lastStep).padStart(2, "0")}
               </p>
@@ -145,15 +153,15 @@ export default function VibeCodingPage() {
             <span className="flex size-6 items-center justify-center rounded-md bg-info/15 text-info">
               <Icon name="Info" className="size-3.5" />
             </span>
-            <h2 className="text-sm font-semibold text-foreground">How to run the playbook</h2>
+            <h2 className="text-base font-semibold text-foreground">How to run the playbook</h2>
           </div>
           <ol className="mt-3 space-y-3">
             {WORKFLOW.map((item, index) => (
               <li key={item.label} className="flex gap-2.5">
-                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border border-info/40 bg-info/10 font-mono text-[10px] text-info">
+                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border border-info/40 bg-info/10 font-mono text-[11px] text-info">
                   {index + 1}
                 </span>
-                <span className="text-xs leading-5 text-muted-strong">
+                <span className="text-sm leading-6 text-muted-strong">
                   <span className="font-medium text-foreground">{item.label}.</span>{" "}
                   {item.description}
                 </span>
@@ -167,17 +175,17 @@ export default function VibeCodingPage() {
             <span className="flex size-6 items-center justify-center rounded-md bg-warning/15 text-warning">
               <Icon name="TriangleAlert" className="size-3.5" />
             </span>
-            <h2 className="text-sm font-semibold text-foreground">Rules of the vibe</h2>
+            <h2 className="text-base font-semibold text-foreground">Rules of the vibe</h2>
           </div>
           <ul className="mt-3 space-y-2.5">
             {RULES.map((rule) => (
               <li key={rule} className="flex items-start gap-2">
                 <Icon name="CircleDot" className="mt-1 size-3 shrink-0 text-warning" />
-                <span className="text-xs leading-5 text-muted-strong">{rule}</span>
+                <span className="text-sm leading-6 text-muted-strong">{rule}</span>
               </li>
             ))}
           </ul>
-          <p className="mt-3 border-t border-warning/20 pt-3 text-[11px] leading-5 text-muted">
+          <p className="mt-3 border-t border-warning/20 pt-3 text-xs leading-5 text-muted">
             Vibe coding works when the documentation is the guardrail. Skip the documents and
             the agent starts guessing.
           </p>
@@ -187,10 +195,10 @@ export default function VibeCodingPage() {
       <section id="playbook" className="scroll-mt-20 space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="text-lg font-semibold tracking-tight text-foreground">
+            <h2 className="text-xl font-semibold tracking-tight text-foreground">
               The 15-step sequence
             </h2>
-            <p className="mt-1 max-w-2xl text-sm text-muted">
+            <p className="mt-1 max-w-2xl text-base leading-6 text-muted">
               Search, filter by stage, then open a prompt to read the full instructions. Copy a
               single prompt or the entire ordered sequence.
             </p>
