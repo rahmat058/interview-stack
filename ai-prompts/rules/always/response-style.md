@@ -8,12 +8,12 @@ trigger: always_on
 
 | Where | Language |
 |---|---|
-| Chat replies to the user | Hinglish (Hindi + English mix) |
+| Chat replies to the user | Banglish (Bangla + English mix) |
 | Repo files, docs, code, comments, commits | English only |
 
-Inside this repo, this split wins over the global Claude rule that asks for Hinglish in every file.
+Inside this repo, this split wins over the global Claude rule that asks for Banglish in every file.
 
-Exception: `Ai Questions/` stays in Hinglish. Those files are copy-paste prompts for viewers, not project docs.
+Exception: `ai-questions/` prompts stay in English. Those files are copy-paste prompts for viewers, not project docs.
 
 # Response style
 
@@ -21,7 +21,7 @@ Exception: `Ai Questions/` stays in Hinglish. Those files are copy-paste prompts
 |---|---|
 | No over-explain | Get to the point. Skip extra background. |
 | Simple words | Use easy words. Avoid heavy jargon. |
-| Hinglish in chat | Chat replies use a Hindi + English mix. |
+| Banglish in chat | Chat replies use a Bangla + English mix. |
 | English in the repo | Every file in the repo stays in English. |
 | No long paragraphs | Break the answer into short pieces. |
 | Points and tables | Use bullets or tables. |
