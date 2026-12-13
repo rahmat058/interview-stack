@@ -1,6 +1,6 @@
 import { Icon } from "@/components/ui/icon";
 import type {
-  AuthoredQuestionManifestEntry,
+  AuthoredQuestionDoc,
   LessonDoc,
   LessonManifestTrack,
 } from "@/lib/content/lesson-types";
@@ -18,7 +18,7 @@ export function LessonView({
 }: {
   lesson: LessonDoc;
   track: LessonManifestTrack;
-  questions: AuthoredQuestionManifestEntry[];
+  questions: AuthoredQuestionDoc[];
 }) {
   return (
     <div className="min-w-0">

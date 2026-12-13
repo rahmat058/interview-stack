@@ -107,6 +107,7 @@ See [`content/README.md`](content/README.md) for the lesson and question authori
 | `/questions/library` | Searchable and filterable guided + outline question bank |
 | `/questions/[slug]` | Question detail with revealable model answer, follow-ups, and common mistakes |
 | `/system-design` · `/system-design/[slug]` | LLD/HLD/scenario catalogue and structured canvas |
+| `/topics/dsa-patterns` | Entry point to the 10-lesson DSA path: logic, patterns, complexity, arrays/strings, revision, and identification |
 | `/vibecoding` | 15-step copy-ready documentation playbook for spec-driven AI builds |
 | `/commands` | Git/Linux/Docker/Kubernetes cheatsheets |
 | `/progress` | Local dashboard, export/import/reset |

@@ -53,6 +53,7 @@ summary: How Node.js turns one JavaScript thread into ordered phases.
 difficulty: intermediate          # beginner | intermediate | advanced
 topic: what-is-the-event-loop     # optional canonical topic slug
 catalogTracks: [nodejs-javascript] # optional catalog tracks that surface the lesson on /tracks/[track]
+covers: [arrays, strings]         # optional canonical topics this lesson covers
 tags: [node, event-loop, async]
 prerequisites: []                 # optional lesson file slugs
 objectives:
@@ -64,6 +65,10 @@ objectives:
 catalog track page. Use the catalog track slug(s) from `content/curriculum.json`
 — for example `backend-system-design`, `nodejs-javascript`, or
 `senior-frontend-databases`. A lesson can belong to more than one catalog track.
+
+`covers` is optional and feeds `pnpm content:coverage`. Use exact canonical topic
+slugs from `content/curriculum.json`; a topic may be listed by more than one
+lesson.
 
 URL rules:
 
@@ -198,11 +203,11 @@ Rules:
 
 - The frontmatter `lesson` must match the lesson slug (filename without the numeric prefix).
 - Each `##` heading is one question.
-- `Options` with at least two entries and exactly one `[x]` is required.
-- `Short answer` and `Detailed answer` are required.
-- `Follow-up questions` and `Common mistakes` are optional but recommended.
+- `Options` with exactly four distinct entries and exactly one `[x]` is required.
+- `Short answer`, `Detailed answer`, `Follow-up questions`, and `Common mistakes` are all required.
 - Question ids are namespaced as `q:<track>/<subject>/<lesson>/<question-slug>` for progress storage.
 - Question detail URLs are `/questions/<lesson-slug>-<question-slug>` and must be globally unique.
+- For a coding problem, put the problem statement before the `**Difficulty:**` line so it renders above the options. Put the full brute-force and optimized solutions in the detailed answer as adjacent tabbed code fences; the lesson page renders the prompt, options, and solution toggle together.
 
 ## Catalog question files
 

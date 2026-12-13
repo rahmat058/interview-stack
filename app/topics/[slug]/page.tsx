@@ -28,7 +28,9 @@ import {
 import {
   getAuthoredQuestionsForLesson,
   getQuestionForTopic,
+  loadAuthoredQuestion,
 } from "@/lib/content/questions";
+import type { AuthoredQuestionDoc } from "@/lib/content/lesson-types";
 import {
   getAuthoredAnswerSet,
   getAuthoredAnswers,
@@ -119,13 +121,14 @@ async function TopicContent({
     const track = lesson ? getLessonTrack(lesson.track) : undefined;
     if (!lesson || !track) notFound();
 
-    return (
-      <LessonView
-        lesson={lesson}
-        track={track}
-        questions={getAuthoredQuestionsForLesson(lesson.key)}
-      />
-    );
+    const questionEntries = getAuthoredQuestionsForLesson(lesson.key);
+    const questions = (
+      await Promise.all(
+        questionEntries.map((question) => loadAuthoredQuestion(question.slug))
+      )
+    ).filter((question): question is AuthoredQuestionDoc => Boolean(question));
+
+    return <LessonView lesson={lesson} track={track} questions={questions} />;
   }
 
   const topic = getTopic(slug);

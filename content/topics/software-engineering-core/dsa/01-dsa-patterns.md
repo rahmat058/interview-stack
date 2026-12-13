@@ -23,6 +23,22 @@ That is 400,000 string comparisons per keystroke, and at 6,000 queries per secon
 
 The same recognition applies to three other features on the same product: "trending searches" is a top-k heap problem, "customers also bought" is a graph traversal, and "merge duplicate accounts" is union-find. Interviewers test the same skill in 45 minutes: read the constraints, name the pattern, state the invariant, then write the code.
 
+## The 10-lesson path
+
+This overview is the entry point. The rest of the path turns the pattern map into practice.
+
+| Step | Lesson | What it builds |
+| --- | --- | --- |
+| 02 | [Learning plan and strategy](/topics/dsa-learning-plan) | The practice loop, notebook, repo, and schedule |
+| 03 | [Logic-building foundations](/topics/logic-building-foundations) | Conditionals, loops, recursion, arrays, strings |
+| 04 | [Star and number patterns](/topics/star-and-number-patterns) | Nested-loop control and index math |
+| 05 | [Time-complexity cheat sheet](/topics/time-complexity-cheatsheet) | Reading loops and recurrences |
+| 06 | [25 time-complexity patterns](/topics/time-complexity-patterns) | Worked derivations for real code shapes |
+| 07 | [30 space-complexity patterns](/topics/space-complexity-patterns) | Stacks, buffers, and peak live memory |
+| 08 | [Arrays and strings master sheet](/topics/arrays-and-strings-master-sheet) | 100 foundation drills and 110 pattern problems |
+| 09 | [Quick revision guide](/topics/quick-revision-guide) | 20 core topics, APIs, and templates |
+| 10 | [Pattern identification](/topics/pattern-identification) | Decision trees for 15 interview paradigms |
+
 ## What patterns solve — and what they do not solve
 
 | Pattern | What it solves | Production example |
@@ -405,4 +421,4 @@ A DSA answer is not done when it compiles. Check these before calling it finishe
 
 ## Next
 
-Read [SQL query patterns](/topics/sql-query-patterns) for the database side of interviews.
+Start the operating manual in [DSA learning plan and interview strategy](/topics/dsa-learning-plan). If you already practice deliberately, go to [Logic-building foundations](/topics/logic-building-foundations).

@@ -26,11 +26,13 @@ export function QuestionQuiz({
   options,
   correctOption,
   children,
+  header,
 }: {
   id: string;
   options: string[];
   correctOption: number;
   children: ReactNode;
+  header?: ReactNode;
 }) {
   const hydrated = useHydrated();
   const questionProgress = useQuestionProgress(id);
@@ -56,12 +58,14 @@ export function QuestionQuiz({
   return (
     <section className="overflow-hidden rounded-xl border border-border bg-surface">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
-        <div>
-          <h2 className="text-sm font-semibold text-foreground">Quick check</h2>
-          <p className="mt-0.5 text-xs text-muted">
-            Pick the exact answer, then reveal the full solution.
-          </p>
-        </div>
+        {header ?? (
+          <div>
+            <h2 className="text-sm font-semibold text-foreground">Quick check</h2>
+            <p className="mt-0.5 text-xs text-muted">
+              Pick the exact answer, then reveal the full solution.
+            </p>
+          </div>
+        )}
         <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
           {attempts} {attempts === 1 ? "attempt" : "attempts"}
         </span>
