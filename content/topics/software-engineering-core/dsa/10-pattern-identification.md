@@ -40,6 +40,23 @@ flowchart TD
 > [!INFO]
 > State the pattern before the code: “This is a variable sliding window because the prompt asks for the longest contiguous substring with a condition. O(n) time, O(k) space.” The sentence itself is half the interview signal.
 
+## Keyword triggers
+
+Start with the clue in the prompt, not the data structure you like. This lookup is the fastest first pass; the sections below explain the rule, the tool, and the failure mode behind each pattern.
+
+| Keywords / Clues | DSA Pattern |
+| --- | --- |
+| Sorted array + pair sum + target | Two pointers |
+| Subarray + fixed size `k` + max/min sum | Fixed sliding window |
+| Array + max sum + contiguous subarray | Kadane's algorithm |
+| Subarray + count + sum = `k` + negatives allowed | Prefix sum + HashMap |
+| Next/previous + greater/smaller element + nearest | Monotonic stack |
+| Sorted array + first/last occurrence + target | Boundary binary search |
+| Unweighted graph + shortest path + minimum edges | BFS |
+| Directed graph + dependency + valid execution order | Topological sort |
+| Number stream + running median + repeated queries | Two heaps (min + max) |
+| Generate all subsets/permutations + list every result | Backtracking |
+
 ## Sequence patterns
 
 ### Two pointer
