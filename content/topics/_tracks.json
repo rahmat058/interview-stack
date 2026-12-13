@@ -170,7 +170,7 @@
       {
         "id": "dsa",
         "title": "DSA",
-        "description": "A 10-lesson path from logic and complexity to interview pattern recognition, with 24 worked coding problems.",
+        "description": "A 10-lesson path from logic and complexity to interview pattern recognition, plus four solved banks: array and string operations, 100 foundation drills, and 110 pattern problems.",
         "order": 2
       },
       {
