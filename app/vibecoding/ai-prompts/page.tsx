@@ -9,6 +9,7 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { buttonClasses } from "@/components/ui/button";
 import { CopyButton } from "@/components/ui/copy-button";
 import { Icon } from "@/components/ui/icon";
+import { AI_PROMPT_ASSETS } from "@/lib/ai-prompts";
 import { DOCS_TREE, PLAYBOOK_PHASES, PLAYBOOK_STEPS } from "@/lib/vibecoding";
 import { cn } from "@/lib/utils/cn";
 
@@ -48,6 +49,13 @@ const RULES = [
   "Keep every generated document in docs/ and commit it with the code.",
   "Review at each phase boundary before feeding the next prompt.",
 ];
+
+const PLAYBOOK_PREVIEWS: Record<string, string> = Object.fromEntries(
+  AI_PROMPT_ASSETS.filter((asset) => asset.category === "guardrails").map((asset) => [
+    asset.fileName,
+    asset.html.replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>\s*/, ""),
+  ])
+);
 
 export default function VibeCodingPage() {
   return (
@@ -246,7 +254,7 @@ export default function VibeCodingPage() {
           <CopySequenceButton count={PLAYBOOK_STEPS.length} />
         </div>
 
-        <VibePlaybook />
+        <VibePlaybook previews={PLAYBOOK_PREVIEWS} />
       </section>
     </div>
   );

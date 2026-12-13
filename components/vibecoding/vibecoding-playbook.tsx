@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Icon } from "@/components/ui/icon";
 import { SearchInput } from "@/components/ui/search-input";
+import { LessonInteractions } from "@/components/topics/lesson-interactions";
 import { normalizeSearchText } from "@/lib/content/search";
 import {
   PLAYBOOK_PHASES,
@@ -17,6 +18,9 @@ import {
 import { cn } from "@/lib/utils/cn";
 
 type PhaseFilter = "all" | PlaybookPhaseKey;
+type PromptView = "preview" | "raw";
+
+const NO_DIAGRAMS: never[] = [];
 
 const PHASE_COUNTS = PLAYBOOK_PHASES.map((phase) => ({
   phase,
@@ -111,12 +115,20 @@ function StepCard({
   step,
   open,
   onToggle,
+  previewHtml,
+  mode,
+  onModeChange,
 }: {
   step: PlaybookStep;
   open: boolean;
   onToggle: () => void;
+  previewHtml?: string;
+  mode: PromptView;
+  onModeChange: (mode: PromptView) => void;
 }) {
   const phase = getPhase(step.phase);
+  const previewId = `${step.id}-preview`;
+  const activeMode: PromptView = previewHtml ? mode : "raw";
 
   return (
     <article
@@ -196,10 +208,44 @@ function StepCard({
         >
           <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_15rem]">
             <div className="min-w-0">
-              <div className="flex items-center justify-between gap-2 pb-2">
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
-                  Copy-ready prompt
-                </p>
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-2">
+                <div className="flex items-center gap-1 rounded-lg border border-border bg-surface p-1">
+                  <button
+                    type="button"
+                    onClick={() => onModeChange("preview")}
+                    aria-pressed={activeMode === "preview"}
+                    disabled={!previewHtml}
+                    className={cn(
+                      "inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-[13px] font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70",
+                      activeMode === "preview"
+                        ? "bg-accent/10 text-foreground"
+                        : "text-muted hover:bg-surface-2 hover:text-foreground"
+                    )}
+                  >
+                    <Icon
+                      name="Eye"
+                      className={cn("size-3.5", activeMode === "preview" && "text-accent")}
+                    />
+                    Preview
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onModeChange("raw")}
+                    aria-pressed={activeMode === "raw"}
+                    className={cn(
+                      "inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70",
+                      activeMode === "raw"
+                        ? "bg-accent/10 text-foreground"
+                        : "text-muted hover:bg-surface-2 hover:text-foreground"
+                    )}
+                  >
+                    <Icon
+                      name="Code2"
+                      className={cn("size-3.5", activeMode === "raw" && "text-accent")}
+                    />
+                    Raw
+                  </button>
+                </div>
                 <PlaybookCopyButton
                   value={step.prompt}
                   label="Copy"
@@ -207,9 +253,21 @@ function StepCard({
                   ariaLabel={`Copy prompt for step ${step.step}: ${step.title}`}
                 />
               </div>
-              <pre className="max-h-[28rem] overflow-auto whitespace-pre-wrap break-words rounded-lg border border-border bg-background/60 p-4 font-mono text-[13px] leading-6 text-muted-strong">
-                {step.prompt}
-              </pre>
+
+              {activeMode === "preview" && previewHtml ? (
+                <>
+                  <article
+                    id={previewId}
+                    className="lesson-article max-h-[28rem] overflow-auto rounded-lg border border-border bg-background/60 p-4"
+                    dangerouslySetInnerHTML={{ __html: previewHtml }}
+                  />
+                  <LessonInteractions articleId={previewId} diagrams={NO_DIAGRAMS} />
+                </>
+              ) : (
+                <pre className="max-h-[28rem] overflow-auto whitespace-pre-wrap break-words rounded-lg border border-border bg-background/60 p-4 font-mono text-[13px] leading-6 text-muted-strong">
+                  {step.prompt}
+                </pre>
+              )}
             </div>
 
             <aside className="space-y-2.5">
@@ -254,10 +312,11 @@ function StepCard({
   );
 }
 
-export function VibePlaybook() {
+export function VibePlaybook({ previews }: { previews?: Record<string, string> }) {
   const [query, setQuery] = useState("");
   const [phase, setPhase] = useState<PhaseFilter>("all");
   const [activeStep, setActiveStep] = useState(PLAYBOOK_STEPS[0]?.id ?? "");
+  const [modes, setModes] = useState<Record<string, PromptView>>({});
   const [expanded, setExpanded] = useState<Set<string>>(
     () => new Set(PLAYBOOK_STEPS[0] ? [PLAYBOOK_STEPS[0].id] : [])
   );
@@ -496,6 +555,11 @@ export function VibePlaybook() {
                 step={step}
                 open={expanded.has(step.id)}
                 onToggle={() => toggleStep(step.id)}
+                previewHtml={previews?.[step.fileName]}
+                mode={modes[step.id] ?? "preview"}
+                onModeChange={(mode) =>
+                  setModes((current) => ({ ...current, [step.id]: mode }))
+                }
               />
             ))}
           </div>
