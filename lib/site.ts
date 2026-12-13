@@ -52,6 +52,12 @@ export const NAV_SECTIONS: NavSection[] = [
         description: "Complete LLD/HLD and production-scenario solutions.",
       },
       {
+        href: "/vibecoding",
+        label: "Vibe Coding",
+        icon: "Sparkles",
+        description: "15 copy-ready prompts for spec-driven AI builds.",
+      },
+      {
         href: "/commands",
         label: "Commands",
         icon: "Terminal",

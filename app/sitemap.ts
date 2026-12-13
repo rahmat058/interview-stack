@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/questions",
     "/questions/library",
     "/system-design",
+    "/vibecoding",
     "/commands",
     "/progress",
     "/roadmap",
