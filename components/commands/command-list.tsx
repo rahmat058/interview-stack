@@ -81,7 +81,7 @@ function groupFor(entry: CommandEntry): GroupKey {
 
 function RiskBadge({ risk }: { risk: ReturnType<typeof getCommandRisk> }) {
   if (!risk) {
-    return <span className="hidden text-xs text-muted/50 md:inline">—</span>;
+    return <span className="hidden text-[13px] text-muted/50 md:inline">—</span>;
   }
 
   return (
@@ -104,13 +104,13 @@ function CommandRow({ entry }: { entry: CommandEntry }) {
     >
       <div className={cn("flex flex-col gap-2 md:grid", ROW_GRID)}>
         <div className="flex min-w-0 items-center gap-2">
-          <span className="select-none font-mono text-sm text-muted">$</span>
-          <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-[13px] leading-5 text-accent">
+          <span className="select-none font-mono text-[15px] text-muted">$</span>
+          <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-xs font-bold leading-6 text-accent">
             {command}
           </code>
         </div>
 
-        <p className="text-xs leading-5 text-muted">
+        <p className="text-[13px] leading-6 text-muted">
           {hint ??
             "What does this command do? Open the study sheet and write your own explanation."}
         </p>
@@ -122,7 +122,7 @@ function CommandRow({ entry }: { entry: CommandEntry }) {
         <div className="flex items-center gap-2 md:justify-end">
           <Link
             href={`/topics/${entry.item.topicSlug}`}
-            className="text-[11px] font-medium text-accent hover:underline"
+            className="text-xs font-medium text-accent hover:underline"
           >
             Study sheet
           </Link>
@@ -151,15 +151,15 @@ function CommandTable({
         <span className="flex size-7 items-center justify-center rounded-md border accent-border accent-bg accent-text">
           <Icon name={group.icon} className="size-3.5" />
         </span>
-        <h2 className="text-sm font-semibold text-foreground">{group.title}</h2>
-        <span className="font-mono text-[11px] text-muted">
+        <h2 className="text-[15px] font-semibold text-foreground">{group.title}</h2>
+        <span className="font-mono text-xs text-muted">
           {formatNumber(entries.length)}
         </span>
       </div>
 
       <div
         className={cn(
-          "hidden border-b border-border bg-surface-2/50 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted md:grid",
+          "hidden border-b border-border bg-surface-2/50 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted md:grid",
           ROW_GRID
         )}
       >
