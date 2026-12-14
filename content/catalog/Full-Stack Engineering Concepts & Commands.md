@@ -183,3 +183,58 @@
 24. `kubectl drain <node>`  
 25. `kubectl apply -k <dir>`  
 26. `kubectl create namespace <name>`
+
+---
+
+## 7\. Essential k6 Load Testing Commands
+
+1. `k6 version`  
+2. `k6 new`  
+3. `k6 run script.js`  
+4. `k6 run --vus 50 --duration 30s script.js`  
+5. `k6 run --iterations 100 script.js`  
+6. `k6 run -e BASE_URL=https://api.example.com script.js`  
+7. `k6 run --out json=results.json script.js`  
+8. `k6 run --out experimental-prometheus-rw script.js`  
+9. `k6 inspect script.js`  
+10. `k6 archive script.js`  
+11. `k6 cloud run script.js`  
+12. `k6 login cloud --token <token>`  
+
+---
+
+## 8\. Essential PM2 Process Manager Commands
+
+1. `pm2 start app.js`  
+2. `pm2 start app.js --name api`  
+3. `pm2 start npm --name web -- run start`  
+4. `pm2 list`  
+5. `pm2 status`  
+6. `pm2 monit`  
+7. `pm2 logs`  
+8. `pm2 logs api --lines 200`  
+9. `pm2 describe api`  
+10. `pm2 restart api`  
+11. `pm2 reload api`  
+12. `pm2 stop api`  
+13. `pm2 delete api`  
+14. `pm2 delete all`  
+15. `pm2 scale api 4`  
+16. `pm2 save`  
+17. `pm2 startup`  
+18. `pm2 resurrect`  
+19. `pm2 flush`  
+
+---
+
+## 9\. Essential Grafana Observability Commands
+
+1. `grafana cli --version`  
+2. `grafana server --config /etc/grafana/grafana.ini`  
+3. `grafana cli plugins list`  
+4. `grafana cli plugins install <plugin>`  
+5. `grafana cli plugins update-all`  
+6. `grafana cli admin reset-admin-password <password>`  
+7. `curl http://localhost:3000/api/health`  
+8. `curl -H "Authorization: Bearer <token>" http://localhost:3000/api/search`  
+9. `systemctl restart grafana-server`  

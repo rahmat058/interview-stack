@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-13T18:54:32.478Z",
+  "generatedAt": "2026-12-14T09:02:26.321Z",
   "totals": {
-    "catalogMcq": "20 / 655",
-    "lessonCoverage": "20 / 655",
+    "catalogMcq": "20 / 695",
+    "lessonCoverage": "20 / 695",
     "lessonBanks": "26 / 102",
-    "commandSheets": "0 / 111",
+    "commandSheets": "0 / 151",
     "topicAnswers": "0 / 110",
     "styleClean": "102 / 102"
   },
@@ -29,7 +29,7 @@
     },
     {
       "track": "full-stack-toolkit",
-      "topics": 176,
+      "topics": 216,
       "mcq": 0,
       "covered": 0
     },
@@ -31200,6 +31200,1846 @@
       ],
       "authored": false,
       "keywords": "kubectl create namespace <name>  command kubernetes commands full stack toolkit"
+    },
+    {
+      "slug": "k6-version",
+      "title": "k6 version",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does k6 version do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/k6-load-testing-commands",
+          "itemId": "full-stack-toolkit/k6-load-testing-commands/1",
+          "context": "k6 Load Testing Commands",
+          "href": "/tracks/full-stack-toolkit#k6-load-testing-commands"
+        }
+      ],
+      "related": [
+        "k6-archive-script-js",
+        "k6-cloud-run-script-js",
+        "k6-inspect-script-js",
+        "k6-login-cloud-token-token",
+        "k6-new",
+        "k6-run-e-base-url-https-api-example-com-script-js",
+        "k6-run-iterations-100-script-js",
+        "k6-run-out-experimental-prometheus-rw-script-js"
+      ],
+      "authored": false,
+      "keywords": "k6 version  command k6 load testing commands full stack toolkit"
+    },
+    {
+      "slug": "k6-new",
+      "title": "k6 new",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does k6 new do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/k6-load-testing-commands",
+          "itemId": "full-stack-toolkit/k6-load-testing-commands/2",
+          "context": "k6 Load Testing Commands",
+          "href": "/tracks/full-stack-toolkit#k6-load-testing-commands"
+        }
+      ],
+      "related": [
+        "k6-archive-script-js",
+        "k6-cloud-run-script-js",
+        "k6-inspect-script-js",
+        "k6-login-cloud-token-token",
+        "k6-run-e-base-url-https-api-example-com-script-js",
+        "k6-run-iterations-100-script-js",
+        "k6-run-out-experimental-prometheus-rw-script-js",
+        "k6-run-out-json-results-json-script-js"
+      ],
+      "authored": false,
+      "keywords": "k6 new  command k6 load testing commands full stack toolkit"
+    },
+    {
+      "slug": "k6-run-script-js",
+      "title": "k6 run script.js",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does k6 run script.js do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/k6-load-testing-commands",
+          "itemId": "full-stack-toolkit/k6-load-testing-commands/3",
+          "context": "k6 Load Testing Commands",
+          "href": "/tracks/full-stack-toolkit#k6-load-testing-commands"
+        }
+      ],
+      "related": [
+        "k6-cloud-run-script-js",
+        "k6-run-e-base-url-https-api-example-com-script-js",
+        "k6-run-iterations-100-script-js",
+        "k6-run-out-experimental-prometheus-rw-script-js",
+        "k6-run-out-json-results-json-script-js",
+        "k6-run-vus-50-duration-30s-script-js",
+        "k6-archive-script-js",
+        "k6-inspect-script-js"
+      ],
+      "authored": false,
+      "keywords": "k6 run script.js  command k6 load testing commands full stack toolkit"
+    },
+    {
+      "slug": "k6-run-vus-50-duration-30s-script-js",
+      "title": "k6 run --vus 50 --duration 30s script.js",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does k6 run --vus 50 --duration 30s script.js do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/k6-load-testing-commands",
+          "itemId": "full-stack-toolkit/k6-load-testing-commands/4",
+          "context": "k6 Load Testing Commands",
+          "href": "/tracks/full-stack-toolkit#k6-load-testing-commands"
+        }
+      ],
+      "related": [
+        "k6-cloud-run-script-js",
+        "k6-run-e-base-url-https-api-example-com-script-js",
+        "k6-run-iterations-100-script-js",
+        "k6-run-out-experimental-prometheus-rw-script-js",
+        "k6-run-out-json-results-json-script-js",
+        "k6-run-script-js",
+        "k6-archive-script-js",
+        "k6-inspect-script-js"
+      ],
+      "authored": false,
+      "keywords": "k6 run --vus 50 --duration 30s script.js  command k6 load testing commands full stack toolkit"
+    },
+    {
+      "slug": "k6-run-iterations-100-script-js",
+      "title": "k6 run --iterations 100 script.js",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does k6 run --iterations 100 script.js do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/k6-load-testing-commands",
+          "itemId": "full-stack-toolkit/k6-load-testing-commands/5",
+          "context": "k6 Load Testing Commands",
+          "href": "/tracks/full-stack-toolkit#k6-load-testing-commands"
+        }
+      ],
+      "related": [
+        "k6-cloud-run-script-js",
+        "k6-run-e-base-url-https-api-example-com-script-js",
+        "k6-run-out-experimental-prometheus-rw-script-js",
+        "k6-run-out-json-results-json-script-js",
+        "k6-run-script-js",
+        "k6-run-vus-50-duration-30s-script-js",
+        "k6-archive-script-js",
+        "k6-inspect-script-js"
+      ],
+      "authored": false,
+      "keywords": "k6 run --iterations 100 script.js  command k6 load testing commands full stack toolkit"
+    },
+    {
+      "slug": "k6-run-e-base-url-https-api-example-com-script-js",
+      "title": "k6 run -e BASE_URL=https://api.example.com script.js",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does k6 run -e BASE_URL=https://api.example.com script.js do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/k6-load-testing-commands",
+          "itemId": "full-stack-toolkit/k6-load-testing-commands/6",
+          "context": "k6 Load Testing Commands",
+          "href": "/tracks/full-stack-toolkit#k6-load-testing-commands"
+        }
+      ],
+      "related": [
+        "k6-cloud-run-script-js",
+        "k6-run-iterations-100-script-js",
+        "k6-run-out-experimental-prometheus-rw-script-js",
+        "k6-run-out-json-results-json-script-js",
+        "k6-run-script-js",
+        "k6-run-vus-50-duration-30s-script-js",
+        "k6-archive-script-js",
+        "k6-inspect-script-js"
+      ],
+      "authored": false,
+      "keywords": "k6 run -e base_url=https://api.example.com script.js  command k6 load testing commands full stack toolkit"
+    },
+    {
+      "slug": "k6-run-out-json-results-json-script-js",
+      "title": "k6 run --out json=results.json script.js",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does k6 run --out json=results.json script.js do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/k6-load-testing-commands",
+          "itemId": "full-stack-toolkit/k6-load-testing-commands/7",
+          "context": "k6 Load Testing Commands",
+          "href": "/tracks/full-stack-toolkit#k6-load-testing-commands"
+        }
+      ],
+      "related": [
+        "k6-run-out-experimental-prometheus-rw-script-js",
+        "k6-cloud-run-script-js",
+        "k6-run-e-base-url-https-api-example-com-script-js",
+        "k6-run-iterations-100-script-js",
+        "k6-run-script-js",
+        "k6-run-vus-50-duration-30s-script-js",
+        "k6-archive-script-js",
+        "k6-inspect-script-js"
+      ],
+      "authored": false,
+      "keywords": "k6 run --out json=results.json script.js  command k6 load testing commands full stack toolkit"
+    },
+    {
+      "slug": "k6-run-out-experimental-prometheus-rw-script-js",
+      "title": "k6 run --out experimental-prometheus-rw script.js",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does k6 run --out experimental-prometheus-rw script.js do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/k6-load-testing-commands",
+          "itemId": "full-stack-toolkit/k6-load-testing-commands/8",
+          "context": "k6 Load Testing Commands",
+          "href": "/tracks/full-stack-toolkit#k6-load-testing-commands"
+        }
+      ],
+      "related": [
+        "k6-run-out-json-results-json-script-js",
+        "k6-cloud-run-script-js",
+        "k6-run-e-base-url-https-api-example-com-script-js",
+        "k6-run-iterations-100-script-js",
+        "k6-run-script-js",
+        "k6-run-vus-50-duration-30s-script-js",
+        "k6-archive-script-js",
+        "k6-inspect-script-js"
+      ],
+      "authored": false,
+      "keywords": "k6 run --out experimental-prometheus-rw script.js  command k6 load testing commands full stack toolkit"
+    },
+    {
+      "slug": "k6-inspect-script-js",
+      "title": "k6 inspect script.js",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does k6 inspect script.js do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/k6-load-testing-commands",
+          "itemId": "full-stack-toolkit/k6-load-testing-commands/9",
+          "context": "k6 Load Testing Commands",
+          "href": "/tracks/full-stack-toolkit#k6-load-testing-commands"
+        }
+      ],
+      "related": [
+        "k6-archive-script-js",
+        "k6-cloud-run-script-js",
+        "k6-run-e-base-url-https-api-example-com-script-js",
+        "k6-run-iterations-100-script-js",
+        "k6-run-out-experimental-prometheus-rw-script-js",
+        "k6-run-out-json-results-json-script-js",
+        "k6-run-script-js",
+        "k6-run-vus-50-duration-30s-script-js"
+      ],
+      "authored": false,
+      "keywords": "k6 inspect script.js  command k6 load testing commands full stack toolkit"
+    },
+    {
+      "slug": "k6-archive-script-js",
+      "title": "k6 archive script.js",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does k6 archive script.js do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/k6-load-testing-commands",
+          "itemId": "full-stack-toolkit/k6-load-testing-commands/10",
+          "context": "k6 Load Testing Commands",
+          "href": "/tracks/full-stack-toolkit#k6-load-testing-commands"
+        }
+      ],
+      "related": [
+        "k6-cloud-run-script-js",
+        "k6-inspect-script-js",
+        "k6-run-e-base-url-https-api-example-com-script-js",
+        "k6-run-iterations-100-script-js",
+        "k6-run-out-experimental-prometheus-rw-script-js",
+        "k6-run-out-json-results-json-script-js",
+        "k6-run-script-js",
+        "k6-run-vus-50-duration-30s-script-js"
+      ],
+      "authored": false,
+      "keywords": "k6 archive script.js  command k6 load testing commands full stack toolkit"
+    },
+    {
+      "slug": "k6-cloud-run-script-js",
+      "title": "k6 cloud run script.js",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does k6 cloud run script.js do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/k6-load-testing-commands",
+          "itemId": "full-stack-toolkit/k6-load-testing-commands/11",
+          "context": "k6 Load Testing Commands",
+          "href": "/tracks/full-stack-toolkit#k6-load-testing-commands"
+        }
+      ],
+      "related": [
+        "k6-run-e-base-url-https-api-example-com-script-js",
+        "k6-run-iterations-100-script-js",
+        "k6-run-out-experimental-prometheus-rw-script-js",
+        "k6-run-out-json-results-json-script-js",
+        "k6-run-script-js",
+        "k6-run-vus-50-duration-30s-script-js",
+        "k6-archive-script-js",
+        "k6-inspect-script-js"
+      ],
+      "authored": false,
+      "keywords": "k6 cloud run script.js  command k6 load testing commands full stack toolkit"
+    },
+    {
+      "slug": "k6-login-cloud-token-token",
+      "title": "k6 login cloud --token <token>",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does k6 login cloud --token <token> do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/k6-load-testing-commands",
+          "itemId": "full-stack-toolkit/k6-load-testing-commands/12",
+          "context": "k6 Load Testing Commands",
+          "href": "/tracks/full-stack-toolkit#k6-load-testing-commands"
+        }
+      ],
+      "related": [
+        "k6-cloud-run-script-js",
+        "k6-archive-script-js",
+        "k6-inspect-script-js",
+        "k6-new",
+        "k6-run-e-base-url-https-api-example-com-script-js",
+        "k6-run-iterations-100-script-js",
+        "k6-run-out-experimental-prometheus-rw-script-js",
+        "k6-run-out-json-results-json-script-js"
+      ],
+      "authored": false,
+      "keywords": "k6 login cloud --token <token>  command k6 load testing commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-start-app-js",
+      "title": "pm2 start app.js",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 start app.js do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/1",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-start-app-js-name-api",
+        "pm2-start-npm-name-web-run-start",
+        "pm2-delete-all",
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-flush",
+        "pm2-list",
+        "pm2-logs"
+      ],
+      "authored": false,
+      "keywords": "pm2 start app.js  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-start-app-js-name-api",
+      "title": "pm2 start app.js --name api",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 start app.js --name api do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/2",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-start-app-js",
+        "pm2-start-npm-name-web-run-start",
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-logs-api-lines-200",
+        "pm2-reload-api",
+        "pm2-restart-api",
+        "pm2-scale-api-4"
+      ],
+      "authored": false,
+      "keywords": "pm2 start app.js --name api  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-start-npm-name-web-run-start",
+      "title": "pm2 start npm --name web -- run start",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 start npm --name web -- run start do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/3",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-start-app-js-name-api",
+        "pm2-start-app-js",
+        "pm2-delete-all",
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-flush",
+        "pm2-list",
+        "pm2-logs"
+      ],
+      "authored": false,
+      "keywords": "pm2 start npm --name web -- run start  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-list",
+      "title": "pm2 list",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 list do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/4",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-delete-all",
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-flush",
+        "pm2-logs",
+        "pm2-logs-api-lines-200",
+        "pm2-monit",
+        "pm2-reload-api"
+      ],
+      "authored": false,
+      "keywords": "pm2 list  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-status",
+      "title": "pm2 status",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 status do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/5",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-delete-all",
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-flush",
+        "pm2-list",
+        "pm2-logs",
+        "pm2-logs-api-lines-200",
+        "pm2-monit"
+      ],
+      "authored": false,
+      "keywords": "pm2 status  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-monit",
+      "title": "pm2 monit",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 monit do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/6",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-delete-all",
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-flush",
+        "pm2-list",
+        "pm2-logs",
+        "pm2-logs-api-lines-200",
+        "pm2-reload-api"
+      ],
+      "authored": false,
+      "keywords": "pm2 monit  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-logs",
+      "title": "pm2 logs",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 logs do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/7",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-logs-api-lines-200",
+        "pm2-delete-all",
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-flush",
+        "pm2-list",
+        "pm2-monit",
+        "pm2-reload-api"
+      ],
+      "authored": false,
+      "keywords": "pm2 logs  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-logs-api-lines-200",
+      "title": "pm2 logs api --lines 200",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 logs api --lines 200 do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/8",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-logs",
+        "pm2-reload-api",
+        "pm2-restart-api",
+        "pm2-scale-api-4",
+        "pm2-start-app-js-name-api",
+        "pm2-stop-api"
+      ],
+      "authored": false,
+      "keywords": "pm2 logs api --lines 200  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-describe-api",
+      "title": "pm2 describe api",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 describe api do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/9",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-delete-api",
+        "pm2-logs-api-lines-200",
+        "pm2-reload-api",
+        "pm2-restart-api",
+        "pm2-scale-api-4",
+        "pm2-start-app-js-name-api",
+        "pm2-stop-api",
+        "pm2-delete-all"
+      ],
+      "authored": false,
+      "keywords": "pm2 describe api  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-restart-api",
+      "title": "pm2 restart api",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 restart api do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/10",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-logs-api-lines-200",
+        "pm2-reload-api",
+        "pm2-scale-api-4",
+        "pm2-start-app-js-name-api",
+        "pm2-stop-api",
+        "pm2-delete-all"
+      ],
+      "authored": false,
+      "keywords": "pm2 restart api  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-reload-api",
+      "title": "pm2 reload api",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 reload api do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/11",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-logs-api-lines-200",
+        "pm2-restart-api",
+        "pm2-scale-api-4",
+        "pm2-start-app-js-name-api",
+        "pm2-stop-api",
+        "pm2-delete-all"
+      ],
+      "authored": false,
+      "keywords": "pm2 reload api  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-stop-api",
+      "title": "pm2 stop api",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 stop api do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/12",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-logs-api-lines-200",
+        "pm2-reload-api",
+        "pm2-restart-api",
+        "pm2-scale-api-4",
+        "pm2-start-app-js-name-api",
+        "pm2-delete-all"
+      ],
+      "authored": false,
+      "keywords": "pm2 stop api  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-delete-api",
+      "title": "pm2 delete api",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 delete api do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/13",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-delete-all",
+        "pm2-describe-api",
+        "pm2-logs-api-lines-200",
+        "pm2-reload-api",
+        "pm2-restart-api",
+        "pm2-scale-api-4",
+        "pm2-start-app-js-name-api",
+        "pm2-stop-api"
+      ],
+      "authored": false,
+      "keywords": "pm2 delete api  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-delete-all",
+      "title": "pm2 delete all",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 delete all do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/14",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-flush",
+        "pm2-list",
+        "pm2-logs",
+        "pm2-logs-api-lines-200",
+        "pm2-monit",
+        "pm2-reload-api"
+      ],
+      "authored": false,
+      "keywords": "pm2 delete all  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-scale-api-4",
+      "title": "pm2 scale api 4",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 scale api 4 do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/15",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-logs-api-lines-200",
+        "pm2-reload-api",
+        "pm2-restart-api",
+        "pm2-start-app-js-name-api",
+        "pm2-stop-api",
+        "pm2-delete-all"
+      ],
+      "authored": false,
+      "keywords": "pm2 scale api 4  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-save",
+      "title": "pm2 save",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 save do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/16",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-delete-all",
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-flush",
+        "pm2-list",
+        "pm2-logs",
+        "pm2-logs-api-lines-200",
+        "pm2-monit"
+      ],
+      "authored": false,
+      "keywords": "pm2 save  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-startup",
+      "title": "pm2 startup",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 startup do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/17",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-delete-all",
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-flush",
+        "pm2-list",
+        "pm2-logs",
+        "pm2-logs-api-lines-200",
+        "pm2-monit"
+      ],
+      "authored": false,
+      "keywords": "pm2 startup  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-resurrect",
+      "title": "pm2 resurrect",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 resurrect do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/18",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-delete-all",
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-flush",
+        "pm2-list",
+        "pm2-logs",
+        "pm2-logs-api-lines-200",
+        "pm2-monit"
+      ],
+      "authored": false,
+      "keywords": "pm2 resurrect  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-flush",
+      "title": "pm2 flush",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 flush do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/19",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-delete-all",
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-list",
+        "pm2-logs",
+        "pm2-logs-api-lines-200",
+        "pm2-monit",
+        "pm2-reload-api"
+      ],
+      "authored": false,
+      "keywords": "pm2 flush  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "grafana-cli-version",
+      "title": "grafana cli --version",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does grafana cli --version do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/grafana-observability-commands",
+          "itemId": "full-stack-toolkit/grafana-observability-commands/1",
+          "context": "Grafana Observability Commands",
+          "href": "/tracks/full-stack-toolkit#grafana-observability-commands"
+        }
+      ],
+      "related": [
+        "grafana-cli-admin-reset-admin-password-password",
+        "grafana-cli-plugins-install-plugin",
+        "grafana-cli-plugins-list",
+        "grafana-cli-plugins-update-all",
+        "grafana-server-config-etc-grafana-grafana-ini",
+        "systemctl-restart-grafana-server",
+        "curl-h-authorization-bearer-token-http-localhost-3000-api-search",
+        "curl-http-localhost-3000-api-health"
+      ],
+      "authored": false,
+      "keywords": "grafana cli --version  command grafana observability commands full stack toolkit"
+    },
+    {
+      "slug": "grafana-server-config-etc-grafana-grafana-ini",
+      "title": "grafana server --config /etc/grafana/grafana.ini",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does grafana server --config /etc/grafana/grafana.ini do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/grafana-observability-commands",
+          "itemId": "full-stack-toolkit/grafana-observability-commands/2",
+          "context": "Grafana Observability Commands",
+          "href": "/tracks/full-stack-toolkit#grafana-observability-commands"
+        }
+      ],
+      "related": [
+        "systemctl-restart-grafana-server",
+        "grafana-cli-admin-reset-admin-password-password",
+        "grafana-cli-plugins-install-plugin",
+        "grafana-cli-plugins-list",
+        "grafana-cli-plugins-update-all",
+        "grafana-cli-version",
+        "curl-h-authorization-bearer-token-http-localhost-3000-api-search",
+        "curl-http-localhost-3000-api-health"
+      ],
+      "authored": false,
+      "keywords": "grafana server --config /etc/grafana/grafana.ini  command grafana observability commands full stack toolkit"
+    },
+    {
+      "slug": "grafana-cli-plugins-list",
+      "title": "grafana cli plugins list",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does grafana cli plugins list do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/grafana-observability-commands",
+          "itemId": "full-stack-toolkit/grafana-observability-commands/3",
+          "context": "Grafana Observability Commands",
+          "href": "/tracks/full-stack-toolkit#grafana-observability-commands"
+        }
+      ],
+      "related": [
+        "grafana-cli-plugins-install-plugin",
+        "grafana-cli-plugins-update-all",
+        "grafana-cli-admin-reset-admin-password-password",
+        "grafana-cli-version",
+        "grafana-server-config-etc-grafana-grafana-ini",
+        "systemctl-restart-grafana-server",
+        "curl-h-authorization-bearer-token-http-localhost-3000-api-search",
+        "curl-http-localhost-3000-api-health"
+      ],
+      "authored": false,
+      "keywords": "grafana cli plugins list  command grafana observability commands full stack toolkit"
+    },
+    {
+      "slug": "grafana-cli-plugins-install-plugin",
+      "title": "grafana cli plugins install <plugin>",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does grafana cli plugins install <plugin> do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/grafana-observability-commands",
+          "itemId": "full-stack-toolkit/grafana-observability-commands/4",
+          "context": "Grafana Observability Commands",
+          "href": "/tracks/full-stack-toolkit#grafana-observability-commands"
+        }
+      ],
+      "related": [
+        "grafana-cli-plugins-list",
+        "grafana-cli-plugins-update-all",
+        "grafana-cli-admin-reset-admin-password-password",
+        "grafana-cli-version",
+        "grafana-server-config-etc-grafana-grafana-ini",
+        "systemctl-restart-grafana-server",
+        "curl-h-authorization-bearer-token-http-localhost-3000-api-search",
+        "curl-http-localhost-3000-api-health"
+      ],
+      "authored": false,
+      "keywords": "grafana cli plugins install <plugin>  command grafana observability commands full stack toolkit"
+    },
+    {
+      "slug": "grafana-cli-plugins-update-all",
+      "title": "grafana cli plugins update-all",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does grafana cli plugins update-all do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/grafana-observability-commands",
+          "itemId": "full-stack-toolkit/grafana-observability-commands/5",
+          "context": "Grafana Observability Commands",
+          "href": "/tracks/full-stack-toolkit#grafana-observability-commands"
+        }
+      ],
+      "related": [
+        "grafana-cli-plugins-install-plugin",
+        "grafana-cli-plugins-list",
+        "grafana-cli-admin-reset-admin-password-password",
+        "grafana-cli-version",
+        "grafana-server-config-etc-grafana-grafana-ini",
+        "systemctl-restart-grafana-server",
+        "curl-h-authorization-bearer-token-http-localhost-3000-api-search",
+        "curl-http-localhost-3000-api-health"
+      ],
+      "authored": false,
+      "keywords": "grafana cli plugins update-all  command grafana observability commands full stack toolkit"
+    },
+    {
+      "slug": "grafana-cli-admin-reset-admin-password-password",
+      "title": "grafana cli admin reset-admin-password <password>",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does grafana cli admin reset-admin-password <password> do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/grafana-observability-commands",
+          "itemId": "full-stack-toolkit/grafana-observability-commands/6",
+          "context": "Grafana Observability Commands",
+          "href": "/tracks/full-stack-toolkit#grafana-observability-commands"
+        }
+      ],
+      "related": [
+        "grafana-cli-plugins-install-plugin",
+        "grafana-cli-plugins-list",
+        "grafana-cli-plugins-update-all",
+        "grafana-cli-version",
+        "grafana-server-config-etc-grafana-grafana-ini",
+        "systemctl-restart-grafana-server",
+        "curl-h-authorization-bearer-token-http-localhost-3000-api-search",
+        "curl-http-localhost-3000-api-health"
+      ],
+      "authored": false,
+      "keywords": "grafana cli admin reset-admin-password <password>  command grafana observability commands full stack toolkit"
+    },
+    {
+      "slug": "curl-http-localhost-3000-api-health",
+      "title": "curl http://localhost:3000/api/health",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does curl http://localhost:3000/api/health do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/grafana-observability-commands",
+          "itemId": "full-stack-toolkit/grafana-observability-commands/7",
+          "context": "Grafana Observability Commands",
+          "href": "/tracks/full-stack-toolkit#grafana-observability-commands"
+        }
+      ],
+      "related": [
+        "curl-h-authorization-bearer-token-http-localhost-3000-api-search",
+        "grafana-cli-admin-reset-admin-password-password",
+        "grafana-cli-plugins-install-plugin",
+        "grafana-cli-plugins-list",
+        "grafana-cli-plugins-update-all",
+        "grafana-cli-version",
+        "grafana-server-config-etc-grafana-grafana-ini",
+        "systemctl-restart-grafana-server"
+      ],
+      "authored": false,
+      "keywords": "curl http://localhost:3000/api/health  command grafana observability commands full stack toolkit"
+    },
+    {
+      "slug": "curl-h-authorization-bearer-token-http-localhost-3000-api-search",
+      "title": "curl -H \"Authorization: Bearer <token>\" http://localhost:3000/api/search",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does curl -H \"Authorization: Bearer <token>\" http://localhost:3000/api/search do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/grafana-observability-commands",
+          "itemId": "full-stack-toolkit/grafana-observability-commands/8",
+          "context": "Grafana Observability Commands",
+          "href": "/tracks/full-stack-toolkit#grafana-observability-commands"
+        }
+      ],
+      "related": [
+        "curl-http-localhost-3000-api-health",
+        "grafana-cli-admin-reset-admin-password-password",
+        "grafana-cli-plugins-install-plugin",
+        "grafana-cli-plugins-list",
+        "grafana-cli-plugins-update-all",
+        "grafana-cli-version",
+        "grafana-server-config-etc-grafana-grafana-ini",
+        "systemctl-restart-grafana-server"
+      ],
+      "authored": false,
+      "keywords": "curl -h \"authorization: bearer <token>\" http://localhost:3000/api/search  command grafana observability commands full stack toolkit"
+    },
+    {
+      "slug": "systemctl-restart-grafana-server",
+      "title": "systemctl restart grafana-server",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does systemctl restart grafana-server do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/grafana-observability-commands",
+          "itemId": "full-stack-toolkit/grafana-observability-commands/9",
+          "context": "Grafana Observability Commands",
+          "href": "/tracks/full-stack-toolkit#grafana-observability-commands"
+        }
+      ],
+      "related": [
+        "grafana-server-config-etc-grafana-grafana-ini",
+        "grafana-cli-admin-reset-admin-password-password",
+        "grafana-cli-plugins-install-plugin",
+        "grafana-cli-plugins-list",
+        "grafana-cli-plugins-update-all",
+        "grafana-cli-version",
+        "curl-h-authorization-bearer-token-http-localhost-3000-api-search",
+        "curl-http-localhost-3000-api-health"
+      ],
+      "authored": false,
+      "keywords": "systemctl restart grafana-server  command grafana observability commands full stack toolkit"
     },
     {
       "slug": "consistency",
@@ -66384,6 +68224,1846 @@
       "keywords": "kubectl create namespace <name>  command kubernetes commands full stack toolkit"
     },
     {
+      "slug": "k6-version",
+      "title": "k6 version",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does k6 version do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/k6-load-testing-commands",
+          "itemId": "full-stack-toolkit/k6-load-testing-commands/1",
+          "context": "k6 Load Testing Commands",
+          "href": "/tracks/full-stack-toolkit#k6-load-testing-commands"
+        }
+      ],
+      "related": [
+        "k6-archive-script-js",
+        "k6-cloud-run-script-js",
+        "k6-inspect-script-js",
+        "k6-login-cloud-token-token",
+        "k6-new",
+        "k6-run-e-base-url-https-api-example-com-script-js",
+        "k6-run-iterations-100-script-js",
+        "k6-run-out-experimental-prometheus-rw-script-js"
+      ],
+      "authored": false,
+      "keywords": "k6 version  command k6 load testing commands full stack toolkit"
+    },
+    {
+      "slug": "k6-new",
+      "title": "k6 new",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does k6 new do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/k6-load-testing-commands",
+          "itemId": "full-stack-toolkit/k6-load-testing-commands/2",
+          "context": "k6 Load Testing Commands",
+          "href": "/tracks/full-stack-toolkit#k6-load-testing-commands"
+        }
+      ],
+      "related": [
+        "k6-archive-script-js",
+        "k6-cloud-run-script-js",
+        "k6-inspect-script-js",
+        "k6-login-cloud-token-token",
+        "k6-run-e-base-url-https-api-example-com-script-js",
+        "k6-run-iterations-100-script-js",
+        "k6-run-out-experimental-prometheus-rw-script-js",
+        "k6-run-out-json-results-json-script-js"
+      ],
+      "authored": false,
+      "keywords": "k6 new  command k6 load testing commands full stack toolkit"
+    },
+    {
+      "slug": "k6-run-script-js",
+      "title": "k6 run script.js",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does k6 run script.js do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/k6-load-testing-commands",
+          "itemId": "full-stack-toolkit/k6-load-testing-commands/3",
+          "context": "k6 Load Testing Commands",
+          "href": "/tracks/full-stack-toolkit#k6-load-testing-commands"
+        }
+      ],
+      "related": [
+        "k6-cloud-run-script-js",
+        "k6-run-e-base-url-https-api-example-com-script-js",
+        "k6-run-iterations-100-script-js",
+        "k6-run-out-experimental-prometheus-rw-script-js",
+        "k6-run-out-json-results-json-script-js",
+        "k6-run-vus-50-duration-30s-script-js",
+        "k6-archive-script-js",
+        "k6-inspect-script-js"
+      ],
+      "authored": false,
+      "keywords": "k6 run script.js  command k6 load testing commands full stack toolkit"
+    },
+    {
+      "slug": "k6-run-vus-50-duration-30s-script-js",
+      "title": "k6 run --vus 50 --duration 30s script.js",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does k6 run --vus 50 --duration 30s script.js do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/k6-load-testing-commands",
+          "itemId": "full-stack-toolkit/k6-load-testing-commands/4",
+          "context": "k6 Load Testing Commands",
+          "href": "/tracks/full-stack-toolkit#k6-load-testing-commands"
+        }
+      ],
+      "related": [
+        "k6-cloud-run-script-js",
+        "k6-run-e-base-url-https-api-example-com-script-js",
+        "k6-run-iterations-100-script-js",
+        "k6-run-out-experimental-prometheus-rw-script-js",
+        "k6-run-out-json-results-json-script-js",
+        "k6-run-script-js",
+        "k6-archive-script-js",
+        "k6-inspect-script-js"
+      ],
+      "authored": false,
+      "keywords": "k6 run --vus 50 --duration 30s script.js  command k6 load testing commands full stack toolkit"
+    },
+    {
+      "slug": "k6-run-iterations-100-script-js",
+      "title": "k6 run --iterations 100 script.js",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does k6 run --iterations 100 script.js do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/k6-load-testing-commands",
+          "itemId": "full-stack-toolkit/k6-load-testing-commands/5",
+          "context": "k6 Load Testing Commands",
+          "href": "/tracks/full-stack-toolkit#k6-load-testing-commands"
+        }
+      ],
+      "related": [
+        "k6-cloud-run-script-js",
+        "k6-run-e-base-url-https-api-example-com-script-js",
+        "k6-run-out-experimental-prometheus-rw-script-js",
+        "k6-run-out-json-results-json-script-js",
+        "k6-run-script-js",
+        "k6-run-vus-50-duration-30s-script-js",
+        "k6-archive-script-js",
+        "k6-inspect-script-js"
+      ],
+      "authored": false,
+      "keywords": "k6 run --iterations 100 script.js  command k6 load testing commands full stack toolkit"
+    },
+    {
+      "slug": "k6-run-e-base-url-https-api-example-com-script-js",
+      "title": "k6 run -e BASE_URL=https://api.example.com script.js",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does k6 run -e BASE_URL=https://api.example.com script.js do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/k6-load-testing-commands",
+          "itemId": "full-stack-toolkit/k6-load-testing-commands/6",
+          "context": "k6 Load Testing Commands",
+          "href": "/tracks/full-stack-toolkit#k6-load-testing-commands"
+        }
+      ],
+      "related": [
+        "k6-cloud-run-script-js",
+        "k6-run-iterations-100-script-js",
+        "k6-run-out-experimental-prometheus-rw-script-js",
+        "k6-run-out-json-results-json-script-js",
+        "k6-run-script-js",
+        "k6-run-vus-50-duration-30s-script-js",
+        "k6-archive-script-js",
+        "k6-inspect-script-js"
+      ],
+      "authored": false,
+      "keywords": "k6 run -e base_url=https://api.example.com script.js  command k6 load testing commands full stack toolkit"
+    },
+    {
+      "slug": "k6-run-out-json-results-json-script-js",
+      "title": "k6 run --out json=results.json script.js",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does k6 run --out json=results.json script.js do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/k6-load-testing-commands",
+          "itemId": "full-stack-toolkit/k6-load-testing-commands/7",
+          "context": "k6 Load Testing Commands",
+          "href": "/tracks/full-stack-toolkit#k6-load-testing-commands"
+        }
+      ],
+      "related": [
+        "k6-run-out-experimental-prometheus-rw-script-js",
+        "k6-cloud-run-script-js",
+        "k6-run-e-base-url-https-api-example-com-script-js",
+        "k6-run-iterations-100-script-js",
+        "k6-run-script-js",
+        "k6-run-vus-50-duration-30s-script-js",
+        "k6-archive-script-js",
+        "k6-inspect-script-js"
+      ],
+      "authored": false,
+      "keywords": "k6 run --out json=results.json script.js  command k6 load testing commands full stack toolkit"
+    },
+    {
+      "slug": "k6-run-out-experimental-prometheus-rw-script-js",
+      "title": "k6 run --out experimental-prometheus-rw script.js",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does k6 run --out experimental-prometheus-rw script.js do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/k6-load-testing-commands",
+          "itemId": "full-stack-toolkit/k6-load-testing-commands/8",
+          "context": "k6 Load Testing Commands",
+          "href": "/tracks/full-stack-toolkit#k6-load-testing-commands"
+        }
+      ],
+      "related": [
+        "k6-run-out-json-results-json-script-js",
+        "k6-cloud-run-script-js",
+        "k6-run-e-base-url-https-api-example-com-script-js",
+        "k6-run-iterations-100-script-js",
+        "k6-run-script-js",
+        "k6-run-vus-50-duration-30s-script-js",
+        "k6-archive-script-js",
+        "k6-inspect-script-js"
+      ],
+      "authored": false,
+      "keywords": "k6 run --out experimental-prometheus-rw script.js  command k6 load testing commands full stack toolkit"
+    },
+    {
+      "slug": "k6-inspect-script-js",
+      "title": "k6 inspect script.js",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does k6 inspect script.js do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/k6-load-testing-commands",
+          "itemId": "full-stack-toolkit/k6-load-testing-commands/9",
+          "context": "k6 Load Testing Commands",
+          "href": "/tracks/full-stack-toolkit#k6-load-testing-commands"
+        }
+      ],
+      "related": [
+        "k6-archive-script-js",
+        "k6-cloud-run-script-js",
+        "k6-run-e-base-url-https-api-example-com-script-js",
+        "k6-run-iterations-100-script-js",
+        "k6-run-out-experimental-prometheus-rw-script-js",
+        "k6-run-out-json-results-json-script-js",
+        "k6-run-script-js",
+        "k6-run-vus-50-duration-30s-script-js"
+      ],
+      "authored": false,
+      "keywords": "k6 inspect script.js  command k6 load testing commands full stack toolkit"
+    },
+    {
+      "slug": "k6-archive-script-js",
+      "title": "k6 archive script.js",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does k6 archive script.js do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/k6-load-testing-commands",
+          "itemId": "full-stack-toolkit/k6-load-testing-commands/10",
+          "context": "k6 Load Testing Commands",
+          "href": "/tracks/full-stack-toolkit#k6-load-testing-commands"
+        }
+      ],
+      "related": [
+        "k6-cloud-run-script-js",
+        "k6-inspect-script-js",
+        "k6-run-e-base-url-https-api-example-com-script-js",
+        "k6-run-iterations-100-script-js",
+        "k6-run-out-experimental-prometheus-rw-script-js",
+        "k6-run-out-json-results-json-script-js",
+        "k6-run-script-js",
+        "k6-run-vus-50-duration-30s-script-js"
+      ],
+      "authored": false,
+      "keywords": "k6 archive script.js  command k6 load testing commands full stack toolkit"
+    },
+    {
+      "slug": "k6-cloud-run-script-js",
+      "title": "k6 cloud run script.js",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does k6 cloud run script.js do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/k6-load-testing-commands",
+          "itemId": "full-stack-toolkit/k6-load-testing-commands/11",
+          "context": "k6 Load Testing Commands",
+          "href": "/tracks/full-stack-toolkit#k6-load-testing-commands"
+        }
+      ],
+      "related": [
+        "k6-run-e-base-url-https-api-example-com-script-js",
+        "k6-run-iterations-100-script-js",
+        "k6-run-out-experimental-prometheus-rw-script-js",
+        "k6-run-out-json-results-json-script-js",
+        "k6-run-script-js",
+        "k6-run-vus-50-duration-30s-script-js",
+        "k6-archive-script-js",
+        "k6-inspect-script-js"
+      ],
+      "authored": false,
+      "keywords": "k6 cloud run script.js  command k6 load testing commands full stack toolkit"
+    },
+    {
+      "slug": "k6-login-cloud-token-token",
+      "title": "k6 login cloud --token <token>",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does k6 login cloud --token <token> do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/k6-load-testing-commands",
+          "itemId": "full-stack-toolkit/k6-load-testing-commands/12",
+          "context": "k6 Load Testing Commands",
+          "href": "/tracks/full-stack-toolkit#k6-load-testing-commands"
+        }
+      ],
+      "related": [
+        "k6-cloud-run-script-js",
+        "k6-archive-script-js",
+        "k6-inspect-script-js",
+        "k6-new",
+        "k6-run-e-base-url-https-api-example-com-script-js",
+        "k6-run-iterations-100-script-js",
+        "k6-run-out-experimental-prometheus-rw-script-js",
+        "k6-run-out-json-results-json-script-js"
+      ],
+      "authored": false,
+      "keywords": "k6 login cloud --token <token>  command k6 load testing commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-start-app-js",
+      "title": "pm2 start app.js",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 start app.js do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/1",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-start-app-js-name-api",
+        "pm2-start-npm-name-web-run-start",
+        "pm2-delete-all",
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-flush",
+        "pm2-list",
+        "pm2-logs"
+      ],
+      "authored": false,
+      "keywords": "pm2 start app.js  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-start-app-js-name-api",
+      "title": "pm2 start app.js --name api",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 start app.js --name api do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/2",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-start-app-js",
+        "pm2-start-npm-name-web-run-start",
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-logs-api-lines-200",
+        "pm2-reload-api",
+        "pm2-restart-api",
+        "pm2-scale-api-4"
+      ],
+      "authored": false,
+      "keywords": "pm2 start app.js --name api  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-start-npm-name-web-run-start",
+      "title": "pm2 start npm --name web -- run start",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 start npm --name web -- run start do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/3",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-start-app-js-name-api",
+        "pm2-start-app-js",
+        "pm2-delete-all",
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-flush",
+        "pm2-list",
+        "pm2-logs"
+      ],
+      "authored": false,
+      "keywords": "pm2 start npm --name web -- run start  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-list",
+      "title": "pm2 list",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 list do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/4",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-delete-all",
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-flush",
+        "pm2-logs",
+        "pm2-logs-api-lines-200",
+        "pm2-monit",
+        "pm2-reload-api"
+      ],
+      "authored": false,
+      "keywords": "pm2 list  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-status",
+      "title": "pm2 status",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 status do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/5",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-delete-all",
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-flush",
+        "pm2-list",
+        "pm2-logs",
+        "pm2-logs-api-lines-200",
+        "pm2-monit"
+      ],
+      "authored": false,
+      "keywords": "pm2 status  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-monit",
+      "title": "pm2 monit",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 monit do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/6",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-delete-all",
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-flush",
+        "pm2-list",
+        "pm2-logs",
+        "pm2-logs-api-lines-200",
+        "pm2-reload-api"
+      ],
+      "authored": false,
+      "keywords": "pm2 monit  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-logs",
+      "title": "pm2 logs",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 logs do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/7",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-logs-api-lines-200",
+        "pm2-delete-all",
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-flush",
+        "pm2-list",
+        "pm2-monit",
+        "pm2-reload-api"
+      ],
+      "authored": false,
+      "keywords": "pm2 logs  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-logs-api-lines-200",
+      "title": "pm2 logs api --lines 200",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 logs api --lines 200 do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/8",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-logs",
+        "pm2-reload-api",
+        "pm2-restart-api",
+        "pm2-scale-api-4",
+        "pm2-start-app-js-name-api",
+        "pm2-stop-api"
+      ],
+      "authored": false,
+      "keywords": "pm2 logs api --lines 200  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-describe-api",
+      "title": "pm2 describe api",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 describe api do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/9",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-delete-api",
+        "pm2-logs-api-lines-200",
+        "pm2-reload-api",
+        "pm2-restart-api",
+        "pm2-scale-api-4",
+        "pm2-start-app-js-name-api",
+        "pm2-stop-api",
+        "pm2-delete-all"
+      ],
+      "authored": false,
+      "keywords": "pm2 describe api  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-restart-api",
+      "title": "pm2 restart api",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 restart api do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/10",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-logs-api-lines-200",
+        "pm2-reload-api",
+        "pm2-scale-api-4",
+        "pm2-start-app-js-name-api",
+        "pm2-stop-api",
+        "pm2-delete-all"
+      ],
+      "authored": false,
+      "keywords": "pm2 restart api  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-reload-api",
+      "title": "pm2 reload api",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 reload api do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/11",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-logs-api-lines-200",
+        "pm2-restart-api",
+        "pm2-scale-api-4",
+        "pm2-start-app-js-name-api",
+        "pm2-stop-api",
+        "pm2-delete-all"
+      ],
+      "authored": false,
+      "keywords": "pm2 reload api  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-stop-api",
+      "title": "pm2 stop api",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 stop api do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/12",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-logs-api-lines-200",
+        "pm2-reload-api",
+        "pm2-restart-api",
+        "pm2-scale-api-4",
+        "pm2-start-app-js-name-api",
+        "pm2-delete-all"
+      ],
+      "authored": false,
+      "keywords": "pm2 stop api  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-delete-api",
+      "title": "pm2 delete api",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 delete api do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/13",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-delete-all",
+        "pm2-describe-api",
+        "pm2-logs-api-lines-200",
+        "pm2-reload-api",
+        "pm2-restart-api",
+        "pm2-scale-api-4",
+        "pm2-start-app-js-name-api",
+        "pm2-stop-api"
+      ],
+      "authored": false,
+      "keywords": "pm2 delete api  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-delete-all",
+      "title": "pm2 delete all",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 delete all do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/14",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-flush",
+        "pm2-list",
+        "pm2-logs",
+        "pm2-logs-api-lines-200",
+        "pm2-monit",
+        "pm2-reload-api"
+      ],
+      "authored": false,
+      "keywords": "pm2 delete all  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-scale-api-4",
+      "title": "pm2 scale api 4",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 scale api 4 do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/15",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-logs-api-lines-200",
+        "pm2-reload-api",
+        "pm2-restart-api",
+        "pm2-start-app-js-name-api",
+        "pm2-stop-api",
+        "pm2-delete-all"
+      ],
+      "authored": false,
+      "keywords": "pm2 scale api 4  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-save",
+      "title": "pm2 save",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 save do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/16",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-delete-all",
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-flush",
+        "pm2-list",
+        "pm2-logs",
+        "pm2-logs-api-lines-200",
+        "pm2-monit"
+      ],
+      "authored": false,
+      "keywords": "pm2 save  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-startup",
+      "title": "pm2 startup",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 startup do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/17",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-delete-all",
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-flush",
+        "pm2-list",
+        "pm2-logs",
+        "pm2-logs-api-lines-200",
+        "pm2-monit"
+      ],
+      "authored": false,
+      "keywords": "pm2 startup  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-resurrect",
+      "title": "pm2 resurrect",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 resurrect do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/18",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-delete-all",
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-flush",
+        "pm2-list",
+        "pm2-logs",
+        "pm2-logs-api-lines-200",
+        "pm2-monit"
+      ],
+      "authored": false,
+      "keywords": "pm2 resurrect  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "pm2-flush",
+      "title": "pm2 flush",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does pm2 flush do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/pm2-process-manager-commands",
+          "itemId": "full-stack-toolkit/pm2-process-manager-commands/19",
+          "context": "PM2 Process Manager Commands",
+          "href": "/tracks/full-stack-toolkit#pm2-process-manager-commands"
+        }
+      ],
+      "related": [
+        "pm2-delete-all",
+        "pm2-delete-api",
+        "pm2-describe-api",
+        "pm2-list",
+        "pm2-logs",
+        "pm2-logs-api-lines-200",
+        "pm2-monit",
+        "pm2-reload-api"
+      ],
+      "authored": false,
+      "keywords": "pm2 flush  command pm2 process manager commands full stack toolkit"
+    },
+    {
+      "slug": "grafana-cli-version",
+      "title": "grafana cli --version",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does grafana cli --version do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/grafana-observability-commands",
+          "itemId": "full-stack-toolkit/grafana-observability-commands/1",
+          "context": "Grafana Observability Commands",
+          "href": "/tracks/full-stack-toolkit#grafana-observability-commands"
+        }
+      ],
+      "related": [
+        "grafana-cli-admin-reset-admin-password-password",
+        "grafana-cli-plugins-install-plugin",
+        "grafana-cli-plugins-list",
+        "grafana-cli-plugins-update-all",
+        "grafana-server-config-etc-grafana-grafana-ini",
+        "systemctl-restart-grafana-server",
+        "curl-h-authorization-bearer-token-http-localhost-3000-api-search",
+        "curl-http-localhost-3000-api-health"
+      ],
+      "authored": false,
+      "keywords": "grafana cli --version  command grafana observability commands full stack toolkit"
+    },
+    {
+      "slug": "grafana-server-config-etc-grafana-grafana-ini",
+      "title": "grafana server --config /etc/grafana/grafana.ini",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does grafana server --config /etc/grafana/grafana.ini do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/grafana-observability-commands",
+          "itemId": "full-stack-toolkit/grafana-observability-commands/2",
+          "context": "Grafana Observability Commands",
+          "href": "/tracks/full-stack-toolkit#grafana-observability-commands"
+        }
+      ],
+      "related": [
+        "systemctl-restart-grafana-server",
+        "grafana-cli-admin-reset-admin-password-password",
+        "grafana-cli-plugins-install-plugin",
+        "grafana-cli-plugins-list",
+        "grafana-cli-plugins-update-all",
+        "grafana-cli-version",
+        "curl-h-authorization-bearer-token-http-localhost-3000-api-search",
+        "curl-http-localhost-3000-api-health"
+      ],
+      "authored": false,
+      "keywords": "grafana server --config /etc/grafana/grafana.ini  command grafana observability commands full stack toolkit"
+    },
+    {
+      "slug": "grafana-cli-plugins-list",
+      "title": "grafana cli plugins list",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does grafana cli plugins list do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/grafana-observability-commands",
+          "itemId": "full-stack-toolkit/grafana-observability-commands/3",
+          "context": "Grafana Observability Commands",
+          "href": "/tracks/full-stack-toolkit#grafana-observability-commands"
+        }
+      ],
+      "related": [
+        "grafana-cli-plugins-install-plugin",
+        "grafana-cli-plugins-update-all",
+        "grafana-cli-admin-reset-admin-password-password",
+        "grafana-cli-version",
+        "grafana-server-config-etc-grafana-grafana-ini",
+        "systemctl-restart-grafana-server",
+        "curl-h-authorization-bearer-token-http-localhost-3000-api-search",
+        "curl-http-localhost-3000-api-health"
+      ],
+      "authored": false,
+      "keywords": "grafana cli plugins list  command grafana observability commands full stack toolkit"
+    },
+    {
+      "slug": "grafana-cli-plugins-install-plugin",
+      "title": "grafana cli plugins install <plugin>",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does grafana cli plugins install <plugin> do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/grafana-observability-commands",
+          "itemId": "full-stack-toolkit/grafana-observability-commands/4",
+          "context": "Grafana Observability Commands",
+          "href": "/tracks/full-stack-toolkit#grafana-observability-commands"
+        }
+      ],
+      "related": [
+        "grafana-cli-plugins-list",
+        "grafana-cli-plugins-update-all",
+        "grafana-cli-admin-reset-admin-password-password",
+        "grafana-cli-version",
+        "grafana-server-config-etc-grafana-grafana-ini",
+        "systemctl-restart-grafana-server",
+        "curl-h-authorization-bearer-token-http-localhost-3000-api-search",
+        "curl-http-localhost-3000-api-health"
+      ],
+      "authored": false,
+      "keywords": "grafana cli plugins install <plugin>  command grafana observability commands full stack toolkit"
+    },
+    {
+      "slug": "grafana-cli-plugins-update-all",
+      "title": "grafana cli plugins update-all",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does grafana cli plugins update-all do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/grafana-observability-commands",
+          "itemId": "full-stack-toolkit/grafana-observability-commands/5",
+          "context": "Grafana Observability Commands",
+          "href": "/tracks/full-stack-toolkit#grafana-observability-commands"
+        }
+      ],
+      "related": [
+        "grafana-cli-plugins-install-plugin",
+        "grafana-cli-plugins-list",
+        "grafana-cli-admin-reset-admin-password-password",
+        "grafana-cli-version",
+        "grafana-server-config-etc-grafana-grafana-ini",
+        "systemctl-restart-grafana-server",
+        "curl-h-authorization-bearer-token-http-localhost-3000-api-search",
+        "curl-http-localhost-3000-api-health"
+      ],
+      "authored": false,
+      "keywords": "grafana cli plugins update-all  command grafana observability commands full stack toolkit"
+    },
+    {
+      "slug": "grafana-cli-admin-reset-admin-password-password",
+      "title": "grafana cli admin reset-admin-password <password>",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does grafana cli admin reset-admin-password <password> do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/grafana-observability-commands",
+          "itemId": "full-stack-toolkit/grafana-observability-commands/6",
+          "context": "Grafana Observability Commands",
+          "href": "/tracks/full-stack-toolkit#grafana-observability-commands"
+        }
+      ],
+      "related": [
+        "grafana-cli-plugins-install-plugin",
+        "grafana-cli-plugins-list",
+        "grafana-cli-plugins-update-all",
+        "grafana-cli-version",
+        "grafana-server-config-etc-grafana-grafana-ini",
+        "systemctl-restart-grafana-server",
+        "curl-h-authorization-bearer-token-http-localhost-3000-api-search",
+        "curl-http-localhost-3000-api-health"
+      ],
+      "authored": false,
+      "keywords": "grafana cli admin reset-admin-password <password>  command grafana observability commands full stack toolkit"
+    },
+    {
+      "slug": "curl-http-localhost-3000-api-health",
+      "title": "curl http://localhost:3000/api/health",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does curl http://localhost:3000/api/health do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/grafana-observability-commands",
+          "itemId": "full-stack-toolkit/grafana-observability-commands/7",
+          "context": "Grafana Observability Commands",
+          "href": "/tracks/full-stack-toolkit#grafana-observability-commands"
+        }
+      ],
+      "related": [
+        "curl-h-authorization-bearer-token-http-localhost-3000-api-search",
+        "grafana-cli-admin-reset-admin-password-password",
+        "grafana-cli-plugins-install-plugin",
+        "grafana-cli-plugins-list",
+        "grafana-cli-plugins-update-all",
+        "grafana-cli-version",
+        "grafana-server-config-etc-grafana-grafana-ini",
+        "systemctl-restart-grafana-server"
+      ],
+      "authored": false,
+      "keywords": "curl http://localhost:3000/api/health  command grafana observability commands full stack toolkit"
+    },
+    {
+      "slug": "curl-h-authorization-bearer-token-http-localhost-3000-api-search",
+      "title": "curl -H \"Authorization: Bearer <token>\" http://localhost:3000/api/search",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does curl -H \"Authorization: Bearer <token>\" http://localhost:3000/api/search do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/grafana-observability-commands",
+          "itemId": "full-stack-toolkit/grafana-observability-commands/8",
+          "context": "Grafana Observability Commands",
+          "href": "/tracks/full-stack-toolkit#grafana-observability-commands"
+        }
+      ],
+      "related": [
+        "curl-http-localhost-3000-api-health",
+        "grafana-cli-admin-reset-admin-password-password",
+        "grafana-cli-plugins-install-plugin",
+        "grafana-cli-plugins-list",
+        "grafana-cli-plugins-update-all",
+        "grafana-cli-version",
+        "grafana-server-config-etc-grafana-grafana-ini",
+        "systemctl-restart-grafana-server"
+      ],
+      "authored": false,
+      "keywords": "curl -h \"authorization: bearer <token>\" http://localhost:3000/api/search  command grafana observability commands full stack toolkit"
+    },
+    {
+      "slug": "systemctl-restart-grafana-server",
+      "title": "systemctl restart grafana-server",
+      "kinds": [
+        "command"
+      ],
+      "prompts": [
+        {
+          "id": "does",
+          "label": "What does systemctl restart grafana-server do?"
+        },
+        {
+          "id": "flags",
+          "label": "Which flags or arguments matter most, and what are their risks?"
+        },
+        {
+          "id": "safe",
+          "label": "Show a safe example and explain exactly what it changes."
+        },
+        {
+          "id": "incident",
+          "label": "When would you reach for this during an incident?"
+        }
+      ],
+      "appearsIn": [
+        {
+          "trackSlug": "full-stack-toolkit",
+          "sectionId": "full-stack-toolkit/grafana-observability-commands",
+          "itemId": "full-stack-toolkit/grafana-observability-commands/9",
+          "context": "Grafana Observability Commands",
+          "href": "/tracks/full-stack-toolkit#grafana-observability-commands"
+        }
+      ],
+      "related": [
+        "grafana-server-config-etc-grafana-grafana-ini",
+        "grafana-cli-admin-reset-admin-password-password",
+        "grafana-cli-plugins-install-plugin",
+        "grafana-cli-plugins-list",
+        "grafana-cli-plugins-update-all",
+        "grafana-cli-version",
+        "curl-h-authorization-bearer-token-http-localhost-3000-api-search",
+        "curl-http-localhost-3000-api-health"
+      ],
+      "authored": false,
+      "keywords": "systemctl restart grafana-server  command grafana observability commands full stack toolkit"
+    },
+    {
       "slug": "consistency",
       "title": "Consistency",
       "kinds": [
@@ -76462,6 +80142,166 @@
     {
       "track": "full-stack-toolkit",
       "label": "kubectl create namespace <name>"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "k6 version"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "k6 new"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "k6 run script.js"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "k6 run --vus 50 --duration 30s script.js"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "k6 run --iterations 100 script.js"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "k6 run -e BASE_URL=https://api.example.com script.js"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "k6 run --out json=results.json script.js"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "k6 run --out experimental-prometheus-rw script.js"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "k6 inspect script.js"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "k6 archive script.js"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "k6 cloud run script.js"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "k6 login cloud --token <token>"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "pm2 start app.js"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "pm2 start app.js --name api"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "pm2 start npm --name web -- run start"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "pm2 list"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "pm2 status"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "pm2 monit"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "pm2 logs"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "pm2 logs api --lines 200"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "pm2 describe api"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "pm2 restart api"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "pm2 reload api"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "pm2 stop api"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "pm2 delete api"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "pm2 delete all"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "pm2 scale api 4"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "pm2 save"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "pm2 startup"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "pm2 resurrect"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "pm2 flush"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "grafana cli --version"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "grafana server --config /etc/grafana/grafana.ini"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "grafana cli plugins list"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "grafana cli plugins install <plugin>"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "grafana cli plugins update-all"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "grafana cli admin reset-admin-password <password>"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "curl http://localhost:3000/api/health"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "curl -H \"Authorization: Bearer <token>\" http://localhost:3000/api/search"
+    },
+    {
+      "track": "full-stack-toolkit",
+      "label": "systemctl restart grafana-server"
     }
   ]
 }

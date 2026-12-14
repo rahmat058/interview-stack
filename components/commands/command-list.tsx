@@ -13,7 +13,7 @@ import type { CommandEntry } from "@/lib/content/types";
 import { cn } from "@/lib/utils/cn";
 import { formatNumber } from "@/lib/utils/format";
 
-type GroupKey = "git" | "linux" | "docker" | "kubernetes";
+type GroupKey = "git" | "linux" | "docker" | "kubernetes" | "testing";
 type FilterKey = "all" | GroupKey;
 
 interface GroupMeta {
@@ -53,6 +53,13 @@ const GROUPS: GroupMeta[] = [
     icon: "Hexagon",
     accent: "accent-violet",
   },
+  {
+    key: "testing",
+    label: "Testing",
+    title: "Testing & ops commands",
+    icon: "Gauge",
+    accent: "accent-amber",
+  },
 ];
 
 const FILTERS: { key: FilterKey; label: string; icon: string }[] = [
@@ -68,6 +75,7 @@ function groupFor(entry: CommandEntry): GroupKey {
   if (title.includes("git")) return "git";
   if (title.includes("docker")) return "docker";
   if (title.includes("kube")) return "kubernetes";
+  if (/(k6|pm2|grafana)/.test(title)) return "testing";
   return "linux";
 }
 
@@ -182,6 +190,7 @@ export function CommandList({ commands }: { commands: CommandEntry[] }) {
       linux: 0,
       docker: 0,
       kubernetes: 0,
+      testing: 0,
     };
     for (const entry of commands) result[groupFor(entry)] += 1;
     return result;
@@ -261,7 +270,7 @@ export function CommandList({ commands }: { commands: CommandEntry[] }) {
         <EmptyState
           icon="Search"
           title="No commands match"
-          description="Try a different keyword, or clear the filters to browse Git, Linux, Docker, and Kubernetes commands."
+          description="Try a different keyword, or clear the filters to browse Git, Linux, Docker, Kubernetes, and testing commands."
           action={
             <button
               type="button"
