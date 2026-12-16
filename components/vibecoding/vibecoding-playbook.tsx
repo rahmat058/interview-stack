@@ -7,29 +7,36 @@ import { Icon } from "@/components/ui/icon";
 import { SearchInput } from "@/components/ui/search-input";
 import { LessonInteractions } from "@/components/topics/lesson-interactions";
 import { normalizeSearchText } from "@/lib/content/search";
-import {
-  PLAYBOOK_PHASES,
-  PLAYBOOK_STEPS,
-  getPhase,
-  getPlaybookPromptSequence,
-  type PlaybookPhaseKey,
-  type PlaybookStep,
-} from "@/lib/vibecoding";
+import { PLAYBOOK_PHASES, PLAYBOOK_STEPS, getPlaybookPromptSequence } from "@/lib/vibecoding";
+import type {
+  PlaybookWorkspacePhase,
+  PlaybookWorkspaceStep,
+} from "@/lib/playbook-workspace";
 import { cn } from "@/lib/utils/cn";
 
-type PhaseFilter = "all" | PlaybookPhaseKey;
+type PhaseFilter = "all" | string;
 type PromptView = "preview" | "raw";
 
 const NO_DIAGRAMS: never[] = [];
-
-const PHASE_COUNTS = PLAYBOOK_PHASES.map((phase) => ({
-  phase,
-  count: PLAYBOOK_STEPS.filter((step) => step.phase === phase.key).length,
-}));
-
 const ALL_PROMPTS = getPlaybookPromptSequence();
 
-function matchesStep(step: PlaybookStep, terms: string[]): boolean {
+export interface VibePlaybookProps {
+  previews?: Record<string, string>;
+  steps?: PlaybookWorkspaceStep[];
+  phases?: PlaybookWorkspacePhase[];
+  searchPlaceholder?: string;
+  indexTitle?: string;
+  copyAllValue?: string;
+  copyAllLabel?: string;
+  copyAllNote?: string;
+  copyLabel?: string;
+  producesLabel?: string;
+  searchLabel?: string;
+  emptyTitle?: string;
+  emptyDescription?: string;
+}
+
+function matchesStep(step: PlaybookWorkspaceStep, terms: string[]): boolean {
   if (!terms.length) return true;
 
   const haystack = normalizeSearchText(
@@ -55,6 +62,7 @@ function PlaybookCopyButton({
   copiedLabel = "Copied",
   ariaLabel,
   compact = false,
+  variant = "secondary",
   className,
 }: {
   value: string;
@@ -62,6 +70,7 @@ function PlaybookCopyButton({
   copiedLabel?: string;
   ariaLabel?: string;
   compact?: boolean;
+  variant?: "secondary" | "primary";
   className?: string;
 }) {
   const [copied, setCopied] = useState(false);
@@ -82,7 +91,10 @@ function PlaybookCopyButton({
       onClick={handleCopy}
       aria-label={ariaLabel ?? label}
       className={cn(
-        "inline-flex items-center justify-center gap-1.5 rounded-md border border-border bg-surface-2 text-[13px] font-medium text-muted-strong transition-colors hover:border-border-strong hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70",
+        "inline-flex items-center justify-center gap-1.5 rounded-md border text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70",
+        variant === "primary"
+          ? "border-accent bg-accent text-accent-contrast hover:bg-accent-strong"
+          : "border-border bg-surface-2 text-muted-strong hover:border-border-strong hover:text-foreground",
         compact ? "h-8 px-2.5" : "h-9 px-3.5",
         className
       )}
@@ -95,17 +107,26 @@ function PlaybookCopyButton({
 
 export function CopySequenceButton({
   count,
+  value = ALL_PROMPTS,
+  label,
+  variant = "secondary",
   className,
 }: {
   count: number;
+  value?: string;
+  label?: string;
+  variant?: "secondary" | "primary";
   className?: string;
 }) {
+  const resolvedLabel = label ?? `Copy all ${count} prompts`;
+
   return (
     <PlaybookCopyButton
-      value={ALL_PROMPTS}
-      label={`Copy all ${count} prompts`}
+      value={value}
+      label={resolvedLabel}
       copiedLabel="Copied sequence"
-      ariaLabel={`Copy all ${count} prompts in sequence`}
+      ariaLabel={resolvedLabel}
+      variant={variant}
       className={className}
     />
   );
@@ -113,20 +134,25 @@ export function CopySequenceButton({
 
 function StepCard({
   step,
+  phase,
   open,
   onToggle,
   previewHtml,
   mode,
   onModeChange,
+  copyLabel,
+  producesLabel,
 }: {
-  step: PlaybookStep;
+  step: PlaybookWorkspaceStep;
+  phase: PlaybookWorkspacePhase;
   open: boolean;
   onToggle: () => void;
   previewHtml?: string;
   mode: PromptView;
   onModeChange: (mode: PromptView) => void;
+  copyLabel: string;
+  producesLabel: string;
 }) {
-  const phase = getPhase(step.phase);
   const previewId = `${step.id}-preview`;
   const activeMode: PromptView = previewHtml ? mode : "raw";
 
@@ -176,9 +202,9 @@ function StepCard({
         <div className="flex shrink-0 items-center gap-2">
           <PlaybookCopyButton
             value={step.prompt}
-            label="Copy prompt"
+            label={copyLabel}
             compact
-            ariaLabel={`Copy prompt for step ${step.step}: ${step.title}`}
+            ariaLabel={`${copyLabel} for step ${step.step}: ${step.title}`}
           />
           <button
             type="button"
@@ -250,7 +276,7 @@ function StepCard({
                   value={step.prompt}
                   label="Copy"
                   compact
-                  ariaLabel={`Copy prompt for step ${step.step}: ${step.title}`}
+                  ariaLabel={`${copyLabel} for step ${step.step}: ${step.title}`}
                 />
               </div>
 
@@ -293,7 +319,7 @@ function StepCard({
 
               <div className="rounded-lg border border-border bg-surface p-3">
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
-                  Produces
+                  {producesLabel}
                 </p>
                 <ul className="mt-1.5 space-y-1.5">
                   {step.deliverables.map((item) => (
@@ -312,23 +338,45 @@ function StepCard({
   );
 }
 
-export function VibePlaybook({ previews }: { previews?: Record<string, string> }) {
+export function VibePlaybook({
+  previews,
+  steps = PLAYBOOK_STEPS,
+  phases = PLAYBOOK_PHASES,
+  searchPlaceholder = `Search ${steps.length} prompts…`,
+  searchLabel = "Search prompts",
+  indexTitle = "Sequence",
+  copyAllValue = ALL_PROMPTS,
+  copyAllLabel,
+  copyAllNote = "Paste the sequence into your agent in order. Each document becomes context for the next prompt.",
+  copyLabel = "Copy prompt",
+  producesLabel = "Produces",
+  emptyTitle = "No prompts match",
+  emptyDescription = "Try a different keyword, or clear the filters to browse the full documentation sequence.",
+}: VibePlaybookProps) {
   const [query, setQuery] = useState("");
   const [phase, setPhase] = useState<PhaseFilter>("all");
-  const [activeStep, setActiveStep] = useState(PLAYBOOK_STEPS[0]?.id ?? "");
+  const [activeStep, setActiveStep] = useState(steps[0]?.id ?? "");
   const [modes, setModes] = useState<Record<string, PromptView>>({});
   const [expanded, setExpanded] = useState<Set<string>>(
-    () => new Set(PLAYBOOK_STEPS[0] ? [PLAYBOOK_STEPS[0].id] : [])
+    () => new Set(steps[0] ? [steps[0].id] : [])
   );
 
   const deferredQuery = useDeferredValue(query);
+  const phaseCounts = useMemo(
+    () =>
+      phases.map((entry) => ({
+        phase: entry,
+        count: steps.filter((step) => step.phase === entry.key).length,
+      })),
+    [phases, steps]
+  );
 
   const filtered = useMemo(() => {
     const terms = normalizeSearchText(deferredQuery).split(" ").filter(Boolean);
-    return PLAYBOOK_STEPS.filter(
+    return steps.filter(
       (step) => (phase === "all" || step.phase === phase) && matchesStep(step, terms)
     );
-  }, [deferredQuery, phase]);
+  }, [deferredQuery, phase, steps]);
 
   const filteredKey = filtered.map((step) => step.id).join("|");
   const allOpen = filtered.length > 0 && filtered.every((step) => expanded.has(step.id));
@@ -388,12 +436,12 @@ export function VibePlaybook({ previews }: { previews?: Record<string, string> }
         <div className="sticky top-24 max-h-[calc(100dvh-7rem)] space-y-3 overflow-y-auto pr-1">
           <div className="rounded-xl border border-border bg-surface p-3">
             <p className="px-1 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
-              Sequence
+              {indexTitle}
             </p>
-            <nav aria-label="Playbook sequence" className="mt-2 space-y-3">
-              {PLAYBOOK_PHASES.map((item) => {
-                const steps = filtered.filter((step) => step.phase === item.key);
-                if (!steps.length) return null;
+            <nav aria-label={indexTitle} className="mt-2 space-y-3">
+              {phases.map((item) => {
+                const phaseSteps = filtered.filter((step) => step.phase === item.key);
+                if (!phaseSteps.length) return null;
                 return (
                   <div key={item.key} className={item.accent}>
                     <p className="flex items-center gap-1.5 px-1 font-mono text-[11px] uppercase tracking-[0.14em] accent-text">
@@ -401,7 +449,7 @@ export function VibePlaybook({ previews }: { previews?: Record<string, string> }
                       {item.label}
                     </p>
                     <ul className="mt-1 space-y-0.5">
-                      {steps.map((step) => {
+                      {phaseSteps.map((step) => {
                         const active = visibleActiveStep === step.id;
                         return (
                           <li key={step.id}>
@@ -436,11 +484,13 @@ export function VibePlaybook({ previews }: { previews?: Record<string, string> }
           </div>
 
           <div className="rounded-xl border border-border bg-surface p-3">
-            <CopySequenceButton count={PLAYBOOK_STEPS.length} className="w-full" />
-            <p className="mt-2 text-xs leading-5 text-muted">
-              Paste the sequence into your agent in order. Each document becomes context for the
-              next prompt.
-            </p>
+            <CopySequenceButton
+              count={steps.length}
+              value={copyAllValue}
+              label={copyAllLabel}
+              className="w-full"
+            />
+            <p className="mt-2 text-xs leading-5 text-muted">{copyAllNote}</p>
           </div>
         </div>
       </aside>
@@ -451,8 +501,8 @@ export function VibePlaybook({ previews }: { previews?: Record<string, string> }
             <SearchInput
               value={query}
               onChange={setQuery}
-              placeholder={`Search ${PLAYBOOK_STEPS.length} prompts…`}
-              label="Search prompts"
+              placeholder={searchPlaceholder}
+              label={searchLabel}
               className="xl:max-w-sm xl:flex-1"
             />
 
@@ -474,11 +524,11 @@ export function VibePlaybook({ previews }: { previews?: Record<string, string> }
                 />
                 All
                 <Badge tone="neutral" className="px-1.5 py-0 text-[11px]">
-                  {PLAYBOOK_STEPS.length}
+                  {steps.length}
                 </Badge>
               </button>
 
-              {PHASE_COUNTS.map(({ phase: item, count }) => (
+              {phaseCounts.map(({ phase: item, count }) => (
                 <button
                   key={item.key}
                   type="button"
@@ -505,7 +555,7 @@ export function VibePlaybook({ previews }: { previews?: Record<string, string> }
 
             <div className="flex items-center gap-2 xl:ml-auto">
               <span className="whitespace-nowrap text-[13px] text-muted">
-                {filtered.length} of {PLAYBOOK_STEPS.length}
+                {filtered.length} of {steps.length}
               </span>
               <button
                 type="button"
@@ -549,25 +599,33 @@ export function VibePlaybook({ previews }: { previews?: Record<string, string> }
 
         {filtered.length ? (
           <div className="space-y-3">
-            {filtered.map((step) => (
-              <StepCard
-                key={step.id}
-                step={step}
-                open={expanded.has(step.id)}
-                onToggle={() => toggleStep(step.id)}
-                previewHtml={previews?.[step.fileName]}
-                mode={modes[step.id] ?? "preview"}
-                onModeChange={(mode) =>
-                  setModes((current) => ({ ...current, [step.id]: mode }))
-                }
-              />
-            ))}
+            {filtered.map((step) => {
+              const stepPhase =
+                phases.find((entry) => entry.key === step.phase) ?? phases[0];
+              if (!stepPhase) return null;
+              return (
+                <StepCard
+                  key={step.id}
+                  step={step}
+                  phase={stepPhase}
+                  open={expanded.has(step.id)}
+                  onToggle={() => toggleStep(step.id)}
+                  previewHtml={previews?.[step.fileName]}
+                  mode={modes[step.id] ?? "preview"}
+                  onModeChange={(mode) =>
+                    setModes((current) => ({ ...current, [step.id]: mode }))
+                  }
+                  copyLabel={copyLabel}
+                  producesLabel={producesLabel}
+                />
+              );
+            })}
           </div>
         ) : (
           <EmptyState
             icon="Search"
-            title="No prompts match"
-            description="Try a different keyword, or clear the filters to browse the full documentation sequence."
+            title={emptyTitle}
+            description={emptyDescription}
             action={
               <button
                 type="button"

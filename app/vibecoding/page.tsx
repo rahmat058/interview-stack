@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { buttonClasses } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { GuardrailPatternCards } from "@/components/vibecoding/guardrail-pattern-cards";
 import {
   AI_PROMPT_ASSETS,
   AI_PROMPT_CATEGORIES,
@@ -11,9 +12,9 @@ import {
 import { cn } from "@/lib/utils/cn";
 
 export const metadata: Metadata = {
-  title: "AI prompt workspace",
+  title: "Vibe coding guardrails workspace",
   description:
-    "Browse vibe-coding prompt folders: empty-project requirement guardrails, always-on and scoped agent rules, reusable skills, and codebase question kits, with Markdown preview and copy.",
+    "Browse Version 1 frontend project guardrails, Version 2 frontend + backend project guardrails, backend guardrails, agent rules, reusable skills, and codebase question kits, with Markdown preview and copy.",
   alternates: { canonical: "/vibecoding" },
 };
 
@@ -51,13 +52,14 @@ export default function VibeCodingPage() {
             </Badge>
 
             <h1 className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-              AI prompts, organized by folder
+              Startup guardrails, organized by version
             </h1>
 
             <p className="mt-3 max-w-2xl text-base leading-7 text-muted">
-              Pick a folder to see every Markdown file inside it. Open a file to get a rendered
-              preview or the raw copy-ready text. The full 15-step documentation playbook lives
-              alongside these folders.
+              Version 1 frontend project guardrails and Version 2 frontend + backend project
+              guardrails, plus backend rules, agent rules, skills, and question kits. Pick a
+              folder to preview or copy every Markdown file inside it, or open the Version 2
+              documentation playbook.
             </p>
 
             <div className="mt-4 flex flex-wrap gap-1.5">
@@ -81,7 +83,7 @@ export default function VibeCodingPage() {
                 <Icon name="ArrowRight" className="size-3.5" />
               </a>
               <Link
-                href="/vibecoding/ai-prompts"
+                href="/vibecoding/frontend-backend-project-guardrails"
                 className={buttonClasses({ variant: "secondary", size: "sm" })}
               >
                 Open the playbook
@@ -108,6 +110,11 @@ export default function VibeCodingPage() {
                     <span className="truncate font-mono text-[12px] text-muted-strong">
                       {category.slug}/
                     </span>
+                    {category.version ? (
+                      <span className="font-mono text-[10px] uppercase text-muted">
+                        {category.version}
+                      </span>
+                    ) : null}
                     <span className="ml-auto font-mono text-[11px] text-muted">{count}</span>
                   </Link>
                 </li>
@@ -146,16 +153,21 @@ export default function VibeCodingPage() {
                   <Icon name={category.icon} className="size-4" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <h3 className="text-base font-semibold tracking-tight text-foreground">
                       {category.label}
                     </h3>
+                    {category.version ? (
+                      <Badge tone="neutral" className="uppercase">
+                        {category.version}
+                      </Badge>
+                    ) : null}
                     <Badge tone={category.tone} className="ml-auto">
                       {count}
                     </Badge>
                   </div>
                   <p className="mt-1 truncate font-mono text-[11px] text-muted">
-                    ai-prompts/{category.slug}/
+                    {category.sourcePath}
                   </p>
                 </div>
               </div>
@@ -189,36 +201,12 @@ export default function VibeCodingPage() {
         </div>
       </section>
 
-      <section className="rounded-xl border border-accent/30 bg-accent/5 p-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-start gap-3">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-accent/30 bg-accent/10 text-accent">
-              <Icon name="BookOpen" className="size-4" />
-            </span>
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-base font-semibold text-foreground">
-                  Documentation playbook
-                </h2>
-                <Badge tone="accent" className="text-xs">
-                  15 steps
-                </Badge>
-              </div>
-              <p className="mt-1 max-w-2xl text-sm leading-6 text-muted">
-                The full prompt sequence that turns a rough idea into PRD, design, architecture,
-                backend, API, agents, auth, MCP, integrations, tests, and debugging docs.
-              </p>
-            </div>
-          </div>
-          <Link
-            href="/vibecoding/ai-prompts"
-            className={buttonClasses({ variant: "secondary", size: "sm" })}
-          >
-            Open playbook
-            <Icon name="ArrowRight" className="size-3.5" />
-          </Link>
-        </div>
-      </section>
+      <GuardrailPatternCards
+        headerAction={{
+          href: "/vibecoding/frontend-backend-project-guardrails",
+          label: "Open Version 2 playbook",
+        }}
+      />
     </div>
   );
 }

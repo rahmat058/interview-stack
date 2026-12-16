@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { curriculum, getDesignEntries, getTopics, getTracks } from "@/lib/content";
 import { getLessonSummaryList } from "@/lib/content/lessons";
 import { getAuthoredQuestions } from "@/lib/content/questions";
+import { AI_PROMPT_CATEGORIES } from "@/lib/ai-prompts";
 import { SITE } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -16,11 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/questions/library",
     "/system-design",
     "/vibecoding",
-    "/vibecoding/ai-prompts",
-    "/vibecoding/empty-project-guardrails",
-    "/vibecoding/rules",
-    "/vibecoding/skills",
-    "/vibecoding/ai-questions",
+    ...AI_PROMPT_CATEGORIES.map((category) => `/vibecoding/${category.slug}`),
     "/commands",
     "/progress",
     "/roadmap",

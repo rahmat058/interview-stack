@@ -74,7 +74,8 @@ export const NAV_SECTIONS: NavSection[] = [
         href: "/vibecoding",
         label: "Vibe Coding",
         icon: "Sparkles",
-        description: "Prompt folders with Markdown preview and copy, plus the 15-step playbook.",
+        description:
+          "Frontend and backend startup guardrails, prompt folders with preview and copy, plus the 15-step playbook.",
       },
       {
         href: "/commands",

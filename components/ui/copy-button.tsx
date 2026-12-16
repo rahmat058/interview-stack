@@ -10,6 +10,7 @@ export interface CopyButtonProps {
   copiedLabel?: string;
   className?: string;
   compact?: boolean;
+  variant?: "secondary" | "primary";
 }
 
 export function CopyButton({
@@ -18,6 +19,7 @@ export function CopyButton({
   copiedLabel = "Copied",
   className,
   compact = false,
+  variant = "secondary",
 }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
 
@@ -48,11 +50,14 @@ export function CopyButton({
       type="button"
       onClick={handleCopy}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-md border border-border bg-surface-2 text-xs font-medium text-muted-strong transition-colors hover:border-border-strong hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70",
+        "inline-flex items-center gap-1.5 rounded-md border text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70",
+        variant === "primary"
+          ? "border-accent bg-accent text-accent-contrast hover:bg-accent-strong"
+          : "border-border bg-surface-2 text-muted-strong hover:border-border-strong hover:text-foreground",
         compact ? "h-7 px-2" : "h-8 px-2.5",
         className
       )}
-      aria-label={copied ? copiedLabel : `${label}: ${value}`}
+      aria-label={copied ? copiedLabel : label}
     >
       <Icon name={copied ? "Check" : "Copy"} className="size-3.5" />
       <span>{copied ? copiedLabel : label}</span>

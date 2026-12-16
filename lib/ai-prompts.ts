@@ -13,10 +13,13 @@ export interface AiPromptCategory {
   id: string;
   slug: string;
   label: string;
+  version: string | null;
   description: string;
   icon: string;
   tone: AiPromptTone;
   accent: string;
+  sourcePath: string;
+  tree: string;
 }
 
 export interface AiPromptAsset {
